@@ -1,14 +1,18 @@
 %************************************************
 \chapter{Introduction}\label{ch:introduction}
 %************************************************
-\acresetall % Resets all acronyms to not used
+\glsresetall % Resets all acronyms to not used
 
-Start a chapter with text and not with a section header. Open the \emph{classicthesis-config.tex} file to insert the title of your thesis, the names of your supervisors and the hand-in date of your thesis.
+Start a chapter with text and not with a section header. Open the
+\emph{classicthesis-config.tex} file to insert the title of your thesis, the
+names of your supervisors and the hand-in date of your thesis.
 
 \section{First Section}
 \label{sec:first_section}
 
-After a section there should always be text before the next section. The first paragraph is always without indentation. Starting from the second paragraph, there is an indentation.
+After a section there should always be text before the next section. The first
+paragraph is always without indentation. Starting from the second paragraph,
+there is an indentation.
 
 Here is an equation without numbers for referencing:
 \begin{align*}
@@ -30,11 +34,27 @@ Take a look in the following list to reference sections, figures and equations:
 \end{itemize}
 
 \subsection{Acronyms}
-For acronyms you should use the \emph{acronym} package and put your acronyms in the \emph{FrontBackmatter/acronyms.tex} file. The first acronym is always written in it's long form, the following occurrences are abbreviated: first occurrence \ac{SNR}, second occurrence \ac{SNR}, plural \acp{SNR}.
+For acronyms you should use the \emph{glossaries} package and put your acronyms
+in the \emph{FrontBackmatter/acronyms.tex} file. The first acronym is always
+written in it's long form, the following occurrences are abbreviated: first
+occurrence \gls{SNR}, second occurrence \gls{SNR}, plural \glspl{SNR}.
 
 \subsection{Examples on Figures}
 
-When using figures, use vector graphics whenever possible. In \autoref{fig:wiretapchannel} and \autoref{fig:example} are some examples to generate vector graphics directly from \LaTeX code. The second example is based on the \emph{matlab2tikz} script for matlab. You find an example in the \emph{gfx/matlab/create\_example\_graph.m} file. TikZ is used to generate the graphics. As it takes some time and memory to recompile a graphic, pdflatex caches generated figures when the \lstinline|--enable-write18| switch is set when calling \lstinline|pdflatex|. Graphics are only recompiled when you uncomment the \lstinline|\tikzset{external/remake next}| command. Figures should always appear after the first reference in the text or at the top of the same page as the reference, but never before the reference. Prefer placing figures on separate pages. Try to always have figures and text on each page. Or place enough figures to fill a page only with figures.
+\sloppy
+When using figures, use vector graphics whenever possible. In
+\autoref{fig:wiretapchannel} and \autoref{fig:example} are some examples to
+generate vector graphics directly from \LaTeX code. The second example is based
+on the \emph{matlab2tikz} script for matlab. You find an example in the
+\mbox{\emph{gfx/matlab/create\_example\_graph.m}} file. TikZ is used to generate
+the graphics. As it takes some time and memory to recompile a graphic, pdflatex
+caches generated figures when the \lstinline|--enable-write18| switch is set
+when calling \lstinline|pdflatex|. Graphics are only recompiled when you
+uncomment the \lstinline|\tikzset{external/remake next}| command. Figures should
+always appear after the first reference in the text or at the top of the same
+page as the reference, but never before the reference. Prefer placing figures on
+separate pages. Try to always have figures and text on each page. Or place
+enough figures to fill a page only with figures.
 
 \begin{figure}
 \centering
@@ -64,6 +84,14 @@ When using figures, use vector graphics whenever possible. In \autoref{fig:wiret
 \label{fig:wiretapchannel}
 \end{figure}
 
+\section{Margin Notes}
+
+Especially in the standard SEEMOO template with wide margins, you are
+\marginpar{Here you can add text to the margin. For example, to
+summarize the section next to it.} encouraged to insert text into the
+margins. If you decide to do so, plan to have at least one margin note
+per double page.
+
 \section{Some Example Text}
 \lipsum[3]
 
@@ -78,11 +106,11 @@ When using figures, use vector graphics whenever possible. In \autoref{fig:wiret
 \label{fig:example}
 \end{figure}
 
-\lipsum[6]
+\lipsum[6-10]
 
 %*****************************************
 \chapter{Related Work}\label{ch:relatedwork}
 %*****************************************
-\acresetall % Resets all acronyms to not used
+\glsresetall % Resets all acronyms to not used
 
 \lipsum[4]

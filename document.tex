@@ -33,16 +33,54 @@
                 ngerman,american,%
                 ]{scrreprt}
 
+% ****************************************************************************************************
+% Set the encoding of your files. UTF-8 is the only sensible encoding nowadays. If you can't read
+% äöüßáéçèê∂åëæƒÏ€ then change the encoding setting in your editor, not the line below. If your editor
+% does not support utf8 use another editor!
+% ****************************************************************************************************
+\PassOptionsToPackage{utf8}{inputenc}
+	\usepackage{inputenc}
+	
+\usepackage{etoolbox}
+
+% ****************************************************************************************************
+% Insert the information about your thesis here
+% ****************************************************************************************************
+\newcommand{\myTitle}{Title\xspace}
+\newcommand{\myDegree}{Master Thesis\xspace}
+\newcommand{\myName}{Name of the Student\xspace}
+\newcommand{\myProf}{Prof. Dr.-Ing. Matthias Hollick\xspace}
+%\newcommand{\myOtherProf}{Second advisor\xspace}
+\newcommand{\mySupervisor}{Marc Werner and Matthias Schulz\xspace}
+\newcommand{\myThesiscode}{SEEMOO-MSC-$0000$\xspace} % You will get this from your supervisor
+\newcommand{\myFaculty}{Department of Computer Science\xspace}
+\newcommand{\myDepartment}{Secure Mobile Networking Lab\xspace}
+\newcommand{\myUni}{\protect{Technische Universität Darmstadt}\xspace}
+\newcommand{\myLocation}{Darmstadt\xspace}
+\newcommand{\myTime}{\formatdate{24}{04}{1337}\xspace}
+\newcommand{\myVersion}{0.1\xspace}
+
+% Choose if you want the standard template with enough space for margin notes or the tempate with small margins
+\newtoggle{adrianstyle}
+%\toggletrue{adrianstyle} % uncomment this line to have smaller margins
+\togglefalse{adrianstyle} % uncomment this line for the standard seemoo template
+
 %********************************************************************
 % Note: Make all your adjustments in here
 %*******************************************************
 \input{classicthesis-config}
+\input{additional-packages}
+
+%********************************************************************
+% Bibliographies
+%*******************************************************
+\addbibresource{Bibliography.bib}
 
 %********************************************************************
 % Hyphenation
 %*******************************************************
 %\hyphenation{put special hyphenation here}
-\input{FrontBackmatter/hyphenation}
+\input{hyphenation}
 
 % ********************************************************************
 % GO!GO!GO! MOVE IT!
@@ -102,7 +140,7 @@
 %********************************************************************
 % Other Stuff in the Back
 %*******************************************************
-\cleardoublepage\include{FrontBackmatter/Bibliography}\bibliography{Bibliography}
+\cleardoublepage\include{FrontBackmatter/Bibliography}%\bibliography{Bibliography}
 %\cleardoublepage\include{FrontBackmatter/Colophon}
 \cleardoublepage\include{FrontBackmatter/Declaration}
 % ********************************************************************

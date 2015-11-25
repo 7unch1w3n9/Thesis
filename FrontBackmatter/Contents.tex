@@ -35,7 +35,7 @@
     \listoffigures
     \enlargethispage{6em}
 
-	\newpage
+%	\newpage
 
     \vspace{8ex}
     
@@ -62,6 +62,7 @@
     \lstlistoflistings 
 
     \vspace*{8ex}
+    \newpage
        
     %*******************************************************
     % Acronyms
@@ -71,11 +72,9 @@
     \pdfbookmark[1]{Acronyms}{acronyms}
     \markboth{\spacedlowsmallcaps{Acronyms}}{\spacedlowsmallcaps{Acronyms}}
     \chapter*{Acronyms}
-    \begin{acronym}[OOWARPLAB]
-    \setlength{\itemsep}{-.3em}
-    	%sort acronyms.tex > acronyms2.tex;mv acronyms2.tex acronyms.tex
-    	\input{FrontBackmatter/acronyms.tex}
-    \end{acronym}                     
+    %\glsaddall
+    \printglossary[type=\acronymtype,style=long]
+
 \endgroup
 
 \cleardoublepage

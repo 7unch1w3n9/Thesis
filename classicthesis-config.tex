@@ -10,15 +10,6 @@
 % http://postcards.miede.de
 % ****************************************************************************************************
 
-
-% ****************************************************************************************************
-% 0. Set the encoding of your files. UTF-8 is the only sensible encoding nowadays. If you can't read
-% äöüßáéçèê∂åëæƒÏ€ then change the encoding setting in your editor, not the line below. If your editor
-% does not support utf8 use another editor!
-% ****************************************************************************************************
-\PassOptionsToPackage{utf8}{inputenc}
-	\usepackage{inputenc}
-
 % ****************************************************************************************************
 % 1. Configure classicthesis for your needs here, e.g., remove "drafting" below 
 % in order to deactivate the time-stamp on the pages
@@ -26,7 +17,9 @@
 \PassOptionsToPackage{eulerchapternumbers,listings,%
                  %drafting,%
 				 pdfspacing,%floatperchapter,%linedheaders,%
-				 subfig,beramono,eulermath,parts,dottedtoc}{classicthesis}										
+				 subfig,beramono,eulermath,parts,dottedtoc,%
+				 \iftoggle{adrianstyle}{adrianstyle}{}, % Use this option to increase the text width
+				 }{classicthesis}								
 % ********************************************************************
 % Available options for classicthesis.sty 
 % (see ClassicThesis.pdf for more information):
@@ -42,30 +35,12 @@
 % 2. Loading some handy packages
 % ****************************************************************************************************
 %\PassOptionsToPackage{spanish,es-lcroman}{babel}
-\newcommand{\myTitle}{Title\xspace}
-\newcommand{\myDegree}{Master Thesis\xspace}
-\newcommand{\myName}{Name of the Student\xspace}
-\newcommand{\myProf}{Prof. Dr.-Ing. Matthias Hollick\xspace}
-%\newcommand{\myOtherProf}{Second advisor\xspace}
-\newcommand{\mySupervisor}{Marc Werner and Matthias Schulz\xspace}
-\newcommand{\myThesiscode}{SEEMOO-MSC-$0000$\xspace} % You will get this from your supervisor
-\newcommand{\myFaculty}{Department of Computer Science\xspace}
-\newcommand{\myDepartment}{Secure Mobile Networking Lab\xspace}
-\newcommand{\myUni}{\protect{Technische Universität Darmstadt}\xspace}
-\newcommand{\myLocation}{Darmstadt\xspace}
-\newcommand{\myTime}{\formatdate{24}{04}{1337}\xspace}
-\newcommand{\myVersion}{0.1\xspace}
 
 % ********************************************************************
 % Setup, finetuning, and useful commands
 % ********************************************************************
 \newcounter{dummy} % necessary for correct hyperlinks (to index, bib, etc.)
 \newlength{\abcd} % for ab..z string length calculation
-\providecommand{\mLyX}{L\kern-.1667em\lower.25em\hbox{Y}\kern-.125emX\@}
-\newcommand{\ie}{i.\,e.}
-\newcommand{\Ie}{I.\,e.}
-\newcommand{\eg}{e.\,g.}
-\newcommand{\Eg}{E.\,g.} 
 % ****************************************************************************************************
 
 
@@ -109,11 +84,10 @@
 \usepackage{mparhack} % get marginpar right
 \usepackage{fixltx2e} % fixes some LaTeX stuff --> since 2015 in the LaTeX kernel (see below)
 %\usepackage[latest]{latexrelease} % will be used once available in more distributions (ISSUE #107)
-\PassOptionsToPackage{printonlyused,smaller}{acronym} 
-    \usepackage{acronym} % nice macros for handling all acronyms in the thesis
-    %\renewcommand{\bflabel}[1]{{#1}\hfill} % fix the list of acronyms --> no longer working
-    %\renewcommand*{\acsfont}[1]{\textsc{#1}} 
-    \renewcommand*{\aclabelfont}[1]{\acsfont{#1}}
+\usepackage[nopostdot,acronym,shortcuts,nonumberlist]{glossaries}
+\makeglossaries
+\renewcommand*{\glossarysection}[2][]{}
+\input{acronyms.tex}
 % ****************************************************************************************************
 
 
@@ -282,29 +256,3 @@
 %\usepackage[default,osfigures]{opensans} % scale=0.95 
 %\usepackage[sfdefault]{FiraSans}
 % ****************************************************************************************************
-\usepackage{tikz}
-\usepackage{pgfplots}
-%\pgfplotsset{compat=newest}
-\usetikzlibrary{positioning}
-\DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
-\newcommand{\z}{\mathpzc{z}}
-\usepackage{float}
-\usepackage{scalefnt}
-
-\usepackage{lipsum}
-
-% To cache tikz pictures you have to run pdflatex with -shell-escape or --enable-write18
-\ifnum\pdfshellescape=1
-\usepgfplotslibrary{external}
-\tikzexternalize[prefix=gfxcompiled/]
-%\tikzset{external/remake next}
-%\tikzset{external/force remake}
-\newcommand{\tikzremakenext}{\tikzset{external/remake next}}
-%\tikzexternalize[shell escape=-enable-write18]
-\else
-\newcommand{\tikzremakenext}{}
-\fi
-
-%lengths for matlab2tikz
-\newlength\figureheight
-\newlength\figurewidth 

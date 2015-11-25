@@ -61,6 +61,7 @@
     \newboolean{@listings} % load listings package (if not already) and setup LoL
     \newboolean{@manychapters} % additional space in ToC after chapter number (if two digits are needed)
     \newboolean{@floatperchapter} % numbering per chapter for all floats (i.e., Figure 1.1)
+    \newboolean{@adrianstyle} % setup for wide text area
     
 % ********************************************************************
 % Options
@@ -87,6 +88,7 @@
 \DeclareOption{listings}{\setboolean{@listings}{true}}
 \DeclareOption{manychapters}{\setboolean{@manychapters}{true}}
 \DeclareOption{floatperchapter}{\setboolean{@floatperchapter}{true}}
+\DeclareOption{adrianstyle}{\setboolean{@adrianstyle}{true}} 
 \ProcessOptions\relax
 
 % subfig-related stuff
@@ -262,13 +264,21 @@
             \areaset[current]{312pt}{684pt}% 609 + 33 + 42 head \the\footskip
             \setlength{\marginparwidth}{7.5em}%
             \setlength{\marginparsep}{2em}%
-        }{% Palatino or other
-            \PackageInfo{classicthesis}{A4 paper, Palatino or other}
-            \areaset[current]{336pt}{750pt} % ~ 336 * factor 2 + 33 head + 42 \the\footskip 
-%            \areaset{336pt}{761pt} % 686 (factor 2.2) + 33 head + 42 head \the\footskip 10pt     
-            \setlength{\marginparwidth}{7em}%
-            \setlength{\marginparsep}{2em}%
-        }%
+        }{\ifthenelse{\boolean{@adrianstyle}}%
+        	{% Palatino or other
+				\PackageInfo{classicthesis}{A4 paper, Palatino or other}
+%				\areaset[12cm]{15cm}{750pt} % ~ 336 * factor 2 + 33 head + 42 \the\footskip 
+				\areaset[current]{15cm}{750pt} % ~ 336 * factor 2 + 33 head + 42 \the\footskip 
+				\setlength{\marginparwidth}{7em}%
+				\setlength{\marginparsep}{2em}%
+			}{% Palatino or other
+				\PackageInfo{classicthesis}{A4 paper, Palatino or other}
+	            \areaset[current]{336pt}{750pt} % ~ 336 * factor 2 + 33 head + 42 \the\footskip 
+%	            \areaset{336pt}{761pt} % 686 (factor 2.2) + 33 head + 42 head \the\footskip 10pt     
+				\setlength{\marginparwidth}{7em}%
+				\setlength{\marginparsep}{2em}%
+			}%
+		}
     }
 % Here are some suggestions for the text widths and heights:
 % Palatino  10pt: 288--312pt | 609--657pt
