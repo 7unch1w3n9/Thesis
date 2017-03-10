@@ -1,5 +1,5 @@
-## Ignore main PDF document
-document.pdf
+## All PDF files in top directory:
+/*.pdf
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
@@ -17,6 +17,7 @@ document.pdf
 ## Intermediate documents:
 *.dvi
 *-converted-to.*
+
 # these rules might exclude image files for figures etc.
 # *.ps
 # *.eps
@@ -34,6 +35,7 @@ document.pdf
 ## Build tool auxiliary files:
 *.fdb_latexmk
 *.synctex
+*.synctex(busy)
 *.synctex.gz
 *.synctex.gz(busy)
 *.pdfsync
@@ -87,13 +89,17 @@ acs-*.bib
 # gnuplottex
 *-gnuplottex-*
 
+# gregoriotex
+*.gaux
+*.gtex
+
 # hyperref
 *.brf
 
 # knitr
 *-concordance.tex
 # TODO Comment the next line if you want to keep your tikz graphics files
-*.tikz
+# *.tikz
 *-tikzDictionary
 
 # listings
@@ -120,6 +126,9 @@ _minted*
 # morewrites
 *.mw
 
+# mpgraphics
+*.mp
+
 # mylatexformat
 *.fmt
 
@@ -130,6 +139,9 @@ _minted*
 *.sagetex.sage
 *.sagetex.py
 *.sagetex.scmd
+
+# scrwfile
+*.wrt
 
 # sympy
 *.sout
@@ -144,6 +156,9 @@ sympy-plots-for-*.tex/
 *.pytxcode
 pythontex-files-*/
 
+# thmtools
+*.loe
+
 # TikZ & PGF
 *.dpth
 *.md5
@@ -151,6 +166,9 @@ pythontex-files-*/
 
 # todonotes
 *.tdo
+
+# easy-todo
+*.lod
 
 # xindy
 *.xdy
@@ -166,6 +184,7 @@ pythontex-files-*/
 TSWLatexianTemp*
 
 ## Editors:
+
 # WinEdt
 *.bak
 *.sav
@@ -178,3 +197,20 @@ TSWLatexianTemp*
 
 # KBibTeX
 *~[0-9]*
+
+# vim
+*.swp
+*~
+
+## Operating System:
+
+# MAC OS X
+.DS_Store
+
+## Custom settings:
+
+# Separate directory for ignored files:
+/gitignore/
+
+# Git patches:
+*.patch
