@@ -84,6 +84,34 @@ enough figures to fill a page only with figures.
 \label{fig:wiretapchannel}
 \end{figure}
 
+\subsection{Examples on Tables}
+
+You can find an example table in \autoref{tab:disasters} using the \emph{tabular} environment. Note the use of horizontal lines from the \emph{booktabs} package (\lstinline|\toprule|, \lstinline|\midrule|, and \lstinline|\bottomrule|) and removed whitespace at both sides of the table (\lstinline|@{}|) as proposed by Markus Püschel.\footnote{\url{https://www.inf.ethz.ch/personal/markusp/teaching/guides/guide-tables.pdf}}
+
+\begin{table}
+\centering
+\caption{Large-scale natural disasters in the last ten years}
+\label{tab:disasters}
+\begin{tabular}{@{} lclr @{}} % @{} removes white spaces
+	\toprule
+	\textsc{Disaster} & \textsc{Year} & \textsc{Country} & \textsc{Area (\textnormal{km$^2$})} \\
+	\midrule
+	Nepal earthquake & 2015 & Nepal & 3\,610 \\
+	Cyclone Pam & 2015 & Vanuatu & 12\,190 \\
+	Ludian earthquake & 2014 & China & 1\,487 \\
+	Typhoon Haiyan & 2013 & Philippines & 71\,503 \\
+	Christchurch earthquake & 2011 & New Zealand & 1\,426 \\
+	East Africa drought & 2011 & East Africa & 2\,346\,466 \\
+	Tropical storm Washi & 2011 & Philippines & 104\,530 \\
+	Tohoku earthquake & 2011 & Japan & 83\,955 \\
+	Haiti earthquake & 2010 & Haiti & 27\,750 \\
+	Afghanistan blizzard & 2008 & Afghanistan & 652\,864 \\
+	Sichuan earthquake & 2008 & China & 485\,000 \\
+	Cyclone Nargis & 2008 & Myanmar & 676\,578 \\
+	\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Margin Notes}
 
 Especially in the standard SEEMOO template with wide margins, you are
