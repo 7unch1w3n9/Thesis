@@ -85,6 +85,12 @@
 \usepackage{fixltx2e} % fixes some LaTeX stuff --> since 2015 in the LaTeX kernel (see below)
 %\usepackage[latest]{latexrelease} % will be used once available in more distributions (ISSUE #107)
 \usepackage[nopostdot,acronym,shortcuts,nonumberlist]{glossaries}
+\newglossarystyle{longacro}{%
+\setglossarystyle{long}% base this style on the list style
+\renewenvironment{theglossary}{%
+  \begin{longtable*}{lp{\glsdescwidth}}}%
+  {\end{longtable*}}%
+}
 \makeglossaries
 \renewcommand*{\glossarysection}[2][]{}
 \input{acronyms.tex}
