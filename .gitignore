@@ -173,6 +173,10 @@ pythontex-files-*/
 # xindy
 *.xdy
 
+# XMP
+*.xmpdata
+pdfa.xmpi
+
 # xypic precompiled matrices
 *.xyc
 
