@@ -12,7 +12,7 @@ GOTO :EOF
 :document
 ECHO build document
 %LATEXMK% %DOCUMENT%
-IF NOT DEFINED makeall (GOTO :EOF)
+GOTO :EOF
 
 :clean
 ECHO clean up
