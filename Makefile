@@ -1,4 +1,4 @@
-DOCUMENT := document
+DOCUMENT := Thesis
 LATEXMK := latexmk -pdf -bibtex -silent
 
 .PHONY: document clean
@@ -8,7 +8,7 @@ document:
 	$(LATEXMK) $(DOCUMENT)
 
 clean:
-	@ echo 'Clean up'
+	@ echo "Clean up"
 	$(LATEXMK) -C
 	rm -f pdfa.xmpi
 	rm -f $(DOCUMENT)-blx.bib
