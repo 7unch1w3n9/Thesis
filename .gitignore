@@ -196,6 +196,9 @@ TSWLatexianTemp*
 # Texpad
 .texpadtmp
 
+# Sublime Text
+*.sublime-workspace
+
 # Kile
 *.backup
 
