@@ -2,6 +2,15 @@
 
 \usepackage{lipsum} % for template text
 
+% for use in unnumbered chapters following bibliography
+\newcommand{\chapterEnd}[1]{
+	\phantomsection
+	\manualmark
+	\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}%
+	\addcontentsline{toc}{chapter}{\tocEntry{#1}}%
+	\chapter*{#1}%
+}
+
 % TikZ/PGFPlots
 \usepackage{tikz}
 \usepackage{pgfplots}

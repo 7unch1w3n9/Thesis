@@ -41,13 +41,14 @@
 % Note: Make all your adjustments in here
 %*******************************************************
 \usepackage{etoolbox}
-% Choose if you want the standard template with enough space for margin notes or the tempate with small margins
 \newtoggle{adrianstyle}
 %\toggletrue{adrianstyle} % uncomment this line to have smaller margins
 \PassOptionsToPackage{adrianstyle=\iftoggle{adrianstyle}{true}{false}}{classicthesis}
-
 \newtoggle{parts}
 %\toggletrue{parts} % uncomment to use parts (for long theses only!)
+\newtoggle{phd}
+%\toggletrue{phd} % uncomment to write a full-blown PhD thesis (with parts, author references, etc.)
+\iftoggle{phd}{\toggletrue{parts}}{}
 
 \input{classicthesis-config}
 \input{additional-packages}
@@ -109,7 +110,6 @@ no sea takimata sanctus est Lorem ipsum dolor sit amet.}
 %\cleardoublepage\include{FrontBackmatter/Dedication}
 %\cleardoublepage\include{FrontBackmatter/Foreword}
 \cleardoublepage\include{FrontBackmatter/Abstract}
-%\cleardoublepage\include{FrontBackmatter/Publications}
 \cleardoublepage\include{FrontBackmatter/Acknowledgments}
 \cleardoublepage\include{FrontBackmatter/Contents}
 %********************************************************************
@@ -156,6 +156,9 @@ no sea takimata sanctus est Lorem ipsum dolor sit amet.}
 % Other Stuff in the Back
 %*******************************************************
 \cleardoublepage\include{FrontBackmatter/Bibliography}
+\iftoggle{phd}{
+	\cleardoublepage\include{FrontBackmatter/Publications}
+}{}
 \cleardoublepage\include{FrontBackmatter/Declaration}
 %\cleardoublepage\include{FrontBackmatter/Colophon}
 % ********************************************************************
