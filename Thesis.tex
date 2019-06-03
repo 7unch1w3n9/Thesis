@@ -153,6 +153,16 @@
 %********************************************************************
 % Other Stuff in the Back
 %*******************************************************
+% Ugly hack: all remaining chapter bookmarks should be on the top level (not under Appendix)
+\makeatletter
+\renewcommand{\toclevel@chapter}{-1}
+\renewcommand{\toclevel@section}{0}
+\renewcommand{\toclevel@subsection}{1}
+\renewcommand{\toclevel@subsubsection}{2}
+\renewcommand{\toclevel@paragraph}{3}
+\renewcommand{\toclevel@subparagraph}{4}
+\makeatother
+
 \cleardoublepage\include{FrontBackmatter/Bibliography}
 \iftoggle{phd}{
 	\cleardoublepage\include{FrontBackmatter/Publications}
