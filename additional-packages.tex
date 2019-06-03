@@ -2,8 +2,8 @@
 
 \usepackage{lipsum} % for template text
 
-% for use in unnumbered chapters following bibliography
-\newcommand{\chapterEnd}[1]{
+% for use in unnumbered chapters in the front and back matter that should appear in ToC
+\newcommand{\chapterExtra}[1]{
 	\phantomsection
 	\manualmark
 	\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}%
