@@ -145,13 +145,16 @@ no sea takimata sanctus est Lorem ipsum dolor sit amet.}
 % ********************************************************************
 % Backmatter
 %*******************************************************
+\iftoggle{parts}{}{
+	\addtocontents{toc}{\protect\vspace{\beforebibskip}} % add space between main chapters and appendix if we do not use parts
+}
 \appendix
 %\renewcommand{\thechapter}{\alph{chapter}}
 \cleardoublepage
 \iftoggle{parts}{
 	\part{Appendix}
 }{}
-\include{Chapters/Appendix}
+\include{Appendices/SomeProof}
 %********************************************************************
 % Other Stuff in the Back
 %*******************************************************
