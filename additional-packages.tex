@@ -7,6 +7,10 @@
 
 \usepackage{lipsum} % for template text
 
+\iftoggle{phd}{
+	\usepackage[LabelsAligned]{currvita} % nice cv style
+}{}
+
 % for use in unnumbered chapters in the front and back matter that should appear in ToC
 \newcommand{\chapterExtra}[1]{
 	\phantomsection
