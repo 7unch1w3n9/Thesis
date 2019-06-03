@@ -121,16 +121,8 @@
 \usepackage{graphicx} %
 \usepackage{scrhack} % fix warnings when using KOMA with listings package
 \usepackage{xspace} % to get the spacing after macros right
-\PassOptionsToPackage{nopostdot,acronym,shortcuts,nonumberlist}{glossaries}
+\PassOptionsToPackage{style=long,nopostdot,acronym,shortcuts,nonumberlist,nolist}{glossaries}
   \usepackage{glossaries}
-\newglossarystyle{longacro}{%
-\setglossarystyle{long}% base this style on the list style
-\renewenvironment{theglossary}{%
-  \begin{longtable*}{lp{\glsdescwidth}}}%
-  {\end{longtable*}}%
-}
-\makeglossaries
-\renewcommand*{\glossarysection}[2][]{}
 \input{Acronyms.tex}
 
 % ****************************************************************************************************
