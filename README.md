@@ -18,6 +18,7 @@ This repository has the following main structure:
 * `classicthesis-config.tex` needs to adjusted to your needs (see below).
 * `classicthesis.sty` the `classicthesis` style file (no need to adapt).
 * `Hyphenation.tex` add custom rules if LaTeX screws up hyphenation.
+* `Macros.tex` add custom commands, e.g., symbols or often used expressions.
 * `make.bat` and `Makefile` for Windows and UNIX, respectively.
 * `Thesis.tex` the main file. Include additional chapters here.
 
