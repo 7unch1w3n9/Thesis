@@ -108,15 +108,19 @@ no sea takimata sanctus est Lorem ipsum dolor sit amet.}
 \iftoggle{phd}{
 	\include{FrontBackmatter/TitlepagePhD}
 	\include{FrontBackmatter/TitlebackPhD}
+	\cleardoublepage\include{FrontBackmatter/Dedication}
 }{
 	\include{FrontBackmatter/Titlepage}
 	\include{FrontBackmatter/Titleback}	
 }
-%\cleardoublepage\include{FrontBackmatter/Dedication}
 %\cleardoublepage\include{FrontBackmatter/Foreword}
 \cleardoublepage\include{FrontBackmatter/Abstract}
 \cleardoublepage\include{FrontBackmatter/Acknowledgments}
 \cleardoublepage\include{FrontBackmatter/Contents}
+\iftoggle{phd}{
+	\cleardoublepage\include{FrontBackmatter/PreviousPublications}
+	\cleardoublepage\include{FrontBackmatter/Collaborations}
+}{}
 %********************************************************************
 % Mainmatter
 %*******************************************************
