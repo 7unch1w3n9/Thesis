@@ -1,0 +1,64 @@
+% !TeX root = ../Thesis.tex
+
+%*******************************************************
+% Titlepage
+%*******************************************************
+\begin{titlepage}
+    %\pdfbookmark[1]{\myTitle}{titlepage}
+    % if you want the titlepage to be centered, uncomment and fine-tune the line below (KOMA classes environment)
+    \begin{addmargin}[-1cm]{\iftoggle{adrianstyle}{-2cm}{-3cm}}
+    \begin{center}
+    \begin{otherlanguage}{ngerman}
+        \large
+
+        \includegraphics[width=6cm]{gfx/logos/tud_logo}
+        
+        \vfill
+
+        \begingroup
+            \color{CTtitle}\spacedallcaps{\myTitle} \\ \bigskip
+        \endgroup
+
+        vom \myFacultyDE \\ 
+        der \myUni \\
+        genehmigte Dissertation \\
+        zur Erlangung des akademischen Grades \\
+        \myDegreePhD
+        
+        \vspace{2ex}
+
+        von \spacedlowsmallcaps{\myNameAndDegree} \vspace{2ex}
+        
+        geboren am \myBirthDate in \myBirthPlace.
+
+        \vfill
+
+        \medskip
+
+        Erstreferent: \myProf \\
+        Korreferent: \myOtherProf \\
+        
+        \vfill
+
+        \medskip
+        
+        Tag der Einreichung: \myTimeHandin \\
+        Tag der Disputation: \myTimePresent
+        
+        \vfill
+
+        \medskip
+        
+        \myLocation \myYear \\
+        Hochschulkennziffer \myUniKennziffer
+
+        \vfill
+
+        \medskip
+
+        \includegraphics[width=5cm]{gfx/logos/seemoo_logo} \\
+
+    \end{otherlanguage}
+    \end{center}
+    \end{addmargin}
+\end{titlepage}

@@ -105,8 +105,13 @@ no sea takimata sanctus est Lorem ipsum dolor sit amet.}
 %********************************************************************
 % Frontmatter
 %*******************************************************
-\include{FrontBackmatter/Titlepage}
-\include{FrontBackmatter/Titleback}
+\iftoggle{phd}{
+	\include{FrontBackmatter/TitlepagePhD}
+	\include{FrontBackmatter/TitlebackPhD}
+}{
+	\include{FrontBackmatter/Titlepage}
+	\include{FrontBackmatter/Titleback}	
+}
 %\cleardoublepage\include{FrontBackmatter/Dedication}
 %\cleardoublepage\include{FrontBackmatter/Foreword}
 \cleardoublepage\include{FrontBackmatter/Abstract}
