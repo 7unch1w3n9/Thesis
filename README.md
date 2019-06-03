@@ -29,8 +29,6 @@ There are several configuration parameters that you need to adjust.
 
 Adjust all the `\my<X>` variables in [`classicthesis-config.tex`](./classicthesis-config.tex) such as your name and title of your thesis.
 
-Currently, you manually have to replicate some of this information to the `xmpdata` file in [`Thesis.tex`](./Thesis.tex) to create proper PDF meta data.
-
 ### Style
 
 You can choose between different styles for your thesis. You can enable them by uncommenting the respective `\toggletrue{<X>}` calls in [`Thesis.tex`](./Thesis.tex) Currently, these are:

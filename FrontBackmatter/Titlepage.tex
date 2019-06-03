@@ -4,7 +4,7 @@
 % Titlepage
 %*******************************************************
 \begin{titlepage}
-    %\pdfbookmark[1]{\myTitle}{titlepage}
+    %\pdfbookmark[1]{\myTitle{}}{titlepage}
     % if you want the titlepage to be centered, uncomment and fine-tune the line below (KOMA classes environment)
     \begin{addmargin}[-1cm]{\iftoggle{adrianstyle}{-2cm}{-3cm}}
     \begin{center}
@@ -15,25 +15,25 @@
         \vfill
 
         \begingroup
-            \color{CTtitle}\spacedallcaps{\myTitle} \\ \bigskip
+            \color{CTtitle}\spacedallcaps{\myTitle{}} \\ \bigskip
         \endgroup
 
-        \spacedlowsmallcaps{\myName}
+        \spacedlowsmallcaps{\myName{}}
 
         \vfill
 
         \medskip
 
-        \myDegree \\ \medskip
-        \myTime
+        \myDegree{} \\ \medskip
+        \myTime{}
 
         \bigskip
 
         \vfill
 
-        \myDepartment \\
-        \myFaculty \\[0.2cm]
-        %\myUni \\
+        \myDepartment{} \\
+        \myFaculty{} \\[0.2cm]
+        %\myUni{} \\
         \includegraphics[width=5cm]{gfx/logos/seemoo_logo} \\
 
         %\vfill
