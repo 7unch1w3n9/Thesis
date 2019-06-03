@@ -30,9 +30,9 @@ Here is an equation that you can reference:
 
 Take a look in the following list to reference sections, figures and equations:
 \begin{itemize}
-  \item \autoref{sec:first_section}
-  \item \autoref{fig:wiretapchannel}
-  \item \autoref{eqn:example}
+  \item \Cref{sec:first_section}
+  \item \Cref{fig:wiretapchannel}
+  \item \Cref{eqn:example}
 \end{itemize}
 
 \subsection{Acronyms}
@@ -45,7 +45,7 @@ occurrence \gls{SNR}, second occurrence \gls{SNR}, plural \glspl{SNR}.
 
 \sloppy
 When using figures, use vector graphics whenever possible. In
-\autoref{fig:wiretapchannel} and \autoref{fig:example} are some examples to
+\cref{fig:wiretapchannel,fig:example} are some examples to
 generate vector graphics directly from \LaTeX code. The second example is based
 on the \emph{matlab2tikz} script for matlab. You find an example in the
 \mbox{\emph{gfx/matlab/create\_example\_graph.m}} file. TikZ is used to generate
@@ -88,7 +88,7 @@ enough figures to fill a page only with figures.
 
 \subsection{Examples on Tables}
 
-You can find an example table in \autoref{tab:disasters} using the \emph{tabular} environment. Note the use of horizontal lines from the \emph{booktabs} package (\lstinline|\toprule|, \lstinline|\midrule|, and \lstinline|\bottomrule|) and removed whitespace at both sides of the table (\lstinline|@{}|) as proposed by Markus Püschel.\footnote{\url{https://www.inf.ethz.ch/personal/markusp/teaching/guides/guide-tables.pdf}}
+You can find an example table in \cref{tab:disasters} using the \emph{tabular} environment. Note the use of horizontal lines from the \emph{booktabs} package (\lstinline|\toprule|, \lstinline|\midrule|, and \lstinline|\bottomrule|) and removed whitespace at both sides of the table (\lstinline|@{}|) as proposed by Markus Püschel.\footnote{\url{https://www.inf.ethz.ch/personal/markusp/teaching/guides/guide-tables.pdf}}
 
 \begin{table}
 \centering
