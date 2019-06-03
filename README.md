@@ -37,6 +37,10 @@ You can choose between different styles for your thesis. You can enable them by 
 * **Use parts.** The `parts` toggle will add another layer of structure to your thesis. Only use this if your thesis is particulary long or additional structure makes sense.
 * **PhD thesis.** The `phd` toggle adds additional front and back matter pages to the template that are relevant if you write a PhD thesis.
 
+### Drafting mode
+
+To enable a drafting mode (prints version number and date in footer) set the `drafting` option in `classicthesis-config.tex`](./classicthesis-config.tex) to `true`.
+
 ## Build
 
 Use your IDE of choice or simply call
