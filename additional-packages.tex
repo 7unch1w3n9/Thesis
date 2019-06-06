@@ -11,15 +11,6 @@
 	\usepackage[LabelsAligned]{currvita} % nice cv style
 }{}
 
-% for use in unnumbered chapters in the front and back matter that should appear in ToC
-\newcommand{\chapterExtra}[1]{
-	\phantomsection
-	\manualmark
-	\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}%
-	\addcontentsline{toc}{chapter}{\tocEntry{#1}}%
-	\chapter*{#1}%
-}
-
 % TikZ/PGFPlots
 \usepackage{tikz}
 \usepackage{pgfplots}
