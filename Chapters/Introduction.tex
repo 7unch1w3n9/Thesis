@@ -92,11 +92,9 @@ You can find an example table in \cref{tab:disasters} using the \emph{tabular} e
 
 \begin{table}
 \centering
-\caption{Large-scale natural disasters in the last ten years}
-\label{tab:disasters}
 \begin{tabular}{@{} lclr @{}} % @{} removes white spaces
 	\toprule
-	\textsc{Disaster} & \textsc{Year} & \textsc{Country} & \textsc{Area (\textnormal{km$^2$})} \\
+	\tableheadline{Disaster} & \tableheadline{Year} & \tableheadline{Country} & \tableheadline{Area (km\textsuperscript{2})} \\
 	\midrule
 	Nepal earthquake & 2015 & Nepal & 3\,610 \\
 	Cyclone Pam & 2015 & Vanuatu & 12\,190 \\
@@ -112,6 +110,8 @@ You can find an example table in \cref{tab:disasters} using the \emph{tabular} e
 	Cyclone Nargis & 2008 & Myanmar & 676\,578 \\
 	\bottomrule
 \end{tabular}
+\caption{Large-scale natural disasters in the last ten years}
+\label{tab:disasters}
 \end{table}
 
 \section{Margin Notes}
