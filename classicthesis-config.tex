@@ -144,24 +144,23 @@
 % 5. Setup code listings
 % ****************************************************************************************************
 \usepackage{listings}
-%\lstset{emph={trueIndex,root},emphstyle=\color{BlueViolet}}%\underbar} % for special keywords
-\lstset{language=[LaTeX]Tex,%C++,
-  morekeywords={PassOptionsToPackage,selectlanguage},
-  keywordstyle=\color{RoyalBlue},%\bfseries,
-  basicstyle=\small\ttfamily,
-  %identifierstyle=\color{NavyBlue},
-  commentstyle=\color{Green}\ttfamily,
-  stringstyle=\rmfamily,
-  numbers=none,%left,%
-  numberstyle=\scriptsize,%\tiny
-  stepnumber=5,
-  numbersep=8pt,
+\lstset{
+  % color scheme follows template
+  commentstyle=\color{CTsemi},
+  keywordstyle={\color{CTtitle}},
+  stringstyle=\color{CTcitation},
+  basicstyle=\ttfamily\lst@ifdisplaystyle\small\fi, % use normal font size in \lstinline
+  emphstyle={\color{CTlink}},
+  tabsize=2,
   showstringspaces=false,
+  captionpos=b, % caption below listing
+  %belowcaptionskip=.75\baselineskip
   breaklines=true,
-  %frameround=ftff,
-  %frame=single,
-  belowcaptionskip=.75\baselineskip
-  %frame=L
+  frame=tb,
+  numberstyle=\scriptsize,%\tiny
+  numbers=left,%none,%
+  stepnumber=1,
+  numbersep=8pt,
 }
 % ****************************************************************************************************
 
