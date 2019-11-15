@@ -1,5 +1,5 @@
 DOCUMENT := Thesis
-LATEXMK := latexmk -pdf -bibtex -silent
+LATEXMK := latexmk -pdf -bibtex
 
 .PHONY: document sort-acronyms clean
 

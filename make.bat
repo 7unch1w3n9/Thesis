@@ -1,7 +1,7 @@
 @ECHO OFF
 SETLOCAL
 SET DOCUMENT=Thesis
-SET LATEXMK=latexmk -pdf -bibtex -silent
+SET LATEXMK=latexmk -pdf -bibtex
 
 IF [%1] == [] GOTO default
 IF [%1] == [document] GOTO document
