@@ -1,8 +1,11 @@
 % !TeX root = ../Thesis.tex
 
+% Vorgaben zum Titelblatt einer Dissertation: https://www.intern.tu-darmstadt.de/media/dezernat_ii/promotionen_dokumente/Dissertation-Titelblatt.de.pdf
+
 %*******************************************************
 % Titlepage
 %*******************************************************
+\pdfbookmark[1]{Cover}{cover}
 \begin{titlepage}
     %\pdfbookmark[1]{\myTitle{}}{titlepage}
     % if you want the titlepage to be centered, uncomment and fine-tune the line below (KOMA classes environment)
@@ -19,42 +22,45 @@
             \color{CTtitle}\spacedallcaps{\myTitle{}} \\ \bigskip
         \endgroup
 
-        vom \myFacultyDE{} \\ 
-        der \myUni{} \\
-        genehmigte Dissertation \\
+        \vfill
+
+        Vom \myFacultyDE{} der \\ 
+        \myUni{} genehmigte
+
+        \vspace{2ex}
+
+        \spacedlowsmallcaps{Dissertation}
+
+        \vspace{2ex}
+
         zur Erlangung des akademischen Grades \\
         \myDegreePhD{}
         
         \vspace{2ex}
 
-        von \spacedlowsmallcaps{\myNameAndDegree{}} \vspace{2ex}
+        von
+
+        \vspace{2ex}
+
+        \spacedlowsmallcaps{\myNameAndDegree{}}
+
+        \vspace{2ex}
         
         geboren am \myBirthDate{} in \myBirthPlace{}.
 
         \vfill
 
-        \medskip
+        \begin{tabular}{r@{~}l}
+        Erstreferent: & \myProf{} \\
+        Korreferent: & \myOtherProf{} \\
+        \end{tabular}
 
-        Erstreferent: \myProf{} \\
-        Korreferent: \myOtherProf{} \\
-        
         \vfill
-
-        \medskip
         
-        Tag der Einreichung: \myTimeHandin{} \\
-        Tag der Disputation: \myTimePresent{}
-        
-        \vfill
-
-        \medskip
-        
-        \myLocation{} \myYear{} \\
+        \myLocation{} \myYearPresent{} \\
         Hochschulkennziffer \myUniKennziffer{}
 
         \vfill
-
-        \medskip
 
         \includegraphics[width=5cm]{gfx/logos/seemoo_logo} \\
 
