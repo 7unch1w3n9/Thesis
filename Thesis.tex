@@ -105,6 +105,9 @@
 %********************************************************************
 % Frontmatter
 %*******************************************************
+\iftoggle{parts}{
+	\include{Parts/BackMatter}
+}{}
 \iftoggle{phd}{
 	\include{FrontBackmatter/TitlepagePhD}
 	\include{FrontBackmatter/TitlebackPhD}
@@ -118,12 +121,15 @@
 \cleardoublepage\include{FrontBackmatter/Acknowledgments}
 \cleardoublepage\include{FrontBackmatter/Contents}
 \iftoggle{phd}{
+	\begin{refsection}[own] % use numbering of list of publications
 	\cleardoublepage\include{FrontBackmatter/PreviousPublications}
 	\cleardoublepage\include{FrontBackmatter/Collaborations}
+	\end{refsection}
 }{}
 %********************************************************************
 % Mainmatter
 %*******************************************************
+\addtocounter{table}{-1} % otherwise starts counting from 2
 \cleardoublepage
 \pagestyle{scrheadings}
 \pagenumbering{arabic}
@@ -167,16 +173,9 @@
 %********************************************************************
 % Other Stuff in the Back
 %*******************************************************
-% Ugly hack: all remaining chapter bookmarks should be on the top level (not under Appendix)
-\makeatletter
-\renewcommand{\toclevel@chapter}{-1}
-\renewcommand{\toclevel@section}{0}
-\renewcommand{\toclevel@subsection}{1}
-\renewcommand{\toclevel@subsubsection}{2}
-\renewcommand{\toclevel@paragraph}{3}
-\renewcommand{\toclevel@subparagraph}{4}
-\makeatother
-
+\iftoggle{parts}{
+	\include{Parts/BackMatter}
+}{}
 \cleardoublepage\include{FrontBackmatter/Bibliography}
 \iftoggle{phd}{
 	\cleardoublepage\include{FrontBackmatter/Publications}
