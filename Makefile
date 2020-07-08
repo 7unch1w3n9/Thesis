@@ -13,6 +13,11 @@ document:
 	@echo "Build document"
 	$(LATEXMK) $(DOCUMENT)
 
+gitinfo2-hooks: gitinfo2_post-xxx.sample
+	cp gitinfo2_post-xxx.sample .git/hooks/post-checkout
+	cp gitinfo2_post-xxx.sample .git/hooks/post-commit
+	cp gitinfo2_post-xxx.sample .git/hooks/post-merge
+
 clean:
 	@ echo "Clean up"
 	$(LATEXMK) -C

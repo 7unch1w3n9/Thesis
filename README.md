@@ -41,7 +41,13 @@ You can choose between different styles for your thesis. You can enable them by 
 
 ### Drafting mode
 
-To enable a drafting mode (prints version number and date in footer) set the `drafting` option in [`classicthesis-config.tex`](./classicthesis-config.tex) to `true`.
+To enable a drafting mode (prints date, version number, and git commit hash in footer) set the `drafting` option in [`classicthesis-config.tex`](./classicthesis-config.tex) to `true`.
+
+To display the git commit hash, you have to install and trigger the [`gitinfo2`](https://ctan.org/pkg/gitinfo2) hooks once via
+```
+make gitinfo2-hooks
+git checkout master
+```
 
 ## Build
 
