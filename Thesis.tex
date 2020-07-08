@@ -74,7 +74,7 @@
 % Bibliographies
 %*******************************************************
 \addbibresource{Bibliography.bib}
-\addbibresource[label=ownpubs]{AuthorPublications.bib}
+\addbibresource[label=own]{AuthorPublications.bib}
 
 %********************************************************************
 % Hyphenation
@@ -122,7 +122,7 @@
 \cleardoublepage\include{FrontBackmatter/Contents}
 \iftoggle{phd}{
 	\begin{refsection}[own] % use numbering of list of publications
-	\cleardoublepage\include{FrontBackmatter/PreviousPublications}
+	\cleardoublepage\include{FrontBackmatter/Publications}
 	\cleardoublepage\include{FrontBackmatter/Collaborations}
 	\end{refsection}
 }{}
@@ -178,7 +178,6 @@
 }{}
 \cleardoublepage\include{FrontBackmatter/Bibliography}
 \iftoggle{phd}{
-	\cleardoublepage\include{FrontBackmatter/Publications}
 	%\cleardoublepage\include{FrontBackmatter/CurriculumVitae} % not required in final submission
 	\cleardoublepage\include{FrontBackmatter/DeclarationPhD}
 }{

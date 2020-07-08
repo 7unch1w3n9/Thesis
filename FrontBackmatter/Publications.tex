@@ -3,14 +3,32 @@
 %*******************************************************
 % Publications
 %*******************************************************
-\chapterExtra{Author's Publications}
+\chapterExtra{List of Publications}
+\label{ch:AuthorPublications}
 
-This might come in handy for PhD theses: some ideas and figures have appeared previously in the following publications:
+During the course of writing this thesis, I co-authored several papers and articles that I list below.
 
-\begin{refsection}[ownpubs]
-    \small
-    \nocite{*} % is local to to the enclosing refsection
-    \printbibliography[heading=none]
-\end{refsection}
+\nocite{*} % print all references
 
-\emph{Attention}: This requires a separate run of \texttt{bibtex} for your \texttt{refsection}, \eg, \texttt{ClassicThesis1-blx} for this file. You might also use \texttt{biber} as the backend for \texttt{biblatex}. See also \url{http://tex.stackexchange.com/questions/128196/problem-with-refsection}.
+
+\section*{Journal and Magazine Articles}
+
+{\small\printbibliography[heading=none,type=article,notkeyword=underreview]}
+
+
+\section*{Conference and Workshop Papers}
+
+{\small\printbibliography[heading=none,type=inproceedings,notkeyword=underreview,notkeyword=posterdemo]}
+
+
+\section*{Posters and Demonstrators}
+
+{\small\printbibliography[heading=none,type=inproceedings,notkeyword=underreview,keyword=posterdemo]}
+
+
+\section*{Under Peer Review}
+
+{\small\printbibliography[heading=none,type=article,keyword=underreview]}
+
+
+\label{ch:AuthorPublicationsEnd}

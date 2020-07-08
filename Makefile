@@ -1,5 +1,5 @@
 DOCUMENT := Thesis
-LATEXMK := latexmk -pdf -bibtex
+LATEXMK := latexmk -e '$$max_repeat=6' -pdf -bibtex -synctex=1
 
 .PHONY: document sort-acronyms clean
 
