@@ -15,7 +15,8 @@ This repository has the following main structure:
 * `AuthorPublications.bib` for a PhD thesis, contains all publications of the author that will appear in a separate chapter at the end.
 * `Acronyms.tex` contains--you guessed it--acronym definitions.
 * `Bibliography.bib` contains all your bibtex references.
-* `classicthesis-config.tex` needs to adjusted to your needs (see below).
+* `classicthesis-config.tex` can be adjusted to your needs (see below).
+* `classicthesis-personal-info.tex` must be adjusted (see below).
 * `classicthesis.sty` the `classicthesis` style file (no need to adapt).
 * `Hyphenation.tex` add custom rules if LaTeX screws up hyphenation.
 * `Macros.tex` add custom commands, e.g., symbols or often used expressions.
@@ -28,7 +29,7 @@ There are several configuration parameters that you need to adjust.
 
 ### Meta data
 
-Adjust all the `\my<X>` variables in [`classicthesis-config.tex`](./classicthesis-config.tex) such as your name and title of your thesis.
+Adjust all the `\my<X>` variables in [`classicthesis-personal-info.tex`](./classicthesis-personal-info.tex) such as your name and title of your thesis.
 
 ### Style
 
@@ -40,7 +41,7 @@ You can choose between different styles for your thesis. You can enable them by 
 
 ### Drafting mode
 
-To enable a drafting mode (prints version number and date in footer) set the `drafting` option in `classicthesis-config.tex`](./classicthesis-config.tex) to `true`.
+To enable a drafting mode (prints version number and date in footer) set the `drafting` option in [`classicthesis-config.tex`](./classicthesis-config.tex) to `true`.
 
 ## Build
 
