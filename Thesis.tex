@@ -28,6 +28,17 @@
 % PLEASE SEE ALSO THE AUTHORS' NOTE REGARDING THIS LICENSE
 % IN THE DOCUMENTATION (ClassicThesis.pdf --> Chapter 1 / Chapter01.tex)
 % **************************************************************************************************************
+
+% Before `documentclass` as recommended by pdfx package
+\input{classicthesis-personal-info}
+\begin{filecontents*}{\jobname.xmpdata}
+\Title{\myTitle}
+\Author{\myName}
+\Copyright{Copyright \copyright\ \myYearPublication "\myName"}
+%\Keywords{Wi-Fi\sep Reverse Engineering\sep macOS}
+\Subject{\myAbstract} % Make sure to update your abstract!
+\end{filecontents*}
+
 \RequirePackage{silence} % :-\
     \WarningFilter{scrreprt}{Usage of package `titlesec'}
     %\WarningFilter{scrreprt}{Activating an ugly workaround}
@@ -36,6 +47,12 @@
                 headinclude,footinclude,cleardoublepage=empty,abstract=on,
                 BCOR=5mm,paper=a4,fontsize=11pt
                 ]{scrreprt}
+
+%********************************************************************
+% PDF/A for TUbama
+%*******************************************************
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\usepackage[a-1b]{pdfx}
 
 %********************************************************************
 % Note: Make all your adjustments in here
@@ -73,19 +90,6 @@
 % Macros
 %*******************************************************
 \input{Macros}
-
-% ****************************************************************************************************
-% PDF/A for TUbama
-% ****************************************************************************************************
-\usepackage[a-1b]{pdfx}
-\usepackage{filecontents}
-\begin{filecontents*}{\jobname.xmpdata}
-\Title{\myTitle}
-\Author{\myName}
-\Copyright{Copyright \copyright\ \myYearPublication "\myName"}
-\Keywords{} % \Keywords{Wi-Fi\sep Reverse Engineering\sep macOS}
-\Subject{\myAbstract}
-\end{filecontents*}
 
 % ********************************************************************
 % GO!GO!GO! MOVE IT!
