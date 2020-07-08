@@ -19,7 +19,19 @@
 	\usepackage[LabelsAligned]{currvita} % nice cv style
 }{}
 
-\newcommand{\shorturl}[2]{\href{#1}{\nolinkurl{#2}}} % useful for typesetting DOIs and URNs
+% to enable wide text/floats taking the space of margin notes (435pt instead of 336pt)
+% note that this changes the \linewidth (not \textwidth), so follow this example
+% to include a wide figure:
+%\begin{figure}
+%\begin{wide}
+%	\includegraphics[width=\linewidth]{gfx/logos/tud_logo}
+%	\caption{Athene logo of TU Darmstadt.}
+%\end{wide}
+%\end{figure}
+\usepackage[strict]{changepage}
+\newenvironment{wide}%
+{\begin{adjustwidth*}{}{-\marginparsep-\marginparwidth}}%
+{\end{adjustwidth*}}
 
 % TikZ/PGFPlots
 \usepackage{tikz}
