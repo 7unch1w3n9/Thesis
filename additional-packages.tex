@@ -33,7 +33,7 @@
 \setlength{\fullwidthlen}{\marginparwidth}
 \addtolength{\fullwidthlen}{\marginparsep}
 \newenvironment{wide}{%
-  \begin{adjustwidth*}{}{-\fullwidthlen}%
+  \begin{adjustwidth*}{}{-\fullwidthlen}\hsize=\linewidth%
 }{%
   \end{adjustwidth*}%
 }
