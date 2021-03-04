@@ -29,9 +29,14 @@
 %\end{wide}
 %\end{figure}
 \usepackage[strict]{changepage}
-\newenvironment{wide}%
-{\begin{adjustwidth*}{}{-\marginparsep-\marginparwidth}}%
-{\end{adjustwidth*}}
+\newlength{\fullwidthlen}
+\setlength{\fullwidthlen}{\marginparwidth}
+\addtolength{\fullwidthlen}{\marginparsep}
+\newenvironment{wide}{%
+  \begin{adjustwidth*}{}{-\fullwidthlen}%
+}{%
+  \end{adjustwidth*}%
+}
 
 % TikZ/PGFPlots
 \usepackage{tikz}
