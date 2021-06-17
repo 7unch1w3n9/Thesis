@@ -1,5 +1,8 @@
 # SEEMOO Thesis Template
 
+[![Pipeline status](https://dev.seemoo.tu-darmstadt.de/mschmittner/seemoo-thesis-template/badges/master/pipeline.svg)](https://dev.seemoo.tu-darmstadt.de/mschmittner/seemoo-thesis-template/-/tree/master)
+[![Download latest PDF](https://img.shields.io/badge/download-PDF-informational)](https://dev.seemoo.tu-darmstadt.de/mschmittner/seemoo-thesis-template/-/jobs/artifacts/master/file/Thesis.pdf?job=build)
+
 This is a LaTeX template to be used for all theses written at SEEMOO. It's based on the [`classicthesis`](https://ctan.org/pkg/classicthesis) package but includes some specific adjustments for SEEMOO and TU Darmstadt. This README is supposed to get you started quickly, avoid frustration, and let you spend more time for working on your actual project.
 
 *If you have a bug fix or general improvment, don't keep them to yourself but create a pull request!*
