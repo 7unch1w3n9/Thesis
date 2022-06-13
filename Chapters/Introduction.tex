@@ -60,28 +60,29 @@ enough figures to fill a page only with figures.
 
 \begin{figure}
 \centering
-\begin{tikzpicture}[node distance=6mm]
-\node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white]
-		(source) {Source};
-\node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white, right=of source]
-		(encoder) {Encoder};
-\node[dspsquare,minimum height=3.2em, minimum width=7em,text height=2em, fill=white, right=of encoder]
-		(mainch) {Main Channel\\$Q_M$};
-\node[dspnodefull, right=of mainch] (n1) {};
-\node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white, right=of n1]
-		(decoder) {Decoder};
-\node[coordinate,right=of decoder] (n2) {};
-\node[dspsquare,minimum height=3.2em, minimum width=10em,text height=2em, fill=white, below=1cm of n1]
-		(wiretapch) {Wiretap Channel\\$Q_W$};
-\node[coordinate,below=of wiretapch] (n3) {};
+% TODO: Does not compile on overleaf. 
+% \begin{tikzpicture}[node distance=6mm]
+% \node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white]
+% 		(source) {Source};
+% \node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white, right=of source]
+% 		(encoder) {Encoder};
+% \node[dspsquare,minimum height=3.2em, minimum width=7em,text height=2em, fill=white, right=of encoder]
+% 		(mainch) {Main Channel\\$Q_M$};
+% \node[dspnodefull, right=of mainch] (n1) {};
+% \node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white, right=of n1]
+% 		(decoder) {Decoder};
+% \node[coordinate,right=of decoder] (n2) {};
+% \node[dspsquare,minimum height=3.2em, minimum width=10em,text height=2em, fill=white, below=1cm of n1]
+% 		(wiretapch) {Wiretap Channel\\$Q_W$};
+% \node[coordinate,below=of wiretapch] (n3) {};
 
-\draw[dspconn] (source) -- node[midway,above] {$S^K$} (encoder);
-\draw[dspconn] (encoder) -- node[midway,above] {$X^N$} (mainch);
-\draw[dspconn] (mainch) -- node[midway,above] {$Y^N$} (decoder);
-\draw[dspconn] (decoder) -- node[midway,above] {$S^K$} (n2);
-\draw[dspconn] (n1) -- (wiretapch);
-\draw[dspconn] (wiretapch) -- (n3) node[below] {$Z^N$};
-\end{tikzpicture}
+% \draw[dspconn] (source) -- node[midway,above] {$S^K$} (encoder);
+% \draw[dspconn] (encoder) -- node[midway,above] {$X^N$} (mainch);
+% \draw[dspconn] (mainch) -- node[midway,above] {$Y^N$} (decoder);
+% \draw[dspconn] (decoder) -- node[midway,above] {$S^K$} (n2);
+% \draw[dspconn] (n1) -- (wiretapch);
+% \draw[dspconn] (wiretapch) -- (n3) node[below] {$Z^N$};
+% \end{tikzpicture}
 \caption[The wiretap channel]{The wiretap channel (source: \cite{1975:Wyner})}
 \label{fig:wiretapchannel}
 \end{figure}
@@ -132,7 +133,8 @@ per double page.
 \setlength\figurewidth{0.86\textwidth}
 % uncomment the following line to recompile the figure when it changes otherwise a cached version is used
 %\tikzset{external/remake next}
-\input{gfx/matlab/tikz/example.tikz}
+%TODO: Does not compile on overleaf 
+% \input{gfx/matlab/tikz/example.tikz}
 \caption[Caption for list of figures]{Caption of figure}
 \label{fig:example}
 \end{figure}
