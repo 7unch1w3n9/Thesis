@@ -2,7 +2,7 @@ variables:
   MAINPDF: "Thesis.pdf"
 
 build:
-  image: danteev/texlive
+  image: texlive/texlive
   stage: build
   script:
     - make
