@@ -18,12 +18,62 @@ there is an indentation.
 
 Here is an equation without numbers for referencing:
 \begin{align*}
-\underbrace{\begin{pmatrix}\mathcal{B}_1\\\mathcal{B}_2\\\vdots\\\mathcal{B}_R\end{pmatrix}}_\mathcal{B} &= \underbrace{\begin{pmatrix}H_{1,1} & H_{1,2} & \hdots & H_{1,T}\\H_{2,1} & H_{2,2} & \hdots & H_{2,T}\\\vdots & \vdots & \ddots & \vdots\\H_{R,1} & H_{R,2} & \hdots & H_{R,T}\end{pmatrix}}_{H_{A\rightarrow B}}\cdot \underbrace{\begin{pmatrix}\mathcal{A}_1\\\mathcal{A}_2\\\vdots\\\mathcal{A}_T\end{pmatrix}}_\mathcal{A}
+\underbrace{
+	\begin{pmatrix}
+		\mathcal{B}_1 \\
+		\mathcal{B}_2 \\
+		\vdots        \\
+		\mathcal{B}_R
+	\end{pmatrix}
+}_{\mathcal{B}}
+=
+\underbrace{
+	\begin{pmatrix}
+		H_{1,1} & H_{1,2} & \hdots & H_{1,T} \\
+		H_{2,1} & H_{2,2} & \hdots & H_{2,T} \\
+		\vdots  & \vdots  & \ddots & \vdots  \\
+		H_{R,1} & H_{R,2} & \hdots & H_{R,T}
+	\end{pmatrix}
+}_{H_{A\rightarrow B}}
+\cdot
+\underbrace{
+	\begin{pmatrix}
+		\mathcal{A}_1 \\
+		\mathcal{A}_2 \\
+		\vdots        \\
+		\mathcal{A}_T
+	\end{pmatrix}}_{\mathcal{A}}
 \end{align*}
 
 Here is an equation that you can reference:
 \begin{align}
-\underbrace{\begin{pmatrix}\mathcal{B}_1\\\mathcal{B}_2\\\vdots\\\mathcal{B}_R\end{pmatrix}}_\mathcal{B} &= \underbrace{\begin{pmatrix}H_{1,1} & H_{1,2} & \hdots & H_{1,T}\\H_{2,1} & H_{2,2} & \hdots & H_{2,T}\\\vdots & \vdots & \ddots & \vdots\\H_{R,1} & H_{R,2} & \hdots & H_{R,T}\end{pmatrix}}_{H_{A\rightarrow B}}\cdot \underbrace{\begin{pmatrix}\mathcal{A}_1\\\mathcal{A}_2\\\vdots\\\mathcal{A}_T\end{pmatrix}}_\mathcal{A}\label{eqn:example}
+\underbrace{
+	\begin{pmatrix}
+		\mathcal{B}_1 \\
+		\mathcal{B}_2 \\
+		\vdots        \\
+		\mathcal{B}_R
+	\end{pmatrix}
+}_{\mathcal{B}}
+=
+\underbrace{
+	\begin{pmatrix}
+		H_{1,1} & H_{1,2} & \hdots & H_{1,T} \\
+		H_{2,1} & H_{2,2} & \hdots & H_{2,T} \\
+		\vdots  & \vdots  & \ddots & \vdots  \\
+		H_{R,1} & H_{R,2} & \hdots & H_{R,T}
+	\end{pmatrix}
+}_{H_{A\rightarrow B}}
+\cdot
+\underbrace{
+	\begin{pmatrix}
+		\mathcal{A}_1 \\
+		\mathcal{A}_2 \\
+		\vdots        \\
+		\mathcal{A}_T
+	\end{pmatrix}
+}_{\mathcal{A}}
+\label{eqn:example}
 \end{align}
 
 \subsection{Referencing}
@@ -89,7 +139,11 @@ enough figures to fill a page only with figures.
 
 \subsection{Examples on Tables}
 
-You can find an example table in \cref{tab:disasters} using the \emph{tabular} environment. Note the use of horizontal lines from the \emph{booktabs} package (\lstinline|\toprule|, \lstinline|\midrule|, and \lstinline|\bottomrule|) and removed whitespace at both sides of the table (\lstinline|@{}|) as proposed by Markus Püschel.\footnote{\url{https://www.inf.ethz.ch/personal/markusp/teaching/guides/guide-tables.pdf}}
+You can find an example table in \cref{tab:disasters} using the \emph{tabular} environment.
+Note the use of horizontal lines from the \emph{booktabs} package
+(\lstinline|\toprule|, \lstinline|\midrule|, and \lstinline|\bottomrule|) and removed
+whitespace at both sides of the table (\lstinline|@{}|) as proposed by Markus
+Püschel.\footnote{\url{https://www.inf.ethz.ch/personal/markusp/teaching/guides/guide-tables.pdf}}
 
 \begin{table}
 \centering
