@@ -11,7 +11,7 @@
   \manualmark
   \markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}%
   \addtocontents{toc}{\protect\vspace{\beforebibskip}}%
-  \addcontentsline{toc}{chapter}{\tocEntry{#1}}%
+  \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{#1}}{#1}}%
   \chapter*{#1}%
 }
 \printbibliography[heading=bibintoc]
