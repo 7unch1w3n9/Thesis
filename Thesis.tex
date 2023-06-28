@@ -138,28 +138,14 @@
 \cleardoublepage
 \iftoggle{parts}{
 	\ctparttext{The first chapter of this part gives an introduction and a motivation to this thesis, followed by a presentation of related work found in the area of physical layer security. In the third chapter, we present some definitions and background information to make it easier for the reader to quickly understand the subsequent parts of this thesis.}
-	% When using \part{}, the generated PDF bookmark has a leading whitespace for unknown reasons.
-	% Using hyperref's \texorpdfstring within \part{} does not fix the problem.
-	% Workaround: add PDF bookmark manually (without a leading whitespace)
-	\phantomsection
-	\pdfbookmark[-1]{Introduction}{Introduction}
-	% Temporarily disable generation of PDF bookmark to prevent creation with a leading whitespace
-	\hypersetup{bookmarksdepth=-2}
-	\part{Introduction}
-	\hypersetup{bookmarksdepth}
+	\partExtra{Introduction}
 }{}
 \include{Chapters/Introduction}
 \include{Chapters/RelatedWork}
 \iftoggle{parts}{
 	\cleardoublepage
 	\ctparttext{The contribution starts with a design chapter, where we mathematically describe the design of the physical layer security system, as well as the adaptive filter of the attacker. After the design follows the implementation on WARP nodes. Here we give an insight into the challenges of implementing the designed MIMO communication system. The last chapter concentrates on evaluating the performance of our proposed attack in simulation and practice.}
-	% Workaround: add PDF bookmark manually (without a leading whitespace)
-	\phantomsection
-	\pdfbookmark[-1]{Contribution}{Contribution}
-	% Temporarily disable generation of PDF bookmark to prevent creation with a leading whitespace
-	\hypersetup{bookmarksdepth=-2}
-	\part{Contribution}
-	\hypersetup{bookmarksdepth}
+	\partExtra{Contribution}
 }{}
 \include{Chapters/Design}
 \include{Chapters/Implementation}
@@ -167,13 +153,7 @@
 \iftoggle{parts}{
 	\cleardoublepage
 	\ctparttext{After the evaluation, we further discuss the results and give an outlook. In addition, we finish this work with conclusions.}
-	% Workaround: add PDF bookmark manually (without a leading whitespace)
-	\phantomsection
-	\pdfbookmark[-1]{Discussion and Conclusions}{DiscussionConclusions}
-	% Temporarily disable generation of PDF bookmark to prevent creation with a leading whitespace
-	\hypersetup{bookmarksdepth=-2}
-	\part{Discussion and Conclusions}
-	\hypersetup{bookmarksdepth}
+	\partExtra{Discussion and Conclusions}
 }{}
 \include{Chapters/Discussion}
 \include{Chapters/Conclusions}
@@ -187,13 +167,7 @@
 %\renewcommand{\thechapter}{\alph{chapter}}
 \cleardoublepage
 \iftoggle{parts}{
-	% Workaround: add PDF bookmark manually (without a leading whitespace)
-	\phantomsection
-	\pdfbookmark[-1]{Appendix}{Appendix}
-	% Temporarily disable generation of PDF bookmark to prevent creation with a leading whitespace
-	\hypersetup{bookmarksdepth=-2}
-	\part{Appendix}
-	\hypersetup{bookmarksdepth}
+	\partExtra{Appendix}
 }{}
 \include{Appendices/SomeProof}
 %********************************************************************
