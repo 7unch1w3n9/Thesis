@@ -1,7 +1,7 @@
 @ECHO OFF
 SETLOCAL
-SET DOCUMENT=Thesis
-SET LATEXMK=latexmk -pdf -bibtex
+SET DOCUMENT=src/Thesis
+SET LATEXMK=latexmk -e '$$max_repeat=6' -pdf -bibtex -synctex=1 -cd
 
 IF [%1] == [] GOTO default
 IF [%1] == [document] GOTO document
@@ -16,7 +16,7 @@ GOTO :EOF
 
 :clean
 ECHO clean up
-%LATEXMK% -C
-DEL /F pdfa.xmpi 2>nul
-DEL /F %DOCUMENT%-blx.bib 2>nul
+%LATEXMK% -C %DOCUMENT%
+DEL /F src/pdfa.xmpi 2>nul
+DEL /F src/%DOCUMENT%-blx.bib 2>nul
 GOTO :EOF
