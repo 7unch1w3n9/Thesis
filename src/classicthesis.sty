@@ -648,8 +648,8 @@
 }{%
     \ifthenelse{\boolean{ct@listings}}{%
         \lstset{numberbychapter=false}}{\relax}%
-    \RequirePackage{remreset}%
-        \ifthenelse{\boolean{ct@nochapters}}%
+   
+    \ifthenelse{\boolean{ct@nochapters}}%
         {\relax}{%
             \@removefromreset{table}{chapter}  % requires remreset package
         }%

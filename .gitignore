@@ -1,5 +1,6 @@
-## All PDF files in top directory:
+## All PDF files in top and source directory:
 /*.pdf
+/src/*.pdf
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
