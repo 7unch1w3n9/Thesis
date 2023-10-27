@@ -44,11 +44,6 @@
 }{classicthesis}
 
 
-% ****************************************************************************************************
-% 2. Personal data and user ad-hoc commands (insert your own data here)
-% ****************************************************************************************************
-% MOVED TO `classicthesis-personal-info.tex`
-
 % ********************************************************************
 % Setup, finetuning, and useful commands
 % ********************************************************************
@@ -70,45 +65,35 @@
 \PassOptionsToPackage{autostyle=true}{csquotes}
     \usepackage{csquotes}
 \PassOptionsToPackage{%
-  backend=biber,bibencoding=utf8, %instead of bibtex
-  %backend=bibtex8,bibencoding=ascii,%
+  backend=biber,bibencoding=utf8, % instead of bibtex
   language=auto,%
-  style=numeric-comp,%
-  %style=authoryear-comp, % Author 1999, 2010
-  %bibstyle=authoryear,dashed=false, % dashed: substitute rep. author with ---
-  sorting=nyt, % name, year, title
-  maxbibnames=10, % default: 3, et al.
-  %backref=true,%
+  style=numeric-comp,
+  sorting=nyt,       % name, year, title
+  maxbibnames=10,    % default: 3, et al.
   defernumbers=true, % enable so split references (author's publications) have continuous numbers
-  natbib=true % natbib compatibility mode (\citep and \citet still work)
+  natbib=true        % natbib compatibility mode (\citep and \citet still work)
 }{biblatex}
     \usepackage{biblatex}
 
-\PassOptionsToPackage{fleqn}{amsmath}       % math environments and more by the AMS
+\PassOptionsToPackage{fleqn}{amsmath} % math environments and more by the AMS
   \usepackage{amsmath}
 
 % ********************************************************************
 % General useful packages
 % ********************************************************************
-\usepackage{graphicx} %
+\usepackage{graphicx}
 \usepackage{scrhack} % fix warnings when using KOMA with listings package
-\usepackage{xspace} % to get the spacing after macros right
+\usepackage{xspace}  % to get the spacing after macros right
 \PassOptionsToPackage{style=long,nopostdot,acronym,shortcuts,nonumberlist,nolist}{glossaries}
   \usepackage{glossaries}
 \makeglossaries
-
-% ****************************************************************************************************
-%\usepackage{pgfplots} % External TikZ/PGF support (thanks to Andreas Nautsch)
-%\usetikzlibrary{external}
-%\tikzexternalize[mode=list and make, prefix=ext-tikz/]
-% ****************************************************************************************************
 
 
 % ****************************************************************************************************
 % 4. Setup floats: tables, (sub)figures, and captions
 % ****************************************************************************************************
 \usepackage{tabularx} % better tables
-  \setlength{\extrarowheight}{3pt} % increase table row height
+  \setlength{\extrarowheight}{3pt}     % increase table row height
 \newcommand{\tableheadline}[1]{\multicolumn{1}{@{}l@{}}{\spacedlowsmallcaps{#1}}}
 \newcommand{\myfloatalign}{\centering} % to be used with each float for alignment
 \usepackage{subcaption}
@@ -130,11 +115,10 @@
   tabsize=2,
   showstringspaces=false,
   captionpos=b, % caption below listing
-  %belowcaptionskip=.75\baselineskip
   breaklines=true,
   frame=tb,
-  numberstyle=\scriptsize,%\tiny
-  numbers=left,%none,%
+  numberstyle=\scriptsize,
+  numbers=left,
   stepnumber=1,
   numbersep=8pt,
 }
@@ -158,7 +142,6 @@
 \hypersetup{%
   %draft, % hyperref's draft mode, for printing see below
   colorlinks=true, linktocpage=true,
-  %pdfstartpage=3, pdfstartview=FitV,%
   % uncomment the following line if you want to have black links (e.g., for printing)
   %colorlinks=false, linktocpage=false, pdfstartpage=3, pdfstartview=FitV, pdfborder={0 0 0},%
   breaklinks=true, pageanchor=true,%
@@ -220,40 +203,3 @@
 % Development Stuff
 % ********************************************************************
 \listfiles
-%\PassOptionsToPackage{l2tabu,orthodox,abort}{nag}
-%  \usepackage{nag}
-%\PassOptionsToPackage{warning, all}{onlyamsmath}
-%  \usepackage{onlyamsmath}
-
-
-% ****************************************************************************************************
-% 7. Further adjustments (experimental)
-% ****************************************************************************************************
-% ********************************************************************
-% Changing the text area
-% ********************************************************************
-%\areaset[current]{312pt}{761pt} % 686 (factor 2.2) + 33 head + 42 head \the\footskip
-%\setlength{\marginparwidth}{7em}%
-%\setlength{\marginparsep}{2em}%
-
-% ********************************************************************
-% Using different fonts
-% ********************************************************************
-%\usepackage[oldstylenums]{kpfonts} % oldstyle notextcomp
-% \usepackage[osf]{libertine}
-%\usepackage[light,condensed,math]{iwona}
-%\renewcommand{\sfdefault}{iwona}
-%\usepackage{lmodern} % <-- no osf support :-(
-%\usepackage{cfr-lm} %
-%\usepackage[urw-garamond]{mathdesign} <-- no osf support :-(
-%\usepackage[default,osfigures]{opensans} % scale=0.95
-%\usepackage[sfdefault]{FiraSans}
-% \usepackage[opticals,mathlf]{MinionPro} % onlytext
-% ********************************************************************
-%\usepackage[largesc,osf]{newpxtext}
-%\linespread{1.05} % a bit more for Palatino
-% Used to fix these:
-% https://bitbucket.org/amiede/classicthesis/issues/139/italics-in-pallatino-capitals-chapter
-% https://bitbucket.org/amiede/classicthesis/issues/45/problema-testatine-su-classicthesis-style
-% ********************************************************************
-% ****************************************************************************************************
