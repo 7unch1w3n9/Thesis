@@ -9,7 +9,7 @@ This is a LaTeX template to be used for all theses written at SEEMOO. It's based
 
 ## Structure
 
-This repository has the following main structure:
+This source directory has the following main structure:
 
 * `Appendicies/` contains additional chapters that did not make it into the main part of the thesis (e.g., questionnaires, long proofs, ...).
 * `Chapters/` contains the main chapters of your thesis.
@@ -23,8 +23,11 @@ This repository has the following main structure:
 * `classicthesis.sty` the `classicthesis` style file (no need to adapt).
 * `Hyphenation.tex` add custom rules if LaTeX screws up hyphenation.
 * `Macros.tex` add custom commands, e.g., symbols or often used expressions.
-* `make.bat` and `Makefile` for Windows and UNIX, respectively.
 * `Thesis.tex` the main file. Include additional chapters here.
+
+Some helpers exist:
+* `make.bat` and `Makefile` for Windows and UNIX, respectively.
+* `dockmake to invoke make through a docker latex container.
 
 ## Configuration
 
@@ -47,18 +50,23 @@ You can choose between different styles for your thesis. You can enable them by 
 To enable a drafting mode (prints date, version number, and git commit hash in footer) set the `drafting` option in [`classicthesis-config.tex`](./classicthesis-config.tex) to `true`.
 
 To display the git commit hash, you have to install and trigger the [`gitinfo2`](https://ctan.org/pkg/gitinfo2) hooks once via
-```
+
+```bash
 make gitinfo2-hooks
 git checkout master
 ```
 
 ## Build
 
-Use your IDE of choice or simply call
-```
+You can use your IDE of choice, or directly invoke make
+
+```bash
 make
 ```
-from the command line which will create the file `Thesis.pdf` in the root directory.
 
-### Windows 
-If you are using Windows, you **must** run `make` once for the Bibliography to compile correctly. Make sure to install `perl` to ensure the commands can execute properly. 
+from the command line which will create the file `Thesis.pdf` in the src directory.
+You can also use the docker wrapper `dockmake.sh` to use a docker container for building.
+
+## Windows
+
+If you are using Windows, you **must** run `make` once for the Bibliography to compile correctly. Make sure to install `perl` to ensure the commands can execute properly.
