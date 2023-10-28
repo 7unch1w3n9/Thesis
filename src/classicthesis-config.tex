@@ -31,16 +31,16 @@
 % (see ClassicThesis.pdf for more information):
 % ****************************************************************************************************
 \PassOptionsToPackage{
-  drafting=false,    % print version information on the bottom of the pages
-  tocaligned=false, % the left column of the toc will be aligned (no indentation)
-  dottedtoc=true,  % page numbers in ToC flushed right
+  drafting=false,           % print version information on the bottom of the pages
+  tocaligned=false,         % the left column of the toc will be aligned (no indentation)
+  dottedtoc=true,           % page numbers in ToC flushed right
   eulerchapternumbers=true, % use AMS Euler for chapter font (otherwise Palatino)
   linedheaders=false,       % chaper headers will have line above and beneath
-  floatperchapter=false,     % numbering per chapter for all floats (i.e., Figure 1.1)
-  eulermath=true,  % use awesome Euler fonts for mathematical formulae (only with pdfLaTeX)
-  beramono=true,    % toggle a nice monospaced font (w/ bold)
-  palatino=true,    % deactivate standard font for loading another one, see the last section at the end of this file for suggestions
-  style=classicthesis % classicthesis, arsclassica
+  floatperchapter=false,    % numbering per chapter for all floats (i.e., Figure 1.1)
+  eulermath=true,           % use awesome Euler fonts for mathematical formulae (only with pdfLaTeX)
+  beramono=true,            % toggle a nice monospaced font (w/ bold)
+  palatino=true,            % deactivate standard font for loading another one, see the last section at the end of this file for suggestions
+  style=classicthesis       % classicthesis, arsclassica
 }{classicthesis}
 
 
@@ -53,10 +53,8 @@
 
 % ****************************************************************************************************
 % 3. Loading some handy packages
+% Some of these might require adjustments
 % ****************************************************************************************************
-% ********************************************************************
-% Packages with options that might require adjustments
-% ********************************************************************
 \PassOptionsToPackage{ngerman,american}{babel} % change this to your language(s), main language last
 % Spanish languages need extra options in order to work with this template
 %\PassOptionsToPackage{spanish,es-lcroman}{babel}
@@ -66,12 +64,12 @@
     \usepackage{csquotes}
 \PassOptionsToPackage{%
   backend=biber,bibencoding=utf8, % instead of bibtex
-  language=auto,%
-  style=numeric-comp,
-  sorting=nyt,       % name, year, title
-  maxbibnames=10,    % default: 3, et al.
-  defernumbers=true, % enable so split references (author's publications) have continuous numbers
-  natbib=true        % natbib compatibility mode (\citep and \citet still work)
+  sorting=nyt,                    % name, year, title
+  maxbibnames=10,                 % default: 3, et al.
+  defernumbers=true,              % enable so split references (author's publications) have continuous numbers
+  natbib=true,                    % natbib compatibility mode (\citep and \citet still work)
+  language=auto,
+  style=numeric-comp
 }{biblatex}
     \usepackage{biblatex}
 
@@ -79,7 +77,7 @@
   \usepackage{amsmath}
 
 % ********************************************************************
-% General useful packages
+% Generally useful packages
 % ********************************************************************
 \usepackage{graphicx}
 \usepackage{scrhack} % fix warnings when using KOMA with listings package
@@ -129,8 +127,6 @@
 
 % ****************************************************************************************************
 % 6. Last calls before the bar closes
-% ****************************************************************************************************
-% ********************************************************************
 % Her Majesty herself
 % ********************************************************************
 \usepackage{classicthesis}
@@ -140,21 +136,22 @@
 % Fine-tune hyperreferences (hyperref should be called last)
 % ********************************************************************
 \hypersetup{%
-  %draft, % hyperref's draft mode, for printing see below
-  colorlinks=true, linktocpage=true,
-  % uncomment the following line if you want to have black links (e.g., for printing)
+  %draft, % hyperref's draft mode. For printing, uncomment the next line (to have black links)
   %colorlinks=false, linktocpage=false, pdfstartpage=3, pdfstartview=FitV, pdfborder={0 0 0},%
-  breaklinks=true, pageanchor=true,%
-  %pdfpagemode=UseNone, %
-  % pdfpagemode=UseOutlines,%
-  plainpages=false, bookmarksnumbered, bookmarksopen=true, bookmarksopenlevel=1,%
+  colorlinks=true,
+  linktocpage=true,
+  breaklinks=true,
+  pageanchor=true,
+  plainpages=false,
+  bookmarksnumbered,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
   hypertexnames=true,
-  %pdfhighlight=/O,
-  %nesting=true,%frenchlinks,%
-  urlcolor=CTurl, linkcolor=CTlink, citecolor=CTcitation, %pagecolor=RoyalBlue,%
-  %urlcolor=Black, linkcolor=Black, citecolor=Black, %pagecolor=Black,%
-  %pdftitle={\myTitle{}},%
-  %pdfauthor={\textcopyright\ \myName{}, \myUni{}, \myFaculty{}},%
+  urlcolor=CTurl,
+  linkcolor=CTlink,
+  citecolor=CTcitation,
+  pdftitle={\myTitle{}},
+  pdfauthor={\myName{}},
   %pdfsubject={\myAbstract},%
   %pdfkeywords={},%
   %pdfcreator={pdfLaTeX},%

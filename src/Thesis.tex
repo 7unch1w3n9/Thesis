@@ -29,30 +29,33 @@
 % IN THE DOCUMENTATION (ClassicThesis.pdf --> Chapter 1 / Chapter01.tex)
 % **************************************************************************************************************
 
-% Before `documentclass` as recommended by pdfx package
 \input{classicthesis-personal-info}
-\begin{filecontents*}{\jobname.xmpdata}
-\Title{\myTitle}
-\Author{\myName}
-\Copyright{Copyright \copyright\ \myYearPublication "\myName"}
-%\Keywords{Wi-Fi\sep Reverse Engineering\sep macOS}
-\Subject{\myAbstract} % Make sure to update your abstract in classicthesis-personal-info.tex!
-\end{filecontents*}
 
 \RequirePackage{silence} % :-\
 	\WarningFilter{scrreprt}{Usage of package `titlesec'}
-	%\WarningFilter{scrreprt}{Activating an ugly workaround}
 	\WarningFilter{titlesec}{Non standard sectioning command detected}
-\documentclass[ twoside,openright,titlepage,numbers=noenddot,%1headlines,
-				headinclude,footinclude,cleardoublepage=empty,abstract=on,
-				BCOR=5mm,paper=a4,fontsize=11pt
-				]{scrreprt}
+
+
+\documentclass[
+	twoside,
+	openright,
+	titlepage,
+	numbers=noenddot,
+	headinclude,
+	footinclude,
+	cleardoublepage=empty,
+	abstract=on,
+	BCOR=5mm,
+	paper=a4,
+	fontsize=11pt
+]{scrreprt}
+
 
 %********************************************************************
 % PDF/A for TUbama
 %*******************************************************
 \PassOptionsToPackage{dvipsnames}{xcolor}
-\usepackage[a-1b]{pdfx}
+\usepackage[a-2b]{pdfx}
 
 %********************************************************************
 % Note: Make all your adjustments in here
