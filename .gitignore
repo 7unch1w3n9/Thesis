@@ -222,3 +222,6 @@ TSWLatexianTemp*
 
 # Git patches:
 *.patch
+
+# Avoid commiting editor configs in root. These are for the user to adapt
+# to their needs and shouldn't conflict with other people's preferences.

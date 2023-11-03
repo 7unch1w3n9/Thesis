@@ -31,6 +31,15 @@
 
 \input{classicthesis-personal-info}
 
+% Metadata to comply with PDF/A
+\begin{filecontents*}{\jobname.xmpdata}
+	\Title{\myTitle}
+	\Author{\myName}
+	\Copyright{Copyright \copyright\ \myYearPublication "\myName"}
+	\Subject{\myAbstract} % Make sure to update your abstract in classicthesis-personal-info.tex!
+\end{filecontents*}
+
+
 \RequirePackage{silence} % :-\
 	\WarningFilter{scrreprt}{Usage of package `titlesec'}
 	\WarningFilter{titlesec}{Non standard sectioning command detected}
@@ -51,63 +60,80 @@
 ]{scrreprt}
 
 
-%********************************************************************
-% PDF/A for TUbama
-%*******************************************************
-\PassOptionsToPackage{dvipsnames}{xcolor}
-\usepackage[a-2b]{pdfx}
-
-%********************************************************************
-% Note: Make all your adjustments in here
-%*******************************************************
+% ------------------------------------------------------------------
+% Toggles to enable large-scale configuration of the template
+% ------------------------------------------------------------------
 \usepackage{etoolbox}
+
+% Toggle true if you want to have a style with smaller margins
 \newtoggle{adrianstyle}
-%\toggletrue{adrianstyle} % uncomment this line to have smaller margins
+%\toggletrue{adrianstyle}
 \PassOptionsToPackage{adrianstyle=\iftoggle{adrianstyle}{true}{false}}{classicthesis}
+
+% Toggle true to use parts (as in a book; for long theses only!)
 \newtoggle{parts}
-%\toggletrue{parts} % uncomment to use parts (for long theses only!)
+%\toggletrue{parts} 
+
+% Toggle true to write a full-blown PhD thesis (with parts, author references, etc.)
 \newtoggle{phd}
-%\toggletrue{phd} % uncomment to write a full-blown PhD thesis (with parts, author references, etc.)
+%\toggletrue{phd} 
 \iftoggle{phd}{\toggletrue{parts}}{}
 
+
+% ------------------------------------------------------------------
+% PDF/A for TUbama
+% ------------------------------------------------------------------
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\usepackage{colorprofiles}
+\usepackage[a-2b, mathxmp]{pdfx}
+
+
+% ------------------------------------------------------------------
+% Include configs and other packages
+% ------------------------------------------------------------------
 \input{classicthesis-config}
 \input{additional-packages}
 
-%********************************************************************
+
+% ------------------------------------------------------------------
 % Bibliographies
-%*******************************************************
+% ------------------------------------------------------------------
 \addbibresource{Bibliography.bib}
 \addbibresource[label=own]{AuthorPublications.bib}
 
-%********************************************************************
+
+% ------------------------------------------------------------------
 % Hyphenation
-%*******************************************************
+% ------------------------------------------------------------------
 \input{Hyphenation}
 
-%********************************************************************
+
+% ------------------------------------------------------------------
 % Acronyms
-%*******************************************************
+% ------------------------------------------------------------------
 \input{Acronyms}
 
-%********************************************************************
+
+% ------------------------------------------------------------------
 % Macros
-%*******************************************************
+% ------------------------------------------------------------------
 \input{Macros}
 
-% ********************************************************************
+
+% ------------------------------------------------------------------
 % GO!GO!GO! MOVE IT!
-%*******************************************************
+% ------------------------------------------------------------------
 \begin{document}
 \frenchspacing
 \raggedbottom
 \selectlanguage{american} % american ngerman
-%\renewcommand*{\bibname}{new name}
-%\setbibpreamble{}
 \pagenumbering{roman}
 \pagestyle{plain}
-%********************************************************************
+
+
+% ------------------------------------------------------------------
 % Frontmatter
-%*******************************************************
+% ------------------------------------------------------------------
 \iftoggle{parts}{
 	\include{Parts/FrontMatter}
 }{}
@@ -119,7 +145,7 @@
 	\include{FrontBackmatter/Titlepage}
 	\include{FrontBackmatter/Titleback}
 }
-%\cleardoublepage\include{FrontBackmatter/Foreword}
+
 \cleardoublepage\include{FrontBackmatter/Abstract}
 \cleardoublepage\include{FrontBackmatter/Acknowledgments}
 \cleardoublepage\include{FrontBackmatter/Contents}
@@ -129,13 +155,16 @@
 	\cleardoublepage\include{FrontBackmatter/Collaborations}
 	\end{refsection}
 }{}
-%********************************************************************
+
+
+% ------------------------------------------------------------------
 % Mainmatter
-%*******************************************************
+% ------------------------------------------------------------------
 \addtocounter{table}{-1} % otherwise starts counting from 2
 \cleardoublepage
 \pagestyle{scrheadings}
 \pagenumbering{arabic}
+
 %\setcounter{page}{90}
 % use \cleardoublepage here to avoid problems with pdfbookmark
 \cleardoublepage
@@ -161,23 +190,24 @@
 \include{Chapters/Discussion}
 \include{Chapters/Conclusions}
 
-% ********************************************************************
+
+% ------------------------------------------------------------------
 % Backmatter
-%*******************************************************
+% ------------------------------------------------------------------
 \iftoggle{parts}{}{
 	\addtocontents{toc}{\protect\vspace{\beforebibskip}} % add space between main chapters and appendix if we do not use parts
 }
 \appendix
-%\renewcommand{\thechapter}{\alph{chapter}}
 \cleardoublepage
 \iftoggle{parts}{
 	\partExtra{Appendix}
 }{}
 \include{Appendices/SomeProof}
 
-%********************************************************************
+
+% ------------------------------------------------------------------
 % Other Stuff in the Back
-%*******************************************************
+% ------------------------------------------------------------------
 \iftoggle{parts}{
 	\include{Parts/BackMatter}
 }{}
@@ -190,8 +220,8 @@
 	\cleardoublepage\include{FrontBackmatter/StatementThesis}
 }
 
-% ********************************************************************
+
+% ------------------------------------------------------------------
 % Game Over: Restore, Restart, or Quit?
-%*******************************************************
+% ------------------------------------------------------------------
 \end{document}
-% ********************************************************************
