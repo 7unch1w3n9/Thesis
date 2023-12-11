@@ -59,3 +59,6 @@ Use your IDE of choice or simply call
 make
 ```
 from the command line which will create the file `Thesis.pdf` in the root directory.
+
+### Windows 
+If you are using Windows, you **must** run `make` once for the Bibliography to compile correctly. Make sure to install `perl` to ensure the commands can execute properly. 
