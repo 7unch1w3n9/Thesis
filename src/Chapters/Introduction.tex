@@ -76,7 +76,7 @@ Here is an equation that you can reference:
 Take a look in the following list to reference sections, figures and equations:
 \begin{itemize}
   \item \Cref{sec:firstsection}
-  \item \Cref{fig:wiretapchannel}
+  \item \Cref{fig:channel}
   \item \Cref{eqn:example}
 \end{itemize}
 
@@ -91,7 +91,7 @@ occurrence \gls{SNR}, second occurrence \gls{SNR}, plural \glspl{SNR}.
 \sloppy
 When using figures:
 \begin{itemize}
-	\item Prefer vector graphics whenever possible. See \cref{fig:wiretapchannel,fig:example}
+	\item Prefer vector graphics whenever possible. See \cref{fig:channel,fig:example}
 		for examples to create them directly from \LaTeX code. The second example is based on the
 		\emph{matlab2tikz} matlab script.
 		An example can be found in \mbox{\emph{gfx/matlab/create\_example\_graph.m}}.
@@ -107,31 +107,29 @@ When using figures:
 
 \begin{figure}
 	\centering
-	% TODO: Does not compile on overleaf. 
-	% \begin{tikzpicture}[node distance=6mm]
-	% \node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white]
-	% 		(source) {Source};
-	% \node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white, right=of source]
-	% 		(encoder) {Encoder};
-	% \node[dspsquare,minimum height=3.2em, minimum width=7em,text height=2em, fill=white, right=of encoder]
-	% 		(mainch) {Main Channel\\$Q_M$};
-	% \node[dspnodefull, right=of mainch] (n1) {};
-	% \node[dspsquare,minimum height=3.2em, minimum width=5em,text height=1em, fill=white, right=of n1]
-	% 		(decoder) {Decoder};
-	% \node[coordinate,right=of decoder] (n2) {};
-	% \node[dspsquare,minimum height=3.2em, minimum width=10em,text height=2em, fill=white, below=1cm of n1]
-	% 		(wiretapch) {Wiretap Channel\\$Q_W$};
-	% \node[coordinate,below=of wiretapch] (n3) {};
+  \begin{tikzpicture}[
+		node distance = 7mm and 18mm,
+		  start chain = going right,
+		   box/.style = {draw, thick,
+		                 minimum height=9mm, minimum width =18mm,
+		                 on chain},
+		every edge/.style = {draw, -Straight Barb, semithick},
+		every node/.style={align=center},
+	]
 
-	% \draw[dspconn] (source) -- node[midway,above] {$S^K$} (encoder);
-	% \draw[dspconn] (encoder) -- node[midway,above] {$X^N$} (mainch);
-	% \draw[dspconn] (mainch) -- node[midway,above] {$Y^N$} (decoder);
-	% \draw[dspconn] (decoder) -- node[midway,above] {$S^K$} (n2);
-	% \draw[dspconn] (n1) -- (wiretapch);
-	% \draw[dspconn] (wiretapch) -- (n3) node[below] {$Z^N$};
-	% \end{tikzpicture}
-	\caption[The wiretap channel]{The wiretap channel (source: \cite{1975:Wyner})}
-	\label{fig:wiretapchannel}
+		\coordinate[on chain] (in);
+		\node (n1) [box]    {Encoder};
+		\node (n2) [box]    {Channel};
+		\node (n3) [box]    {Decoder};
+		\coordinate[on chain] (out);
+
+		\draw[->] (in) -- node[above] {Message \\ $\mathcal{K}$} (n1);
+    \draw[->] (n1) -- node[above] {Codeword\\ $X_{\mathcal{K}}$} (n2);
+    \draw[->] (n2) -- node[above] {Output  \\ $Y$} (n3);
+    \draw[->] (n3) -- node[above] {Estimate\\ $\widehat{\mathcal{K}}$} (out);
+  \end{tikzpicture}
+	\caption[Communication Channel]{A channel model}
+	\label{fig:channel}
 \end{figure}
 
 \subsection{Examples on Tables}
