@@ -109,27 +109,8 @@ When using figures:
 
 \begin{figure}
 	\centering
-  \begin{tikzpicture}[
-		node distance = 7mm and 18mm,
-		  start chain = going right,
-		   box/.style = {draw, thick,
-		                 minimum height=9mm, minimum width =18mm,
-		                 on chain},
-		every edge/.style = {draw, -Straight Barb, semithick},
-		every node/.style={align=center},
-	]
-
-		\coordinate[on chain] (in);
-		\node (n1) [box]    {Encoder};
-		\node (n2) [box]    {Channel};
-		\node (n3) [box]    {Decoder};
-		\coordinate[on chain] (out);
-
-		\draw[->] (in) -- node[above] {Message \\ $\mathcal{K}$} (n1);
-    \draw[->] (n1) -- node[above] {Codeword\\ $X_{\mathcal{K}}$} (n2);
-    \draw[->] (n2) -- node[above] {Output  \\ $Y$} (n3);
-    \draw[->] (n3) -- node[above] {Estimate\\ $\widehat{\mathcal{K}}$} (out);
-  \end{tikzpicture}
+	% NOTE: You can also include tikz images inline instead.
+	\input{Graphics/channel.tikz}
 	\caption[Communication Channel]{A channel model}
 	\label{fig:channel}
 \end{figure}
@@ -178,19 +159,6 @@ per double page.
 \section{Some Example Text}
 \lipsum[3]
 
-\begin{figure}
-	\centering
-	\setlength\figureheight{5cm}
-	\setlength\figurewidth{0.86\textwidth}
-	% -- TemplateKnob
-	% uncomment the following line to recompile the figure when it
-	% changes otherwise a cached version is used
-	%\tikzset{external/remake next}
-	\caption[Caption for list of figures]{Caption of figure}
-	\label{fig:example}
-\end{figure}
-
-\lipsum[6-10]
 
 \begin{figure}
 \begin{wide}
