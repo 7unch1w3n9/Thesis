@@ -6,7 +6,7 @@
 \glsresetall % Resets all acronyms to not used
 
 Start a chapter with text and not with a section header.
-Open the \emph{classicthesis-config.tex} file and fill in the required information.
+Open the \emph{ClassicThesisConfig.tex} file and fill in the required information.
 
 \section{First Section}
 \label{sec:firstsection}
@@ -80,6 +80,8 @@ Take a look in the following list to reference sections, figures and equations:
   \item \Cref{eqn:example}
 \end{itemize}
 
+Don't forget to cite all your sources properly, e.g. \cite{1975:Wyner}.
+
 \subsection{Acronyms}
 For acronyms you should use the \emph{glossaries} package and put your acronyms
 in the \emph{Acronyms.tex} file. The first acronym is always
@@ -92,9 +94,9 @@ occurrence \gls{SNR}, second occurrence \gls{SNR}, plural \glspl{SNR}.
 When using figures:
 \begin{itemize}
 	\item Prefer vector graphics whenever possible. See \cref{fig:channel,fig:example}
-		for examples to create them directly from \LaTeX code. The second example is based on the
-		\emph{matlab2tikz} matlab script.
-		An example can be found in \mbox{\emph{gfx/matlab/create\_example\_graph.m}}.
+		for examples to create them directly from \LaTeX code.
+	\item You might find the \href{https://github.com/matlab2tikz/matlab2tikz}{matlab2tikz}
+		library useful. There are also many python libraries to create tikz images.
 	\item When using TikZ, it takes time and memory to recompile graphics. Pdflatex
 		caches generated figures when invoked with the \lstinline|--enable-write18| switch.
 		Graphics are then only recompiled if you uncomment/use the command
@@ -180,11 +182,10 @@ per double page.
 	\centering
 	\setlength\figureheight{5cm}
 	\setlength\figurewidth{0.86\textwidth}
+	% -- TemplateKnob
 	% uncomment the following line to recompile the figure when it
 	% changes otherwise a cached version is used
 	%\tikzset{external/remake next}
-	%TODO: Does not compile on overleaf 
-	% \input{gfx/matlab/tikz/example.tikz}
 	\caption[Caption for list of figures]{Caption of figure}
 	\label{fig:example}
 \end{figure}
@@ -194,7 +195,7 @@ per double page.
 \begin{figure}
 \begin{wide}
 	\captionsetup{width=\linewidth}
-	\includegraphics[width=\linewidth]{gfx/seemoo_header.jpg}
+	\includegraphics[width=\linewidth]{seemoo-header.jpg}
 	\caption{Test of the \lstinline|wide| environment. Make sure to set the width of the figure/table to \lstinline|linewidth|. The environment is useful for more complex and especially full-page figures.}
 	\label{fig:wideexample}
 \end{wide}

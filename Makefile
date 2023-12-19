@@ -23,4 +23,4 @@ clean:
 	$(LATEXMK) -C $(DOCUMENT)
 	rm -f $(SRC_DIR)/pdfa.xmpi
 	rm -f $(SRC_DIR)/$(DOCUMENT)-blx.bib
-	rm -f $(SRC_DIR)/gfxcompiled/*
+	rm -f $(SRC_DIR)/GraphicsCache/*

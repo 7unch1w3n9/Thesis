@@ -1,5 +1,7 @@
 % !TeX root = ./Thesis.tex
 
+\graphicspath{{./Graphics/}}
+
 % need to pass languages explicitly
 \PassOptionsToPackage{capitalize, noabbrev, ngerman, english}{cleveref}
 \usepackage{cleveref}
@@ -16,7 +18,7 @@
 \makeatother
 
 
- % nice cv style for PhD theses
+% nice cv style for PhD theses
 \iftoggle{phd}{
 	\usepackage[LabelsAligned]{currvita}
 }{}
@@ -27,7 +29,7 @@
 % to include a wide figure:
 %  \begin{figure}
 %  \begin{wide}
-%  	 \includegraphics[width=\linewidth]{gfx/logos/tud_logo}
+%  	 \includegraphics[width=\linewidth]{logos/tud-logo}
 %  	 \caption{Athene logo of TU Darmstadt.}
 %  \end{wide}
 %  \end{figure}
@@ -56,7 +58,7 @@
 % To cache tikz pictures you have to run pdflatex with -shell-escape or --enable-write18
 \ifnum\pdfshellescape=1
 	\usepgfplotslibrary{external}
-	\tikzexternalize[prefix=gfxcompiled/]
+	\tikzexternalize[prefix=GraphicsCache/]
 \fi
 
 

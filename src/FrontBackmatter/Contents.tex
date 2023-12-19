@@ -4,7 +4,7 @@
 % Table of Contents
 %*******************************************************
 \pagestyle{scrheadings}
-%\phantomsection
+
 \pdfbookmark[0]{\contentsname}{tableofcontents}
 \setcounter{tocdepth}{2} % <-- 2 includes up to subsections in the ToC
 \setcounter{secnumdepth}{3} % <-- 3 numbers up to subsubsections
@@ -18,7 +18,10 @@
 % List of Figures and of the Tables
 %*******************************************************
 \clearpage
-% \pagestyle{empty} % Uncomment this line if your lists should not have any headlines with section name and page number
+% -- TemplateKnob
+% Uncomment this line if your lists should not have any
+% headlines with section name and page number
+% \pagestyle{empty}
 \begingroup
     \let\clearpage\relax
     \let\cleardoublepage\relax
@@ -26,8 +29,7 @@
     % List of Figures
     %*******************************************************
     \phantomsection
-    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{\listfigurename}}{\listfigurename}}%
-    %\pdfbookmark[0]{\listfigurename}{lof}
+    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{\listfigurename}}{\listfigurename}}
     \listoffigures
 
     \vspace{8ex}
@@ -36,8 +38,7 @@
     % List of Tables
     %*******************************************************
     \phantomsection
-    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{\listtablename}}{\listtablename}}%
-    %\pdfbookmark[0]{\listtablename}{lot}
+    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{\listtablename}}{\listtablename}}
     \listoftables
 
     \vspace{8ex}
@@ -47,8 +48,7 @@
     % List of Listings
     %*******************************************************
     \phantomsection
-    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{\lstlistlistingname}}{\lstlistlistingname}}%
-    %\pdfbookmark[0]{\lstlistlistingname}{lol}
+    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{\lstlistlistingname}}{\lstlistlistingname}}
     \lstlistoflistings
 
     \vspace{8ex}
@@ -57,8 +57,7 @@
     % Acronyms
     %*******************************************************
     \phantomsection
-    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{Acronyms}}{Acronyms}}%
-    %\pdfbookmark[0]{Acronyms}{acronyms}
+    \addcontentsline{toc}{chapter}{\texorpdfstring{\tocEntry{Acronyms}}{Acronyms}}
     \printglossary[type=\acronymtype]
 
 \endgroup

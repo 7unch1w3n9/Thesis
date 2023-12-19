@@ -29,14 +29,14 @@
 % IN THE DOCUMENTATION (ClassicThesis.pdf --> Chapter 1 / Chapter01.tex)
 % **************************************************************************************************************
 
-\input{classicthesis-personal-info}
+\input{PersonalInfo}
 
 % Metadata to comply with PDF/A
 \begin{filecontents*}{\jobname.xmpdata}
 	\Title{\myTitle}
 	\Author{\myName}
 	\Copyright{Copyright \copyright\ \myYearPublication "\myName"}
-	\Subject{\myAbstract} % Make sure to update your abstract in classicthesis-personal-info.tex!
+	\Subject{\myAbstract} % Make sure to update your abstract in PersonalInfo.tex!
 \end{filecontents*}
 
 
@@ -67,18 +67,20 @@
 
 % Toggle true if you want to have a style with smaller margins
 \newtoggle{adrianstyle}
-%\toggletrue{adrianstyle}
 \PassOptionsToPackage{adrianstyle=\iftoggle{adrianstyle}{true}{false}}{classicthesis}
 
 % Toggle true to use parts (as in a book; for long theses only!)
 \newtoggle{parts}
-%\toggletrue{parts} 
 
 % Toggle true to write a full-blown PhD thesis (with parts, author references, etc.)
 \newtoggle{phd}
-%\toggletrue{phd} 
-\iftoggle{phd}{\toggletrue{parts}}{}
 
+
+% -- TemplateKnob
+%\toggletrue{phd}
+%\toggletrue{parts}
+%\toggletrue{adrianstyle}
+\iftoggle{phd}{\toggletrue{parts}}{}
 
 % ------------------------------------------------------------------
 % PDF/A for TUbama
@@ -91,8 +93,8 @@
 % ------------------------------------------------------------------
 % Include configs and other packages
 % ------------------------------------------------------------------
-\input{classicthesis-config}
-\input{additional-packages}
+\input{ClassicThesisConfig}
+\input{AdditionalPackages}
 
 
 % ------------------------------------------------------------------
@@ -165,7 +167,6 @@
 \pagestyle{scrheadings}
 \pagenumbering{arabic}
 
-%\setcounter{page}{90}
 % use \cleardoublepage here to avoid problems with pdfbookmark
 \cleardoublepage
 \iftoggle{parts}{
@@ -214,6 +215,7 @@
 \cleardoublepage\include{FrontBackmatter/Bibliography}
 \cleardoublepage\include{FrontBackmatter/StatementAI}
 \iftoggle{phd}{
+	% -- TemplateKnob
 	%\cleardoublepage\include{FrontBackmatter/CurriculumVitae} % not required in final submission
 	\cleardoublepage\include{FrontBackmatter/StatementThesisPhD}
 }{

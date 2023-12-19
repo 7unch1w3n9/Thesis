@@ -1,10 +1,10 @@
 % !TeX root = ./Thesis.tex
 
 % ****************************************************************************************************
-% classicthesis-config.tex
+% ClassicThesisConfig.tex
 % formerly known as loadpackages.sty, classicthesis-ldpkg.sty, and classicthesis-preamble.sty
 % Use it at the beginning of your ClassicThesis.tex, or as a LaTeX Preamble
-% in your ClassicThesis.{tex,lyx} with \input{classicthesis-config}
+% in your ClassicThesis.{tex,lyx} with \input{ClassicThesisConfig}
 % ****************************************************************************************************
 % If you like the classicthesis, then I would appreciate a postcard.
 % My address can be found in the file ClassicThesis.pdf. A collection
@@ -136,6 +136,7 @@
 % Fine-tune hyperreferences (hyperref should be called last)
 % ********************************************************************
 \hypersetup{%
+  % -- TemplateKnob
   %draft, % hyperref's draft mode. For printing, uncomment the next line (to have black links)
   %colorlinks=false, linktocpage=false, pdfstartpage=3, pdfstartview=FitV, pdfborder={0 0 0},%
   colorlinks=true,
@@ -152,10 +153,6 @@
   citecolor=CTcitation,
   pdftitle={\myTitle{}},
   pdfauthor={\myName{}},
-  %pdfsubject={\myAbstract},%
-  %pdfkeywords={},%
-  %pdfcreator={pdfLaTeX},%
-  %pdfproducer={LaTeX with hyperref and classicthesis}%
 }
 
 
@@ -169,29 +166,29 @@
 % (as chosen when loading babel/AtBeginDocument)
 % ********************************************************************
 \makeatletter
-\@ifpackageloaded{babel}%
-  {%
-    \addto\extrasamerican{%
-      \renewcommand*{\figureautorefname}{Figure}%
-      \renewcommand*{\tableautorefname}{Table}%
-      \renewcommand*{\partautorefname}{Part}%
-      \renewcommand*{\chapterautorefname}{Chapter}%
-      \renewcommand*{\sectionautorefname}{Section}%
-      \renewcommand*{\subsectionautorefname}{Section}%
-      \renewcommand*{\subsubsectionautorefname}{Section}%
-    }%
-    \addto\extrasngerman{%
-      \renewcommand*{\paragraphautorefname}{Absatz}%
-      \renewcommand*{\subparagraphautorefname}{Unterabsatz}%
-      \renewcommand*{\footnoteautorefname}{Fu\"snote}%
-      \renewcommand*{\FancyVerbLineautorefname}{Zeile}%
-      \renewcommand*{\theoremautorefname}{Theorem}%
-      \renewcommand*{\appendixautorefname}{Anhang}%
-      \renewcommand*{\equationautorefname}{Gleichung}%
-      \renewcommand*{\itemautorefname}{Punkt}%
-    }%
+\@ifpackageloaded{babel}
+  {
+    \addto\extrasamerican{
+      \renewcommand*{\figureautorefname}{Figure}
+      \renewcommand*{\tableautorefname}{Table}
+      \renewcommand*{\partautorefname}{Part}
+      \renewcommand*{\chapterautorefname}{Chapter}
+      \renewcommand*{\sectionautorefname}{Section}
+      \renewcommand*{\subsectionautorefname}{Section}
+      \renewcommand*{\subsubsectionautorefname}{Section}
+    }
+    \addto\extrasngerman{
+      \renewcommand*{\paragraphautorefname}{Absatz}
+      \renewcommand*{\subparagraphautorefname}{Unterabsatz}
+      \renewcommand*{\footnoteautorefname}{Fu\"snote}
+      \renewcommand*{\FancyVerbLineautorefname}{Zeile}
+      \renewcommand*{\theoremautorefname}{Theorem}
+      \renewcommand*{\appendixautorefname}{Anhang}
+      \renewcommand*{\equationautorefname}{Gleichung}
+      \renewcommand*{\itemautorefname}{Punkt}
+    }
       % Fix to getting autorefs for subfigures right (thanks to Belinda Vogt for changing the definition)
-      \providecommand{\subfigureautorefname}{\figureautorefname}%
+      \providecommand{\subfigureautorefname}{\figureautorefname}
     }{\relax}
 \makeatother
 
