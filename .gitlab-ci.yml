@@ -1,5 +1,5 @@
 variables:
-  MAINPDF: "Thesis.pdf"
+  MAINPDF: "src/Thesis.pdf"
 
 build:
   image: texlive/texlive
@@ -26,6 +26,6 @@ test:pdfa:
     - INSTALLER=$(find . -type f -name "verapdf-izpack-installer-*.jar")
     - java -jar $INSTALLER -console -auto .support/verapdf-auto-install.xml
   script:
-    # Test conformance to PDF/A-1b (as required by TUbama)
-    - $VERAPDF_DIR/verapdf -f 1b $MAINPDF
+    # Test conformance to PDF/A-2b (as required by TUbama)
+    - $VERAPDF_DIR/verapdf -f 2b $MAINPDF
   interruptible: true
