@@ -46,7 +46,7 @@
 
 
 \documentclass[
-	twoside,
+	%twoside, % MOD: screen-first layout — we're not printing this
 	openright,
 	titlepage,
 	numbers=noenddot,
@@ -74,6 +74,11 @@
 
 % Toggle true to write a full-blown PhD thesis (with parts, author references, etc.)
 \newtoggle{phd}
+
+
+% MOD: if we're not printing this, we don't need a two-sided layout - avoid empty pages
+\let\cleardoublepage\clearpage
+
 
 
 % -- TemplateKnob
@@ -129,7 +134,7 @@
 \frenchspacing
 \raggedbottom
 \selectlanguage{american} % american ngerman
-\pagenumbering{roman}
+\pagenumbering{arabic} % MOD: consistent page numbers including frontmatter
 \pagestyle{plain}
 
 
@@ -165,7 +170,7 @@
 \addtocounter{table}{-1} % otherwise starts counting from 2
 \cleardoublepage
 \pagestyle{scrheadings}
-\pagenumbering{arabic}
+%\pagenumbering{arabic} % MOD: consistent page numbers including frontmatter
 
 % use \cleardoublepage here to avoid problems with pdfbookmark
 \cleardoublepage
