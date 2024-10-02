@@ -1,5 +1,5 @@
 % ********************************************************************
-% classicthesis.sty
+% Classicthesis.sty
 %
 % Copyright (C) 2018 André Miede and Ivo Pletikosić
 %
@@ -145,28 +145,18 @@
 % ********************************************************************
 \PassOptionsToPackage{dvipsnames}{xcolor}
     \RequirePackage{xcolor} % [dvipsnames]
-\definecolor{CTsemi}{rgb}{0.757,0.353,0.369} % MOD: simulated 90% opaque TUDA red / chapter numbers will be semi transparent .5 .55 .6 .0
-\definecolor{CTcitation}{rgb}{0.723,0.059,0.133} % MOD: TUDA red rather than WebGreen
-\definecolor{CTurl}{rgb}{0.723,0.059,0.133} % MOD: royalblue rather than maroon
-\definecolor{CTtitle}{rgb}{0.723,0.059,0.133} % Maroon {cmyk}{0, 0.87, 0.68, 0.32}
-\definecolor{CTlink}{named}{Black} % MOD: Black rather than RoyalBlue {cmyk}{1, 0.50, 0, 0}
+\definecolor{CTsemi}{gray}{0.55} % chapter numbers will be semi transparent .5 .55 .6 .0
+\definecolor{CTcitation}{rgb}{0,0.5,0} % WebGreen
+\definecolor{CTurl}{named}{Maroon} % Maroon
+\definecolor{CTtitle}{named}{Maroon} % Maroon {cmyk}{0, 0.87, 0.68, 0.32}
+\definecolor{CTlink}{named}{RoyalBlue} % RoyalBlue {cmyk}{1, 0.50, 0, 0}
 \definecolor{halfgray}{gray}{0.55} % chapter numbers will be semi transparent .5 .55 .6 .0
 \definecolor{webgreen}{rgb}{0,0.5,0}
 \definecolor{webbrown}{rgb}{0.6,0,0}
 
-% accent colors based on TU CI red
-\definecolor{tudaFull}{rgb}{0.723,0.059,0.133}
-\definecolor{tudaMid}{rgb}{0.945,0.352,0.414}
-
 % ********************************************************************
 % Font Stuff
 % ********************************************************************
-
-% MOD: use roboto as sans-serif font
-\usepackage{roboto}
-\let\accentfont\robotoslab
-\DeclareTextFontCommand{\textaccent}{\accentfont}
-
 \ifthenelse{\boolean{xetex}\OR\boolean{luatex}}
    { % use fontspec and OpenType fonts with utf8 engines
      \RequirePackage{fontspec}
@@ -188,7 +178,7 @@
      \ifthenelse{\boolean{ct@palatino}}% default
        {
        % default: Palatino
-         \PassOptionsToPackage{sc}{mathpazo}% MOD: no old style figures
+         \PassOptionsToPackage{sc}{mathpazo}%
          \RequirePackage{mathpazo} % Palatino with real small caps and old style figures
          \linespread{1.05} % a bit more for Palatino
        }{\relax}
@@ -209,7 +199,7 @@
    }
 
        \ifthenelse{\boolean{ct@eulerchapternumbers}}% font for the chapter numbers
-          {\DeclareFixedFont{\chapterNumber}{T1}{RobotoSlab-TLF}{b}{n}{70}}% MOD: Roboto Slab for chapter numbers
+          {\DeclareFixedFont{\chapterNumber}{U}{eur}{b}{n}{70}}%
           {\DeclareFixedFont{\chapterNumber}{T1}{pplj}{m}{n}{70}}%
          %{\newfont{\chapterNumber}{eurb10 scaled 7000}}%
          %{\newfont{\chapterNumber}{pplr9d scaled 7000}}
@@ -258,7 +248,7 @@
             \ifthenelse{\boolean{ct@adrianstyle}}{
             \areaset[current]{15cm}{750pt} % ~ 336 * factor 2 + 33 head + 42 \the\footskip 
             }{
-            \areaset[current]{360pt}{750pt} % MOD: margins somewhere inbetween adrianstyle and default style
+            \areaset[current]{336pt}{750pt} % ~ 336 * factor 2 + 33 head + 42 \the\footskip
             % \areaset{336pt}{761pt} % 686 (factor 2.2) + 33 head + 42 head \the\footskip 10pt
             }
             \setlength{\marginparwidth}{7em}%
@@ -398,17 +388,17 @@
 }{% something like Bringhurst
     \titleformat{\chapter}[display]%
     {\relax}{\mbox{}\oldmarginpar{\vspace*{-3\baselineskip}\color{CTsemi}\chapterNumber\thechapter}}{0pt}%
-    {\raggedright\sffamily\bfseries\huge}[\normalsize\vspace*{.8\baselineskip}\titlerule]% MOD: bold sans-serif chapter headings
+    {\raggedright\spacedallcaps}[\normalsize\vspace*{.8\baselineskip}\titlerule]%
 }
 % sections \FloatBarrier
 \titleformat{\section}
-    {\relax}{\sffamily\Large\bfseries\thesection}{1em}{\sffamily\Large\bfseries} % MOD: bold sans-serif sections
+    {\relax}{\textsc{\MakeTextLowercase{\thesection}}}{1em}{\spacedlowsmallcaps}
 % subsections
 \titleformat{\subsection}
-    {\relax}{\sffamily\bfseries\thesubsection}{1em}{\sffamily\normalsize\bfseries} % MOD: bold sans-serif subsections
+    {\relax}{\textsc{\MakeTextLowercase{\thesubsection}}}{1em}{\normalsize\itshape}
 % subsubsections
 \titleformat{\subsubsection}
-    {\relax}{\sffamily\thesubsubsection}{1em}{\sffamily\normalsize\bfseries} % MOD: bold sans-serif subsubsections
+    {\relax}{\textsc{\MakeTextLowercase{\thesubsubsection}}}{1em}{\normalsize\itshape}
 % paragraphs
 \titleformat{\paragraph}[runin]
     {\normalfont\normalsize}{\theparagraph}{0pt}{\spacedlowsmallcaps}
@@ -658,8 +648,8 @@
 }{%
     \ifthenelse{\boolean{ct@listings}}{%
         \lstset{numberbychapter=false}}{\relax}%
-    \RequirePackage{remreset}%
-        \ifthenelse{\boolean{ct@nochapters}}%
+   
+    \ifthenelse{\boolean{ct@nochapters}}%
         {\relax}{%
             \@removefromreset{table}{chapter}  % requires remreset package
         }%
