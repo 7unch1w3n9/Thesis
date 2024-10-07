@@ -17,6 +17,6 @@ GOTO :EOF
 :clean
 ECHO clean up
 %LATEXMK% -C %DOCUMENT%
-DEL /F src/pdfa.xmpi 2>nul
-DEL /F src/%DOCUMENT%-blx.bib 2>nul
+DEL /F pdfa.xmpi 2>nul
+DEL /F %DOCUMENT%-blx.bib 2>nul
 GOTO :EOF

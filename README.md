@@ -85,7 +85,7 @@ make $target
 ./dockmake.sh $target
 ```
 
-The output file will be in `src/Thesis.pdf`
+The output file will be in `Thesis.pdf`
 
 ## Windows
 
