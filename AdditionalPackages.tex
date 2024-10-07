@@ -54,11 +54,22 @@
   quotes,
 }
 
+\def\StripPrefix#1>{}
+\def\isOverleaf{\fi
+    \def\overleafJobname{output}% overleaf defaults to 'output' as \jobname
+    \edef\overleafJobname{\expandafter\StripPrefix\meaning\overleafJobname}%
+    \edef\job{\jobname}%
+    \ifx\job\overleafJobname
+}
 
 % To cache tikz pictures you have to run pdflatex with -shell-escape or --enable-write18
 \ifnum\pdfshellescape=1
 	\usepgfplotslibrary{external}
-	\tikzexternalize[prefix=GraphicsCache/]
+  \if\isOverleaf
+  \tikzexternaldisable
+  \else
+  \tikzexternalize[prefix=GraphicsCache/]
+  \fi
 \fi
 
 
