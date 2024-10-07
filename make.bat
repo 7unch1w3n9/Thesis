@@ -1,6 +1,6 @@
 @ECHO OFF
 SETLOCAL
-SET DOCUMENT=src/Thesis
+SET DOCUMENT=Thesis
 SET LATEXMK=latexmk -e '$$max_repeat=6' -pdf -bibtex -synctex=1 -cd
 
 IF [%1] == [] GOTO default
