@@ -90,3 +90,26 @@ The output file will be in `Thesis.pdf`
 ## Windows
 
 If you are using Windows, you **must** run `make` once for the Bibliography to compile correctly. Make sure to install `perl` to ensure the commands can execute properly.
+
+
+## Overleaf / TU Sharelatex
+
+The recommendations for Overleaf are the same as for the TU Sharelatex. We just use the term "Overleaf" here. 
+
+### Uploading 
+1. Go to our thesis [git repository](https://dev.seemoo.tu-darmstadt.de/templates/seemoo-thesis-template).
+2. Click the `Code` button on the top right.
+3. Select `zip`. (see image below)
+4. Open your Overleaf / TU Sharelatex.
+5. Click the `New Project` button on the top left.
+6. Select `Upload Project`. 
+7. Upload the ZIP downloaded from our Git repository. 
+
+GitLab zip Download:  
+<img src="./README-assets/gitlab-zip.png" height=200px>  
+
+Creating a new project:  
+<img src="./README-assets/overleaf-project.png" height=200px>
+
+### Building 
+You can build the project normally with Overleaf. 
