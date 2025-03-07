@@ -44,6 +44,10 @@ so you can search for settings meant to be adjustable.
 Adjust all the `\my<X>` variables in [`PersonalInfo.tex`](./PersonalInfo.tex),
 such as your name and title of your thesis.
 
+### AI Declaration
+
+Make sure to ajust the AI declaration in `FrontBackmatter/AIDeclaration.tex`. 
+
 ### Style
 
 You can choose between different styles for your thesis.
