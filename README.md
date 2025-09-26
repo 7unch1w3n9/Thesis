@@ -46,7 +46,7 @@ such as your name and title of your thesis.
 
 ### AI Declaration
 
-Make sure to ajust the AI declaration in `FrontBackmatter/AIDeclaration.tex`. 
+Make sure to ajust the AI declaration in `FrontBackmatter/Bibliography.tex`.
 
 ### Style
 
