@@ -120,4 +120,5 @@ You can build the project normally with Overleaf.
 
 ### Acronyms (or something else) does not work
 In that case, you did something wrong when uploading. For some reason, Overleaf does not like it when your root Tex file is **not** in the root folder. When uploading, make sure that you do not zip a folder which contains your project, but all files. 
-For example, selecting the folder that you want to upload on macOS, right clicking and then uploading it will fail. 
+For example, selecting the folder that you want to upload on macOS, right clicking and then uploading it will fail.
+
