@@ -5,166 +5,32 @@
 %************************************************
 \glsresetall % Resets all acronyms to not used
 
-Start a chapter with text and not with a section header.
-Open the \emph{ClassicThesisConfig.tex} file and fill in the required information.
+\section{Motivation}
 
-\section{First Section}
-\label{sec:firstsection}
+Currently, we live in an age defined by the interconnectedness of all things, where communication technologies evolve rapidly. 
+Moreover, the advent of 5G technology signifies a pivotal breakthrough, providing faster data transmission, minimal delay, and extensive device connectivity. 
+Such progress has greatly improved communication systems in multiple fields, particularly in areas like emergency rescue and disaster management. 
+For rescue teams operating under time-sensitive and ever-changing conditions, their success largely relies on exchanging information promptly and ensuring the accuracy of data gathered at the scene.
 
-After a section there should always be text before the next section.
-The first paragraph is always without indentation.
-Starting from the second paragraph, there is an indentation.
+\par
 
-Here is an equation without numbers for referencing:
-\begin{align*}
-	\underbrace{
-		\begin{pmatrix}
-			\mathcal{B}_1 \\
-			\mathcal{B}_2 \\
-			\vdots        \\
-			\mathcal{B}_R
-		\end{pmatrix}
-	}_{\mathcal{B}}
-	= \underbrace{
-		\begin{pmatrix}
-			H_{1,1} & H_{1,2} & \hdots & H_{1,T} \\
-			H_{2,1} & H_{2,2} & \hdots & H_{2,T} \\
-			\vdots  & \vdots  & \ddots & \vdots  \\
-			H_{R,1} & H_{R,2} & \hdots & H_{R,T}
-		\end{pmatrix}
-	}_{H_{A\rightarrow B}}
-	\cdot  \underbrace{
-		\begin{pmatrix}
-			\mathcal{A}_1 \\
-			\mathcal{A}_2 \\
-			\vdots        \\
-			\mathcal{A}_T
-		\end{pmatrix}}_{\mathcal{A}}
-\end{align*}
+Nevertheless, the settings where these teams work frequently pose significant challenges to standard communication infrastructures. 
+Major catastrophes, including earthquakes, tsunamis, volcanic activity, or deliberate damage to infrastructure, often cause severe destruction or disablement of communication networks. 
+Consequently, communication blackouts occur, where even satellite systems struggle to maintain stable connections due to physical obstructions or excessive network demand. 
+An illustrative case is the 2022 eruption of Hunga Tonga-Hunga Ha'apai, which cut undersea fiber-optic cables and hindered satellite signals because of volcanic ash, isolating Tonga from global communications for multiple days \cite{Tonga}.
 
-Here is an equation that you can reference:
-\begin{align}
-	\underbrace{
-		\begin{pmatrix}
-			\mathcal{B}_1 \\
-			\mathcal{B}_2 \\
-			\vdots        \\
-			\mathcal{B}_R
-		\end{pmatrix}
-	}_{\mathcal{B}}
-	= \underbrace{
-		\begin{pmatrix}
-			H_{1,1} & H_{1,2} & \hdots & H_{1,T} \\
-			H_{2,1} & H_{2,2} & \hdots & H_{2,T} \\
-			\vdots  & \vdots  & \ddots & \vdots  \\
-			H_{R,1} & H_{R,2} & \hdots & H_{R,T}
-		\end{pmatrix}
-	}_{H_{A\rightarrow B}}
-	\cdot \underbrace{
-		\begin{pmatrix}
-			\mathcal{A}_1 \\
-			\mathcal{A}_2 \\
-			\vdots        \\
-			\mathcal{A}_T
-		\end{pmatrix}
-	}_{\mathcal{A}}
-	\label{eqn:example}
-\end{align}
+\par
 
-\subsection{Referencing}
+Such events emphasize the critical requirement for communication solutions that do not rely on permanent infrastructure. 
+Specifically, communication technologies that are compact, energy-efficient, and support direct device-to-device interaction provide essential robustness in these conditions. 
+By facilitating direct messaging between devices and decentralized information sharing, such technologies can preserve crucial communication channels during network failures.
 
-Take a look in the following list to reference sections, figures and equations:
-\begin{itemize}
-  \item \Cref{sec:firstsection}
-  \item \Cref{fig:channel}
-  \item \Cref{eqn:example}
-\end{itemize}
+\par
+The primary objective of this paper is to address the aforementioned challenges by integrating and validating a prototype communication system. This system is designed to be infrastructure-independent and low-power, and its application within the Android Team Awareness Kit (ATAK), a mobile geospatial collaboration platform, will be thoroughly examined.
 
-Don't forget to cite all your sources properly, e.g. \cite{1975:Wyner}.
+Specifically, the implementation leverages the open-source nature and plugin-based architecture of the ATAK platform to develop a dedicated communication plugin. This plugin features a loosely coupled design, enabling the seamless integration of existing physical-layer communication solutions, such as acoustic or LoRa technologies. Critically, the design allows for the flexible replacement of the underlying communication method based on operational requirements, all without necessitating modifications to the application-layer logic. This integration strategy ensures the system's capacity for reliable device-to-device communication even in dynamic and network-deprived environments.
 
-\subsection{Acronyms}
-For acronyms you should use the \emph{glossaries} package and put your acronyms
-in the \emph{Acronyms.tex} file. The first acronym is always
-written in it's long form, the following occurrences are abbreviated: first
-occurrence \gls{SNR}, second occurrence \gls{SNR}, plural \glspl{SNR}.
-
-\subsection{Examples on Figures}
-
-\sloppy
-When using figures:
-\begin{itemize}
-	\item Prefer vector graphics whenever possible. See \cref{fig:channel,fig:example}
-		for examples to create them directly from \LaTeX code.
-	\item You might find the \href{https://github.com/matlab2tikz/matlab2tikz}{matlab2tikz}
-		library useful. There are also many python libraries to create tikz images.
-	\item When using TikZ, it takes time and memory to recompile graphics. Pdflatex
-		caches generated figures when invoked with the \lstinline|--enable-write18| switch.
-		Graphics are then only recompiled if you uncomment/use the command
-	\lstinline|\tikzset{external/remake next}| within a figure environment.
-	\item Figures should always appear after the first reference, either in the text
-		or at the top of the same page as the reference.
-	\item Prefer placing figures on separate pages
-\end{itemize}
+The plugin-based integration scheme offers significant advantages, making the system particularly well-suited for disaster relief operations where communication infrastructure has suffered severe damage. By utilizing the powerful map visualization capabilities of the ATAK platform, all communication information and device locations can be presented in a unified and intuitive manner. This capability substantially enhances the situational awareness and collaborative efficiency of rescue teams. Furthermore, the proposed solution demonstrates broad versatility, with its applicability extending to specialized missions where conventional communication is often limited. Examples of such scenarios include firefighting, scientific expeditions, and remote medical support. 
 
 
-\begin{figure}
-	\centering
-	% NOTE: You can also include tikz images inline instead.
-	\input{Graphics/channel.tikz}
-	\caption[Communication Channel]{A channel model}
-	\label{fig:channel}
-\end{figure}
 
-\subsection{Examples on Tables}
-
-You can find an example table in \cref{tab:disasters} using the \emph{tabular} environment.
-Note the use of horizontal lines from the \emph{booktabs} package
-(\lstinline|\toprule|, \lstinline|\midrule|, and \lstinline|\bottomrule|) and removed
-whitespace at both sides of the table (\lstinline|@{}|) as proposed by Markus
-Püschel.\footnote{\url{https://www.inf.ethz.ch/personal/markusp/teaching/guides/guide-tables.pdf}}
-
-\begin{table}
-	\centering
-	\begin{tabular}{@{} lclr @{}} % @{} removes white spaces
-		\toprule
-		\tableheadline{Disaster} & \tableheadline{Year} & \tableheadline{Country} & \tableheadline{Area (km\textsuperscript{2})} \\
-		\midrule
-		Nepal earthquake        & 2015 & Nepal             & 3\,610      \\
-		Cyclone Pam             & 2015 & Vanuatu           & 12\,190     \\
-		Ludian earthquake       & 2014 & China             & 1\,487      \\
-		Typhoon Haiyan          & 2013 & Philippines       & 71\,503     \\
-		Christchurch earthquake & 2011 & New Zealand       & 1\,426      \\
-		East Africa drought     & 2011 & East Africa       & 2\,346\,466 \\
-		Tropical storm Washi    & 2011 & Philippines       & 104\,530    \\
-		Tohoku earthquake       & 2011 & Japan             & 83\,955     \\
-		Haiti earthquake        & 2010 & Haiti             & 27\,750     \\
-		Afghanistan blizzard    & 2008 & Afghanistan       & 652\,864    \\
-		Sichuan earthquake      & 2008 & China             & 485\,000    \\
-		Cyclone Nargis          & 2008 & Myanmar           & 676\,578    \\
-		\bottomrule
-	\end{tabular}
-	% Use alternative short title for table of contents
-	\caption[Large-scale natural disasters]{Large-scale natural disasters in the last ten years}
-	\label{tab:disasters}
-\end{table}
-
-\section{Margin Notes}
-
-Especially in the standard SEEMOO template with wide margins, you are
-\marginpar{Here you can add text to the margin. For example, to
-summarize the section next to it.} encouraged to insert text into the
-margins. If you decide to do so, plan to have at least one margin note
-per double page.
-
-\section{Some Example Text}
-\lipsum[3]
-
-
-\begin{figure}
-\begin{wide}
-	\captionsetup{width=\linewidth}
-	\includegraphics[width=\linewidth]{seemoo-header.jpg}
-	\caption{Test of the \lstinline|wide| environment. Make sure to set the width of the figure/table to \lstinline|linewidth|. The environment is useful for more complex and especially full-page figures.}
-	\label{fig:wideexample}
-\end{wide}
-\end{figure}
