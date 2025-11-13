@@ -2,7 +2,7 @@ SRC_DIR := .
 DOCUMENT := $(SRC_DIR)/Thesis
 # max_repeat=6 is needed to make the reference numbering for author publication work.
 # -cd will invoke build command within subdirectory SRC_DIR.
-LATEXMK := latexmk -e '$$max_repeat=6' -pdf -bibtex -synctex=1 -cd
+LATEXMK := latexmk -e '$$max_repeat=6' -pdf -bibtex  -synctex=1 -cd
 
 .PHONY: document sort-acronyms clean
 all : document
