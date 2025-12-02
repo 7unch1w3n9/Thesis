@@ -100,6 +100,7 @@
 \newcommand{\myfloatalign}{\centering} % to be used with each float for alignment
 \usepackage{subcaption}
 \usepackage{caption}
+\usepackage{multirow}
 % ****************************************************************************************************
 
 
@@ -107,6 +108,7 @@
 % 5. Setup code listings
 % ****************************************************************************************************
 \usepackage{listings}
+\usepackage{xcolor}
 \lstset{
   % color scheme follows template
   commentstyle=\color{CTsemi},
@@ -123,6 +125,17 @@
   numbers=left,
   stepnumber=1,
   numbersep=8pt,
+}
+\lstdefinestyle{java}{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single
 }
 % ****************************************************************************************************
 
