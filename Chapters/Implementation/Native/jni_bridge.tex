@@ -1,0 +1,93 @@
+\section{JNI Bridge: Java-Native Interface}
+\label{sec:jni-bridge}
+
+With the native library stack and hardware access pathway established in \autoref{sec:hackrf-integration}, this section describes the JNI bridge that exposes native functionality to the Java layer. The bridge is responsible for loading the native libraries in the correct dependency order, providing control methods for starting and stopping the signal processing runtime, managing threading to prevent blocking the Android main thread, and coordinating lifecycle events to ensure proper resource management.
+
+\subsection{Native Library Loading}
+\label{sec:native-library-loading}
+
+Native libraries are loaded in the dependency order defined by the stack hierarchy introduced in \autoref{sec:native-library-stack}. The loading sequence is implemented in the \texttt{LoRaBridgeLifecycle} class during plugin initialization:
+
+\begin{lstlisting}[language=Java, caption={Native library loading sequence}, label={lst:library-loading}]
+static {
+    System.loadLibrary("usb1.0");
+    System.loadLibrary("hackrf");
+    System.loadLibrary("SoapySDR");
+    System.loadLibrary("HackRFSupport");
+    System.loadLibrary("atak");
+}
+\end{lstlisting}
+
+This order reflects the bottom-up dependency chain from Table~\ref{tab:native-libs}. Android's dynamic linker resolves shared library dependencies through ELF \texttt{DT\_NEEDED} entries, but all dependencies must be explicitly loaded before the primary library is accessed. If this order is violated, the Android runtime throws an \texttt{UnsatisfiedLinkError} indicating missing symbol dependencies.
+
+\subsection{JNI Interface Design}
+\label{sec:jni-interface-design}
+
+The JNI interface exposes minimal operations to control the native runtime. The interface consists of two parts: Java side native method declarations and Rust side JNI function implementations.
+
+On the Java side, the \texttt{FlowgraphNative} class declares the native methods:
+
+\begin{lstlisting}[language=Java, caption={Java side native method declarations}, label={lst:jni-java-declarations}]
+class FlowgraphNative {
+    public static native int run_flowgraph_with_fd(int fd);
+    public static native void shutdown();
+}
+\end{lstlisting}
+
+On the Rust side, these methods are implemented as JNI entry points using the \texttt{jni} crate. The implementations are exported with the \texttt{no\_mangle} attribute to preserve symbol names for the dynamic linker:
+
+\begin{lstlisting}[language=Rust, caption={Rust side JNI function implementations}, label={lst:jni-rust-implementations}]
+#[no_mangle]
+pub extern "system" 
+fn Java_com_atakmap_android_LoRaBridge_JNI_
+   FlowgraphNative_run_1flowgraph_1with_1fd(
+    _env: JNIEnv,
+    _cls: JClass,
+    fd: jint,
+) -> jint {
+    let fd_i32 = fd as i32;
+    thread::spawn(move || {
+        let _ = run_flowgraph_with_android_fd(fd_i32);});
+    0
+}
+
+#[no_mangle]
+pub extern "system"  
+fn Java_com_atakmap_android_LoRaBridge_JNI_
+   FlowgraphNative_shutdown(
+    _env: JNIEnv,
+    _class: JClass,
+) {
+    shutdown();
+}
+\end{lstlisting}
+
+The \texttt{run\_flowgraph\_with\_fd()} implementation accepts the file descriptor parameter, converts it to a Rust \texttt{i32}, and spawns a new thread to execute the Flowgraph. The thread spawning ensures the JNI call returns immediately, preventing the Java layer from blocking. The function returns zero to indicate successful initiation, though errors occurring within the spawned thread are handled separately through the logging mechanism described in \autoref{sec:error-handling-jni}.
+
+The \texttt{shutdown()} implementation invokes the Flowgraph's internal shutdown function, which sets a termination flag checked by the event loop. This allows the Flowgraph to exit gracefully after completing its current processing iteration.
+
+The JNI function names follow the Java Native Interface naming convention: \texttt{Java\_\{package\}\_\{class\}\_\{method\}}, where package separators are replaced with underscores and underscores in method names are escaped as \texttt{\_1}. This convention ensures the dynamic linker correctly resolves symbols when the Java layer invokes the native methods.
+
+
+\subsection{Threading Model and State Management}
+\label{sec:threading-model}
+
+The \texttt{FlowgraphEngine} class implements a singleton pattern with a dedicated \texttt{ExecutorService} that creates a daemon thread named \texttt{FlowgraphThread}. The engine maintains four states (\texttt{STOPPED}, \texttt{STARTING}, \texttt{RUNNING}, \texttt{STOPPING}) with synchronized transitions to prevent race conditions.
+
+When \texttt{startWithConnection()} is invoked, the engine submits a task that extracts the file descriptor, duplicates it via \texttt{ParcelFileDescriptor.fromFd()}, and passes it to \texttt{run\_flowgraph\_with\_fd()}. Duplication allows the Java layer to close the original connection while the native layer continues using the device.
+
+\subsection{File Descriptor Lifecycle Management}
+\label{sec:fd-lifecycle-management}
+
+The Java layer holds a \texttt{UsbDeviceConnection} reference in \texttt{heldConn} to prevent premature garbage collection. The \texttt{ParcelFileDescriptor.fromFd()} method invokes \texttt{dup()} to create an independent descriptor, allowing immediate closure of the original connection. Upon termination, the connection is closed in a finally block to release USB resources promptly.
+
+\subsection{Graceful Shutdown and Timeout Handling}
+\label{sec:graceful-shutdown}
+
+The \texttt{stop()} method transitions to \texttt{STOPPING} and calls the native \texttt{shutdown()} function. It waits for thread termination using a \texttt{CountDownLatch} with a 2 second timeout. If the timeout expires, the method forcefully cancels the executor task, ensuring the Java layer remains responsive despite potential resource inconsistency.
+
+\subsection{Error Handling and Logging}
+\label{sec:error-handling-jni}
+
+Native execution is wrapped in a try catch block to capture exceptions. The native method returns an integer status code where zero indicates success. If a \texttt{RuntimeException} occurs, the catch block prevents executor thread termination and logs the stack trace. Logging of state transitions and events uses Android's \texttt{Log} class with severity levels, allowing filtering by the \texttt{FlowgraphEngine} tag in Logcat.
+

@@ -1,0 +1,6 @@
+\section{Integration Summary}
+\label{sec:integration-summary}
+
+The complete integration pathway from plugin initialization to active LoRa communication proceeds as follows. When the user enables LoRa functionality in the plugin UI, the Java layer requests USB permission through Android's UsbManager. Upon permission grant, a file descriptor is obtained and duplicated before being passed to the native layer via the JNI bridge. The native runtime opens the HackRF device using the file descriptor, initializes the FutureSDR flowgraph, and binds UDP sockets for communication with the Java layer. Once initialization completes, the system enters steady state operation: outgoing messages from ATAK are serialized, sent via UDP to the native flowgraph, modulated, and transmitted over LoRa. Incoming RF signals are demodulated, decoded, sent via UDP to the Java layer, and delivered to ATAK's event bus.
+
+This design demonstrates how Android's constrained execution model can accommodate desktop SDR toolchains through targeted adaptations at the hardware access, interface, and communication layers.

@@ -1,0 +1,20 @@
+\section{UDP Communication Interface}
+\label{sec:udp-communication}
+
+The UDP communication layer provides message exchange between the Java application layer and the native signal processing runtime. Despite executing within the same process, the two layers communicate through UDP on the localhost loopback to decouple application logic from signal processing implementation. This section describes the message protocol and implementation.
+
+\subsection{Message Protocol}
+\label{sec:message-protocol}
+
+The protocol defines two message types, both transmitted as byte arrays over UDP. Chat messages use the \texttt{LORA|} prefix with a serialized \texttt{ChatMessageEntity} object as payload. CoT messages use the \texttt{LORA\_COTX|} prefix with a serialized \texttt{GenericCotEntity} object as payload. The structure of these entities is detailed in \autoref{sec:internal-message-model}.
+
+\subsection{Implementation}
+\label{sec:udp-implementation}
+
+The Java side implementation uses Android's \texttt{DatagramSocket} class. The \texttt{UdpManager} class encapsulates socket creation and message handling.
+
+For outgoing messages, the \texttt{sendLoraMessage()} method prepends the appropriate prefix to the serialized entity bytes and sends the result as a UDP datagram to the native runtime.
+
+For incoming messages, a background thread blocks on \texttt{DatagramSocket.receive()} waiting for packets from the native runtime. When a packet arrives, the thread examines the message prefix to determine the type, extracts the payload bytes, and dispatches them to the registered handler. Chat messages are forwarded to the chat handler for database insertion, while CoT messages are forwarded to the CoT handler.
+
+On the native side, the FutureSDR flowgraph includes UDP source and sink blocks bound to the localhost loopback receive and send ports. These blocks integrate into the dataflow graph alongside LoRa modulation and demodulation blocks. Received RF samples are demodulated, decoded, and forwarded as UDP messages to the Java layer. Conversely, UDP messages from Java are encoded, modulated, and transmitted over the RF interface.

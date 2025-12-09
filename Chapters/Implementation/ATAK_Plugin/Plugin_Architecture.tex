@@ -1,5 +1,5 @@
 \section{Plugin Architecture}
-\label{sec:plugin-architecture}
+\label{sec:Plugin-architecture}
 The LoRaBridge plugin employs a clearly defined internal structure that embodies the modular separation principles established in the system architecture. To implement the application-layer functionality described earlier, a layered design isolates user interaction, state management, data persistence, CoT event adaptation, and transport-level communication. This architecture provides a stable foundation for Java-based components operating entirely within ATAK's managed environment.
 The implementation comprises five layers forming a bottom-up dependency hierarchy:
 \begin{itemize}
@@ -13,6 +13,7 @@ The implementation comprises five layers forming a bottom-up dependency hierarch
   
   \item \textbf{Physical Interface}: Transmits and receives serialized payloads through UDP, connecting to the external native runtime
 \end{itemize}
+The dependencies flow upward through this hierarchy: the Physical Interface layer provides transport services to the CoT Adapter, which in turn relies on Data Persistence for storage operations. The ViewModel layer queries the persistence layer and exposes reactive data streams to the UI. This unidirectional dependency structure ensures that higher-level components remain decoupled from lower-level implementation details, enabling independent testing and protocol evolution.
 
 Although this hierarchy defines the logical structure, the concrete implementation is realized through three framework-defined entry points: LoRaBridgeLifecycle, LoRaBridgeMapComponent and LoRaBridgeDropDownReceiver.
 
