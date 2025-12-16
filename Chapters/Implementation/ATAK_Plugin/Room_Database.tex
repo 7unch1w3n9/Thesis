@@ -4,7 +4,7 @@
 
 The plugin employs Room as its persistence layer, leveraging its compile time query validation and type safe APIs to eliminate common sources of SQL related runtime failures. Room's native integration with LiveData further enables automatic UI updates without requiring additional observer or event bus infrastructure.
 
-The database follows a single instance design with two separate tables managed by the \texttt{ChatDatabase} class. This separation prevents schema inflation and maintains clear boundaries between heterogeneous data types.
+The database follows a single instance design managed by the \texttt{ChatDatabase} class, with a single table for chat message storage. Generic CoT events are processed without database persistence.
 
 \subsection{Repository Pattern and Concurrency Control}
 

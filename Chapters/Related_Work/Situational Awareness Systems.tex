@@ -47,10 +47,30 @@ Motivated by these limitations, the objective of this thesis is not to replicate
 
 \paragraph{Map-Centric User Interface and Collaboration Features}
 
-ATAK employs a modular software structure that allows the system to incorporate additional data sources and communication interfaces through its plugin framework. The user interface is organized around a map-centric workspace, with support for importing geospatial layers via the \gls{MOBAC} format. The platform also provides offline map caching, enabling access to high-resolution imagery and terrain data in situations without network connectivity. Static overlays such as heat maps or scanned paper charts can be placed directly on top of the map, allowing heterogeneous geospatial products to be incorporated into operational planning and situational reference.
+ATAK employs a modular software structure that allows the system to incorporate additional data sources and communication interfaces through its plugin framework. As illustrated in Figure~\ref{fig:atak-interface}, the user interface is organized around a map-centric workspace, with support for importing geospatial layers via the \gls{MOBAC} format. The platform also provides offline map caching, enabling access to high-resolution imagery and terrain data in situations without network connectivity. Static overlays such as heat maps or scanned paper charts can be placed directly on top of the map, allowing heterogeneous geospatial products to be incorporated into operational planning and situational reference.
 
 Collaboration is realized through the manipulation and exchange of map-resident objects. Users can place standardized markers, draw shapes or create routes, edit their attributes, and attach files including images or documents. These objects can then be shared with individual contacts, manually defined groups or automatically organized teams via the Send interface. When a user chooses to disseminate an object to all devices on the same local network, the Broadcast option becomes available for markers, shapes and routes. In each case, ATAK generates a corresponding \gls{CoT} event, which is delivered to connected clients and rendered on their map views. This tight coupling between map interaction and collaborative information exchange ensures that shared operational context is maintained across all participating devices.
 
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.85\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapters/Related_Work/MapAndDropdown.png}
+        \caption{Landscape interface: geospatial workspace (left) and collaboration dropdown (right)}
+        \label{fig:atak-landscape}
+    \end{subfigure}
+    
+    \vspace{0.5cm}
+    
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapters/Related_Work/MapAndDropdown_2.png}
+        \caption{Portrait interface: map (top) and dropdown menu (bottom)}
+        \label{fig:atak-portrait}
+    \end{subfigure}
+    \caption{ATAK's map-centric user interface in different orientations.}
+    \label{fig:atak-interface}
+\end{figure}
 
 \paragraph{Communication Agnosticism and Limitations}
 ATAK's communication model is independent of any specific physical transport. All application-level information, including markers, shapes, routes, chat messages and system metadata, is encoded as CoT XML events and passed to the underlying network interface. This design allows ATAK to operate across heterogeneous network environments that include LTE, Wi-Fi, MANET radios and TAK servers.
@@ -70,27 +90,34 @@ A comprehensive overview of all defined CoT types can be found in the publicly m
 \input{Chapters/Related_Work/cot_detail_table.tex}
 
 \subsection{ATAK's Plugin Architecture for Customization}
-The plugin mechanism of ATAK is one of its most distinctive architectural features. Plugins exist as independent \texttt{APK} (Android Package Kit) files and do not rely on a whitelist from the main application. Instead, the main application automatically identifies, loads, and registers them at runtime. Plugins extend modular functionality based on predefined TAK APIs, gaining direct access to core functional modules such as map rendering, message distribution, databases, location information, and contact lists.
 
-Typical class structures within this architecture include:
+The plugin mechanism of ATAK is one of its most distinctive architectural features. Plugins exist as independent APK (Android Package Kit) files that are automatically identified, loaded, and registered by the main application at runtime without requiring a whitelist. This architecture allows plugins to extend modular functionality through predefined TAK APIs, gaining direct access to core modules such as map rendering, message distribution, databases, location services, and contact management.
+
+\paragraph{Core Plugin Components}
+The plugin architecture is built around three primary class structures:
 
 \begin{itemize}
-  \item \textbf{PluginLifecycle}: This component functions as the plugin's life cycle manager, analogous to Android's \texttt{Application} class, and is responsible for initialization and configuration hooks.
+  \item \textbf{PluginLifecycle}: Functions as the plugin's lifecycle manager, analogous to Android's \texttt{Application} class, handling initialization and configuration.
 
-  \item \textbf{DropDownMapComponent}: This acts as the main controller, registering user interface logic, event listeners, and task scheduling components. It is functionally similar to an Android \texttt{Activity}.
+  \item \textbf{DropDownMapComponent}: Serves as the main controller, registering UI logic, event listeners, and task scheduling components, similar to an Android \texttt{Activity}.
 
-  \item \textbf{DropDownReceiver}: This is primarily responsible for UI display, typically bound to a slide-out panel, and supports loading custom XML layouts.
+  \item \textbf{DropDownReceiver}: Manages UI presentation, typically through a slide-out panel, and supports custom XML layouts. The \texttt{showDropDown()} method renders interface elements in response to user actions such as button clicks, map interactions, or background events.
 \end{itemize}
 
-The method DropDownReceiver.showDropDown() is responsible for presenting user interface elements in response to user actions such as button clicks, map interactions, or background events.
+\paragraph{Development Environment and Deployment}
+ATAK plugin development requires Android Studio with support for Android API levels 21 through 35. The current development environment uses Android Gradle Plugin 8.9.0 with Java 17, configured to support ATAK version 5.5. Plugins must be placed in the \texttt{atak-civ/plugins} directory, maintaining a consistent hierarchy with SDK components such as \texttt{main.jar} and \texttt{atak.apk} to ensure automatic loading.
 
+\paragraph{Security and Distribution Model}
+The plugin ecosystem employs a dual-signature security model. During development, plugins are signed using a local keystore configuration for testing and validation on development devices. For operational deployment, however, plugins must be submitted to the TAK Product Center's third-party signing service, where they are rebuilt and signed using government-trusted certificates. This approach separates the development workflow from operational distribution: developers retain full autonomy during implementation and testing, while end users receive cryptographically verified plugins validated through the official TAK infrastructure.
 
-\vspace{0.5em}
-Developing ATAK plugins requires Android Studio, with a minimum supported Android version of 5.0 (\texttt{API 21}) or higher. It is recommended to use Java 11, Gradle Plugin version \texttt{4.2.2}, and main project Gradle version \texttt{6.9.1} to ensure compatibility with the existing \texttt{ATAK-CIV} SDK. Plugins must possess a signing key for system validation, and their deployment path should be located within the \texttt{atak-civ/plugins} directory, maintaining consistent directory hierarchy with components such as \texttt{main.jar} and \texttt{atak.apk} within the SDK to ensure automatic loading.
+As shown in Figure~\ref{fig:atak-plugin-manager}, ATAK version 5.5 provides a built-in plugin management interface that allows users to browse, install, and manage available plugins directly within the application. The interface displays plugin status, availability, and provides options for installation, configuration, and removal without requiring manual file placement.
 
-The plugin development environment requires Android Studio with support for Android API levels \texttt{21} through \texttt{35}. The build system uses the Android Gradle Plugin \texttt{8.9.0} with a project-level Gradle version that is compatible with this toolchain, and the Java source code is compiled with Java 17. This plugin is configured to support ATAK version \texttt{5.5}.
-
-During development, each plugin must be signed using the keystore configuration defined in the 'signingConfig' section. The self-signed certificate enables local testing and validation on development devices. For operational deployment, however, plugins must be submitted to the TAK Product Center's third-party signing service, where the source code is rebuilt and signed using government-trusted certificates. This dual-signature model separates the development workflow from operational distribution: developers retain full autonomy during implementation and testing, while end users receive cryptographically verified plugins that have undergone centralized validation through the official TAK infrastructure.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Chapters/Related_Work/plugin.png}
+    \caption{ATAK's plugin management interface showing available plugins including the LoRaBridge plugin in loaded status.}
+    \label{fig:atak-plugin-manager}
+\end{figure}
 
 
 \subsection{External Integration Approaches}

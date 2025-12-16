@@ -52,7 +52,7 @@ Once permission is obtained, the manager calls \texttt{UsbManager.openDevice()},
 
 This file descriptor is the key to integrating with libusb. The descriptor is a standard Linux file descriptor pointing to a device node managed by the Android kernel's USB subsystem. Although the application cannot directly access \texttt{/dev/bus/usb/} due to permission restrictions, the file descriptor obtained through \texttt{UsbManager} bypasses this limitation by referencing the device node directly.
 
-However, the file descriptor is valid only within the process that created the \texttt{UsbDeviceConnection}. Android's permission model binds USB access to the specific process and UID that requested permission, preventing the descriptor from being passed to other processes via Unix domain sockets or Binder IPC. This constraint reinforces the necessity of in-process integration between the Java and native layers, as discussed in \autoref{sec:two-layer-overview}.
+However, the file descriptor is valid only within the process that created the \texttt{UsbDeviceConnection}. Android's permission model binds USB access to the specific process and UID that requested permission, preventing the descriptor from being passed to other processes via Unix domain sockets or Binder IPC. This constraint reinforces the necessity of in-process integration between the Java and native layers, as discussed in \autoref{ch:Atak_Plugin_implementation}.
 
 The \texttt{UsbDeviceConnection} is held by the Java layer until the native runtime signals that it has completed initialization. At that point, the Java layer can choose to close the connection to release Java-side resources while the native layer continues to use a duplicated file descriptor, as detailed in \autoref{sec:jni-bridge}.
 

@@ -5,7 +5,7 @@
   \label{tab:chatmessageentity-fields}
 
   \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
-  \begin{tabular}{|C{2.5cm}|C{2cm}|C{3cm}|p{6cm}|}
+  \begin{tabular}{|C{2.2cm}|C{1.2cm}|C{1.8cm}|p{5.5cm}|}
     \hline
     \textbf{Field} & \textbf{Type} & \textbf{Category} & \textbf{Description} \\
     \hline
@@ -20,7 +20,7 @@
     sentTime & String & Content & Timestamp stored in ISO~8601 UTC format for sortable persistence. \\ \hline
     messageType & String & Semantics & Message type, currently fixed to \texttt{text} with future extensibility. \\ \hline
 
-    origin & String & Routing & Message origin used for routing logic; values include: \texttt{Plugin}, \texttt{GeoChat}, \texttt{PHY}. \\ \hline
+    origin & String & Deduplication & Message source used for loop prevention and deduplication; values: \texttt{Plugin}, \texttt{GeoChat}, \texttt{PHY}. \\ \hline
 
     cotRawXml & String & Debugging & Optional field storing the original CoT XML for debugging or reconstruction. \\ \hline
 

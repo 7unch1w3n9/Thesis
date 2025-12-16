@@ -6,6 +6,9 @@
 
     The Rust-based FutureSDR framework also cannot be embedded as a conventional Java library, as it depends on a native scheduler, direct memory control, and zero-copy buffer management—all incompatible with the constraints of the Android managed environment.
 
-    Taken together, these factors indicate that ATAK plugins are well suited for application-layer responsibilities such as Cursor-on-Target event handling, but not for hosting physical-layer signal processing. This motivates the modular architecture adopted in the subsequent sections, where LoRa modulation and demodulation are executed in a dedicated native runtime outside the plugin.
-
+    Taken together, these factors indicate that ATAK plugins are well 
+    suited for application-layer responsibilities such as Cursor-on-Target 
+    event handling, but not for hosting physical-layer signal processing 
+    within the managed runtime. This motivates the modular architecture 
+    adopted in the subsequent sections, where LoRa modulation and demodulation are executed in a native runtime component that operates within the same process but outside the constraints of the Android managed environment.
 

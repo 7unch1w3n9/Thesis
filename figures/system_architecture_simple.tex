@@ -1,0 +1,55 @@
+% System Architecture TikZ Figure
+% Usage: \input{figures/system_architecture_simple.tex} inside a figure environment
+% Requires: \usepackage{tikz} and \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\begin{tikzpicture}[
+    block/.style={
+        rectangle,
+        rounded corners=5pt,
+        draw=black,
+        thick,
+        minimum width=10cm,
+        minimum height=2cm,
+        font=\normalsize,
+        align=center
+    },
+    arrow/.style={
+        <->,
+        thick,
+        shorten >=3pt,
+        shorten <=3pt
+    },
+    label/.style={
+        font=\small,
+        fill=white,
+        inner sep=2pt
+    }
+]
+
+\node[block, fill=blue!20] (atak) at (0, 4) {
+    \textbf{ATAK Plugin}\\[3pt]
+    {\small Android Java User Space}\\[2pt]
+    {\footnotesize CoT Parsing, UI, Local Storage}
+};
+
+\node[block, fill=green!20] (msg) at (0, 1.5) {
+    \textbf{Internal Message Format}\\[3pt]
+    {\small Canonical Representation}\\[2pt]
+    {\footnotesize Bidirectional CoT $\leftrightarrow$ Compact Payload}
+};
+
+\node[block, fill=red!20] (native) at (0, -1) {
+    \textbf{External Native Runtime / SDR}\\[3pt]
+    {\small Physical Layer Processing}\\[2pt]
+    {\footnotesize  FutureSDR, HackRF}
+};
+
+
+\draw[arrow] (atak.south) -- node[font=\small, right=3pt] {CoT Events} (msg.north);
+\draw[arrow] (msg.south) -- node[font=\small, right=3pt] {UDP} (native.north);
+
+\node[font=\footnotesize, text=gray, anchor=east] at (-5.5, 4) {Application Layer};
+\node[font=\footnotesize, text=gray, anchor=east] at (-5.5, 1.5) {Data Model};
+\node[font=\footnotesize, text=gray, anchor=east] at (-5.5, -1) {Physical Layer};
+
+\end{tikzpicture}
