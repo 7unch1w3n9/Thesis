@@ -1,0 +1,38 @@
+\section{Persistent Storage}
+\label{sec:persistent-storage}
+
+The plugin employs two distinct persistence mechanisms for different data types: Room database for chat messages and \texttt{SharedPreferences} for configuration parameters and contacts. This section describes both storage layers and their architectural rationale.
+
+\subsection{Room Database for Chat Messages}
+\label{sec:room-database}
+
+The plugin employs Room as its persistence layer for chat messages, leveraging its compile-time query validation and type-safe APIs to eliminate common sources of SQL-related runtime failures. Room's native integration with LiveData further enables automatic UI updates without requiring additional observer or event bus infrastructure.
+
+The database follows a single-instance design managed by the \texttt{ChatDatabase} class, with a single table for chat message storage. Generic CoT events are processed without database persistence, as they do not require historical querying or offline access.
+
+\subsubsection{Repository Pattern and Concurrency Control}
+
+The Repository layer provides an abstraction above the DAO, offering semantically meaningful operations that encapsulate frequently paired actions. For example, \texttt{insertIfNotExists()} performs an existence check and insertion as one atomic operation, offering explicit control compared to Room's silent conflict handling under \texttt{@Insert(onConflict = IGNORE)}.
+
+Write operations are serialized through a single-threaded executor, ensuring deterministic ordering and compliance with Android's restrictions against performing database access on the main thread. Under the typical message arrival rates observed in this system, a single-threaded executor provides more than sufficient processing capacity while eliminating the contention and scheduling overhead introduced by multi-threaded execution.
+
+To maintain stable data streams across configuration changes, the Repository caches LiveData query results. Consecutive requests for the same conversation therefore return the same LiveData instance, preventing observer invalidation while incurring negligible memory overhead, since LiveData holds only references to Room-managed data.
+
+By combining semantic interfaces, ordered write execution, and LiveData caching, the Repository serves as the central coordination point for chat message persistence.
+
+\subsection{SharedPreferences for Configuration and Contacts}
+\label{sec:sharedpreferences-storage}
+
+The plugin uses \texttt{SharedPreferences} for two additional persistence domains: physical-layer configuration parameters and plugin-specific contacts. These use cases require simpler key-value storage with immediate write semantics, making \texttt{SharedPreferences} more appropriate than structured database storage.
+
+\subsubsection{Parameter Storage via ParamsStore}
+
+The \texttt{ParamsStore} class provides centralized access to flowgraph configuration parameters stored in the \texttt{plugin\_params\_store} preferences namespace. Parameters include UDP endpoints, LoRa modulation settings (spreading factor, code rate, bandwidth), and decoder flags. As detailed in \autoref{sec:settings-interface}, the store distinguishes between explicitly set parameters and unset parameters, enabling the native flowgraph to apply sensible defaults for unconfigured values.
+
+The parameter storage design separates UI presentation from native execution: the Java layer stores raw string values, while type conversion to \texttt{Pmt} types occurs in the JNI bridge immediately before flowgraph initialization. This deferred conversion ensures that the settings interface remains type-agnostic and can accommodate future parameter additions without structural changes.
+
+\subsubsection{Contact Storage via ContactStore}
+
+The \texttt{ContactStore} class persists plugin-specific contacts in the \texttt{plugin\_contacts\_store} preferences namespace. Unlike ATAK's internal contact system, which uses presence-based pruning, the plugin maintains a permanent address book enabling users to initiate conversations with devices that are currently unreachable but may become accessible later. This persistence is essential for LoRa communication scenarios where devices operate with intermittent connectivity.
+
+Contacts are serialized as JSON strings under keys \texttt{contact\_<id>}, with a master set of contact IDs maintained separately. The store provides CRUD operations (create, read, delete, clear) and does not automatically synchronize with ATAK's internal contact database, as the two systems serve different purposes: ATAK tracks active participants, while the plugin tracks known potential participants.

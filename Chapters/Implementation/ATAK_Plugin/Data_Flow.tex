@@ -1,7 +1,7 @@
 \section{End-to-End Data Flow}
 \label{sec:data-flow-end-to-end}
 
-Before examining the detailed message flows, \autoref{tab:message-routing} provides an overview of how messages are routed based on their origin field and entity type. This routing logic ensures that messages are processed exactly once and transmitted through appropriate channels without creating feedback loops.
+Before examining the detailed message flows, \autoref{tab:plugin-message-routing} provides an overview of how messages are routed based on their origin field and entity type. This routing logic ensures that messages are processed exactly once and transmitted through appropriate channels without creating feedback loops.
 
 \input{Chapters/Implementation/ATAK_Plugin/PluginMessageRouting_table.tex}
 
@@ -29,7 +29,7 @@ The two transmission branches execute independently and in parallel. The ATAK in
 
 After demodulating incoming LoRa signals, the native Flowgraph runtime forwards recovered payloads to the plugin via UDP on the localhost loopback interface. On the plugin side, a background receiver thread within \texttt{UdpManager} continuously listens for incoming packets. Upon receiving a packet, the receiver examines the message prefix to determine the payload type. Packets with the \texttt{\detokenize{LORA|}} prefix are identified as chat messages and routed to \texttt{MessageSyncService} for processing.
 
-The \texttt{MessageSyncService.processIncomingFromPhy()} method deserializes the pipe-delimited payload back into a \texttt{ChatMessageEntity} object using \texttt{LoRaMessageConverter.decode()}. The method parses the nine fields in their expected order, applying escape sequence reversal to recover any pipe characters or backslashes in the original content. Each inbound message is explicitly marked with \texttt{origin="PHY"} to indicate its physical layer origin, which is essential for correct routing behavior as specified in \autoref{tab:message-routing}.
+The \texttt{MessageSyncService.processIncomingFromPhy()} method deserializes the pipe-delimited payload back into a \texttt{ChatMessageEntity} object using \texttt{LoRaMessageConverter.decode()}. The method parses the nine fields in their expected order, applying escape sequence reversal to recover any pipe characters or backslashes in the original content. Each inbound message is explicitly marked with \texttt{origin="PHY"} to indicate its physical layer origin, which is essential for correct routing behavior as specified in \autoref{tab:plugin-message-routing}.
 
 Before database insertion, the message undergoes deduplication checks at two levels. First, the \texttt{MessageTracker} component performs an in-memory check against recently processed message identifiers, rejecting duplicates that may arise from repeated LoRa transmissions or UDP packet duplication. Second, Room's primary key constraint on \texttt{messageId} provides persistence-level deduplication, ensuring that only the first instance of a message is stored even under race conditions.
 
@@ -72,7 +72,7 @@ First, the parallel execution of ATAK injection and LoRa transmission branches p
 
 Second, persistent storage in the Room database provides durability guarantees. All messages and events are written to the database before transmission attempts, ensuring that even if both transmission branches fail, the data remains available for subsequent retry operations or manual retransmission.
 
-Third, the origin-based routing mechanism documented in \autoref{tab:message-routing} ensures exactly-once processing semantics. Each message or event is processed through a single, well-defined pathway determined by its origin, eliminating ambiguity and preventing duplicate transmissions or feedback loops.
+Third, the origin-based routing mechanism documented in \autoref{tab:plugin-message-routing} ensures exactly-once processing semantics. Each message or event is processed through a single, well-defined pathway determined by its origin, eliminating ambiguity and preventing duplicate transmissions or feedback loops.
 
 Fourth, the separation between chat message and generic CoT event pipelines allows each pathway to be optimized for its specific requirements. Chat messages benefit from the simplicity and parsing efficiency of pipe-delimited text encoding, while generic CoT events benefit from the compression efficiency of EXI binary encoding.
 

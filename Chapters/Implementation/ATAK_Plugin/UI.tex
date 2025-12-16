@@ -1,6 +1,7 @@
 \section{User Interface}
 \label{sec:ui-overview}
-This section describes the plugin's three-tier user interface architecture, contact management strategy, and runtime configuration interface.
+This section describes the plugin's user interface architecture, contact management strategy, and runtime configuration interface for physical-layer parameters.
+
 \subsection{Component Architecture and Data Presentation}
 
 The plugin's user interface uses ATAK's \texttt{DropDownReceiver} framework, which displays modal panels over the map view. The interface implements a three-tier navigation: main menu, contact list, and chat window. Each tier uses an independent \texttt{DropDownReceiver} instance for lifecycle isolation.
@@ -14,9 +15,44 @@ Data binding uses \texttt{ViewModel} and \texttt{LiveData} for reactive updates.
 \texttt{DropDownReceiver} instances use deferred view creation: interfaces instantiate on first access and hide (not destroy) when closed. \texttt{ViewModel} instances bind to their \texttt{DropDownReceiver}, releasing resources via \texttt{onCleared()} callbacks.
 
 \subsection{Settings Interface and Configuration Persistence}
+\label{sec:settings-interface}
 
-The settings interface allows runtime configuration of physical-layer parameters: UDP endpoint, sample rate, center frequency, transmission gain, and modulation settings. Parameters are stored in \texttt{SharedPreferences} as key-value pairs (e.g., \texttt{"spreading\_factor": "5"}). 
+The settings interface provides runtime configuration for physical-layer and transport parameters that control the signal processing flowgraph. Parameters are managed through the \texttt{ParamsStore} class, which provides centralized access to \texttt{SharedPreferences} backed storage.
 
-When users save changes, the application writes new values to \texttt{SharedPreferences} and restarts the Flowgraph: \texttt{FlowgraphEngine.stop()} terminates the current process; \texttt{UsbHackrfManager.probeNow()} re-detects the HackRF device and launches a new instance with updated parameters. This restart is necessary because the radio hardware abstraction layer cannot modify center frequency or sample rate after initialization.
+\subsubsection{Configuration Parameters}
 
-The interface validates inputs before saving. UDP endpoints undergo regex validation for \texttt{host:port} format. Other parameters use dropdown selectors with predefined valid values, preventing invalid configurations.
+The configurable parameters are aligned with the FutureSDR flowgraph parameter names and include:
+
+\begin{itemize}
+    \item \textbf{UDP endpoints}: \texttt{udp\_bind} (receive port) and \texttt{udp\_send\_to} (transmit port) for localhost communication between Java and native layers
+    \item \textbf{LoRa modulation parameters}: \texttt{code\_rate} (1--4), \texttt{spreading\_factor} (5--12), \texttt{oversampling} (16 or 32), \texttt{sync\_word} (18 or 52), and \texttt{bandwidth} (125--500 kHz)
+    \item \textbf{Decoder configuration}: \texttt{soft\_decoding} (boolean flag for soft-decision decoding)
+\end{itemize}
+
+The settings interface uses dropdown selectors (\texttt{Spinner}) for discrete-valued parameters with predefined valid options, preventing invalid configurations. UDP endpoints use text input fields with regex validation for \texttt{host:port} format.
+
+\subsubsection{Parameter Storage and Retrieval}
+
+\texttt{ParamsStore} provides type-safe parameter access through a singleton pattern initialized during plugin startup. Parameters are stored as string key-value pairs in \texttt{SharedPreferences} under the namespace \texttt{plugin\_params\_store}. The store distinguishes between explicitly set parameters and unset parameters, allowing the flowgraph to apply defaults for parameters not configured by the user.
+
+Key methods include \texttt{tryGetRaw(String key)}, which returns \texttt{null} for unset parameters, and \texttt{getAllExisting()}, which exports all explicitly configured parameters as a map. This design separates UI configuration from JNI execution logic, as the native layer accesses parameters directly through the JNI parameter builder.
+
+\subsubsection{JNI Parameter Transfer}
+
+When the flowgraph starts, the JNI bridge invokes \texttt{build\_params\_from\_prefs()}, which queries \texttt{ParamsStore} for each configured parameter and constructs a \texttt{HashMap<String, Pmt>} matching FutureSDR's parameter type system. String values are converted to appropriate \texttt{Pmt} types (usize for numeric parameters, String for endpoints, Bool for flags) before passing to the Rust layer.
+
+This parameter map is passed to \texttt{run\_flowgraph(Option<i32>, HashMap<String, Pmt>)} alongside the optional HackRF file descriptor. The flowgraph extracts parameters using pattern matching with default fallbacks, enabling users to configure only parameters they wish to override.
+
+\subsubsection{Flowgraph Restart Mechanism}
+
+The radio hardware abstraction layer cannot modify center frequency, sample rate, or modulation parameters after initialization. Parameter changes therefore require flowgraph termination and restart. When the user saves configuration changes, the settings interface:
+
+\begin{enumerate}
+    \item Validates all inputs
+    \item Writes new values to \texttt{SharedPreferences} via \texttt{ParamsStore.put()}
+    \item Spawns a background thread that calls \texttt{FlowgraphEngine.stop()} to terminate the current flowgraph
+    \item Waits 500ms for clean shutdown
+    \item Calls \texttt{UsbHackrfManager.probeNow()} to re-detect the HackRF device and launch a new flowgraph instance with updated parameters
+\end{enumerate}
+
+This restart sequence ensures that configuration changes take effect immediately while maintaining USB permission continuity, as the \texttt{UsbDeviceConnection} remains valid across flowgraph instances within the same process.

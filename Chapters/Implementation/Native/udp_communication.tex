@@ -1,20 +1,24 @@
 \section{UDP Communication Interface}
 \label{sec:udp-communication}
 
-The UDP communication layer provides message exchange between the Java application layer and the native signal processing runtime. Despite executing within the same process, the two layers communicate through UDP on the localhost loopback to decouple application logic from signal processing implementation. This section describes the message protocol and implementation.
+The UDP communication layer provides message exchange between the Java application layer and the native signal processing runtime. Despite executing within the same process, the two layers communicate through UDP on the localhost loopback to decouple application logic from signal processing implementation, enabling independent development and testing of each component. This section describes the message protocol and implementation.
 
 \subsection{Message Protocol}
 \label{sec:message-protocol}
 
-The protocol defines two message types, both transmitted as byte arrays over UDP. Chat messages use the \texttt{LORA|} prefix with a serialized \texttt{ChatMessageEntity} object as payload. CoT messages use the \texttt{LORA\_COTX|} prefix with a serialized \texttt{GenericCotEntity} object as payload. The structure of these entities is detailed in \autoref{sec:internal-message-model}.
+The protocol defines three message types, all transmitted as byte arrays over UDP using simple text-based prefixes. This proof-of-concept implementation uses human-readable ASCII prefixes for debugging convenience. A production system would employ compact fixed-size binary discriminators or proper protocol headers with version fields and checksums.
+
+Chat messages use the \texttt{SDR\_CHAT|} prefix with pipe-delimited text payload containing sender, receiver, timestamp, and message content. Complete CoT messages use the \texttt{SDR\_COT|} prefix with minified XML payload. Fragmented CoT messages use the \texttt{SDR\_COTF|} prefix followed by fragment metadata (message ID, sequence number, total fragments, checksum) and XML chunk.
+
+CoT message fragmentation is applied when XML exceeds the maximum single-message size (237 bytes for LoRa SF7). Large CoT events are split into fragments of approximately 200 bytes each, with each fragment containing sufficient metadata for reassembly. The fragmentation mechanism is described in \autoref{sec:multi-hop-relay}. Chat messages currently do not implement fragmentation; a production system would extend the fragmentation protocol to support chat messages exceeding payload limits.
 
 \subsection{Implementation}
 \label{sec:udp-implementation}
 
 The Java side implementation uses Android's \texttt{DatagramSocket} class. The \texttt{UdpManager} class encapsulates socket creation and message handling.
 
-For outgoing messages, the \texttt{sendLoraMessage()} method prepends the appropriate prefix to the serialized entity bytes and sends the result as a UDP datagram to the native runtime.
+For outgoing messages, \texttt{sendChat()} prepends the \texttt{SDR\_CHAT|} prefix to the pipe-delimited chat payload and transmits it directly. For CoT messages, \texttt{sendCot()} receives pre-formatted payloads (either complete or fragmented) from the \texttt{SdrCotConverter}, which handles XML minification and fragmentation logic as detailed in \autoref{sec:multi-hop-relay}. All transmissions are submitted to an executor for asynchronous UDP delivery to port 1382 on localhost.
 
-For incoming messages, a background thread blocks on \texttt{DatagramSocket.receive()} waiting for packets from the native runtime. When a packet arrives, the thread examines the message prefix to determine the type, extracts the payload bytes, and dispatches them to the registered handler. Chat messages are forwarded to the chat handler for database insertion, while CoT messages are forwarded to the CoT handler.
+For incoming messages, a dedicated background thread performs synchronous blocking receive operations on \texttt{DatagramSocket.receive()}. This blocking call suspends the thread until a packet arrives, avoiding busy-waiting or spinlock overhead. When a packet arrives, the thread examines the message prefix to determine the type, extracts the payload bytes, and dispatches them to the registered handler via an executor. Chat messages are forwarded to the chat handler for database insertion. CoT messages (complete or fragmented) are forwarded to the CoT handler, which performs fragment reassembly when necessary before injecting the reconstructed event into ATAK.
 
-On the native side, the FutureSDR flowgraph includes UDP source and sink blocks bound to the localhost loopback receive and send ports. These blocks integrate into the dataflow graph alongside LoRa modulation and demodulation blocks. Received RF samples are demodulated, decoded, and forwarded as UDP messages to the Java layer. Conversely, UDP messages from Java are encoded, modulated, and transmitted over the RF interface.
+On the native side, the FutureSDR flowgraph includes UDP source and sink blocks. The source block binds to port 1383 on localhost to receive messages from the Java layer, while the sink block connects to port 1382 to transmit messages to the Java layer. These blocks integrate into the dataflow graph alongside LoRa modulation and demodulation blocks. Received RF samples are demodulated, decoded, and forwarded as UDP messages to the Java layer. Conversely, UDP messages from Java are encoded, modulated, and transmitted over the RF interface.

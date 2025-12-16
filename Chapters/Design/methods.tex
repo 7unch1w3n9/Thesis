@@ -14,6 +14,8 @@ This phase integrates the FutureSDR signal processing pipeline into the ATAK app
 
 The adopted approach executes the signal processing pipeline as native code within the ATAK process, retaining full access to system resources and hardware interfaces. This integration requires targeted modifications to multiple layers of the SDR software stack, including libhackrf and SoapyHackRF, to accommodate Android's USB permission model. The native runtime communicates with the Java application layer through a UDP-based interface on the localhost loopback, enabling decoupled development and testing of both layers.
 
+\input{Chapters/Design/wasm_to_jni.tex}
+
 \vspace{0.5em}
 \noindent\textbf{Phase 2: External SDR and CoT Integration}\par
 In scenarios requiring real over-the-air communication, the system interfaces with external SDR hardware running a native FutureSDR flowgraph, using a HackRF One as the RF front-end. Outgoing messages are first stored in the plugin's internal message format, then serialized into a compact binary payload and forwarded via UDP to the native runtime, which modulates and transmits the payload over a LoRa link. On the receiving side, the flowgraph demodulates the signal, returns the recovered binary payload to the plugin over UDP, and the plugin decodes it back into the internal message format. From there, observers reconstruct and inject the corresponding CoT events into ATAK, ensuring that messages appear in GeoChat or the Common Operating Picture in a manner consistent with native behavior.

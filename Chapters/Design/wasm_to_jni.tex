@@ -1,0 +1,15 @@
+\subsection{WebAssembly vs. JNI: Integration Strategy Rationale}
+\label{sec:wasm-to-jni}
+
+The integration of the native signal processing pipeline was initially evaluated using a WebAssembly-based approach, which proposed compiling the FutureSDR flowgraph to \texttt{wasm32-wasip1} for platform-independent deployment without native library management. However, practical evaluation revealed fundamental incompatibilities between the WebAssembly execution model and SDR runtime requirements. Three critical constraints necessitated abandoning this approach: threading model limitations preventing proper async runtime initialization, WebAssembly's prohibition of dynamic library loading required for SoapySDR's hardware abstraction, and sandboxing restrictions that explicitly prevent direct USB device access necessary for HackRF communication. These incompatibilities are detailed below.
+
+\paragraph{Threading Model Constraints}
+FutureSDR relies on Tokio's multi-threaded async runtime for concurrent processing blocks. WebAssembly's threading support lacks full \texttt{pthread} compatibility and shared memory primitives in WASI environments, preventing Tokio runtime initialization.
+
+\paragraph{Dynamic Library Loading}
+SoapySDR discovers and loads device drivers at runtime using \texttt{dlopen()}. WebAssembly's sandboxed execution model prohibits dynamic code loading, requiring all code to be present at instantiation time. Statically linking all potential drivers would create substantial divergence from upstream libraries and reduce SDR ecosystem compatibility.
+
+\paragraph{Hardware Access Restrictions}
+Direct USB device access requires operating system interfaces that WebAssembly sandboxing prohibits. Even with WASI extensions, obtaining and manipulating USB file descriptors for HackRF communication falls outside the permitted capability set. The libusb calls for device enumeration, configuration, and bulk transfers have no WebAssembly equivalents.
+
+The JNI-based integration preserves full system resource access and hardware interface compatibility while maintaining the established SDR software ecosystem. This approach prioritizes deployability and functional completeness for real-time physical-layer operation.
