@@ -1,0 +1,55 @@
+\section{Component-Level Integration Verification}
+\label{sec:component-verification}
+
+This section validates individual system components in isolation, following a bottom-up verification strategy from hardware access through native runtime to application-layer messaging.
+
+\subsection{USB Permission and Hardware Access}
+\label{subsec:usb-verification}
+
+USB device enumeration and permission acquisition followed the workflow described in Section~\ref{sec:usb-permission-java}. Upon connecting the HackRF One device, the system correctly identified it among multiple USB devices (vendor ID 0x1D50, product ID 0x6089). The permission dialog appeared immediately, and user authorization was granted within approximately 1.1 seconds.
+
+Listing~\ref{lst:usb-permission} shows the permission workflow completion. The system obtained file descriptor 188 through \texttt{UsbManager.openDevice()}, which was subsequently duplicated and passed to the native runtime as described in Section~\ref{sec:fd-transfer-chain}.
+
+\begin{lstlisting}[caption={USB permission grant and file descriptor acquisition},label={lst:usb-permission},basicstyle=\footnotesize\ttfamily,breaklines=true]
+UsbHackrfManager: permission result device=/dev/bus/usb/002/004 
+                  vid=0x1D50 pid=0x6089 granted=true
+UsbHackrfManager: openDevice OK, fd=188 
+                  conn=android.hardware.usb.UsbDeviceConnection@5569a88
+\end{lstlisting}
+
+\subsection{JNI Bridge and Native Runtime Initialization}
+\label{subsec:jni-verification}
+
+Native library loading proceeded in the dependency order specified in Section~\ref{sec:native-library-loading}. All libraries loaded successfully without errors.
+
+Following USB permission acquisition, \texttt{FlowgraphEngine} invoked \texttt{run\_flowgraph\_with\_fd()} with the duplicated file descriptor. Listing~\ref{lst:jni-init} shows the initialization sequence. The method executed on a background thread and returned with exit code 0, indicating successful initialization.
+
+\begin{lstlisting}[caption={JNI bridge initialization},label={lst:jni-init},basicstyle=\footnotesize\ttfamily,breaklines=true]
+FlowgraphEngine: start enter fd=188
+FlowgraphEngine: run_flowgraph_with_fd(254) begin
+FlowgraphEngine: run_flowgraph_with_fd exit rc=0
+FlowgraphEngine: closed UsbDeviceConnection immediately
+                 after dup FD
+\end{lstlisting}
+
+The file descriptor value difference (188 versus 254) reflects the duplication performed by \texttt{ParcelFileDescriptor.fromFd()}, as expected.
+
+Shutdown functionality was validated by invoking \texttt{FlowgraphEngine.stop()}. Listing~\ref{lst:jni-shutdown} shows the termination sequence, which completed within approximately 200 milliseconds. The "termination timeout" warning represents the Java layer's conservative waiting period rather than a functional failure, as documented in Section~\ref{sec:graceful-shutdown}.
+
+\begin{lstlisting}[caption={JNI bridge shutdown sequence},label={lst:jni-shutdown},basicstyle=\footnotesize\ttfamily,breaklines=true]
+FlowgraphEngine: stop() called, state=RUNNING
+FutureSDR: [FG] killing flowgraph...
+FutureSDR: [FG] Flowgraph cleanup completed
+FlowgraphEngine: Flowgraph termination timeout
+FlowgraphEngine: stop() complete
+\end{lstlisting}
+
+\subsection{UDP Communication Interface}
+\label{subsec:udp-verification}
+
+UDP communication between the Java application layer and native runtime operated as described in Section~\ref{sec:udp-communication}. Manual testing confirmed bidirectional message delivery through the localhost loopback interface on ports 1382 (Java to native) and 1383 (native to Java). No communication failures were observed during normal operation.
+
+\subsection{Component Integration Summary}
+\label{subsec:component-summary}
+
+Component-level verification validated three integration points: USB permission acquisition and file descriptor transfer, JNI bridge initialization and lifecycle management, and UDP-based message exchange. All components functioned as designed under normal conditions, confirming that the integration mechanisms described in Chapters~\ref{sec:two-layer-overview} and~\ref{ch:native-runtime-integration} operate correctly in isolation.

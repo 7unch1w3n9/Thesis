@@ -1,0 +1,135 @@
+\section{Evaluation Methodology and Scope}
+\label{sec:eval-methodology}
+
+This section describes the hardware and software configuration used throughout testing and documents the constraints that define the evaluation's scope.
+
+\subsection{Test Environment Configuration}
+\label{subsec:test-config}
+
+The test environment comprises two Android devices, two HackRF One SDR units, one Heltec module for protocol compatibility validation, and USB hubs for device connectivity, operating with fixed physical-layer parameters.
+
+\subsubsection{Android Test Devices}
+\label{subsubsec:android-devices}
+
+Two Samsung devices were used for multi-device testing scenarios. Table~\ref{tab:test-devices} summarizes their hardware and software configurations.
+
+\begin{table}[htbp]
+\centering
+\caption{Android test device specifications}
+\label{tab:test-devices}
+\begin{tabular}{lll}
+\toprule
+\textbf{Specification} & \textbf{Device A} & \textbf{Device B} \\
+\midrule
+Model & Galaxy S21 Ultra 5G & Galaxy A05s \\
+Model Number & SM-G998B & SM-A057G \\
+Android Version & 14 (API 34) & 15 (API 35) \\
+CPU Architecture & aarch64 (ARM64-v8a) & aarch64 (ARM64-v8a) \\
+CPU Cores & 8 & 8 \\
+Total RAM & 10.3 GB & 3.5 GB \\
+Available RAM & 5.8 GB & 1.1 GB \\
+Screen Size & 6.82 inches & 6.70 inches \\
+Root Access & Yes & No \\
+ATAK Version & 5.5.1.8 & 5.5.1.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both devices ran the same ATAK version and followed identical USB permission workflows through Android's standard UsbManager API, as described in Section~\ref{sec:usb-permission-java}. The system does not require or utilize root privileges for HackRF device access; USB file descriptors are obtained through the same non-privileged Android USB Host API on both devices.
+
+Device A's root access served solely for post-hoc debugging and validation, enabling direct inspection of USB subsystem state through shell commands (\texttt{lsusb}, \texttt{cat /sys/bus/usb/devices/*}) and runtime analysis of native library behavior through tools like \texttt{strace}. Device B's non-rooted configuration confirmed that all system functionality operates correctly under standard Android security policies without elevated privileges. The memory disparity between devices (10.3 GB versus 3.5 GB) additionally validated performance across resource-constrained and well-provisioned scenarios.
+
+\subsubsection{SDR Hardware}
+\label{subsubsec:sdr-hardware}
+
+Table~\ref{tab:sdr-hardware} details the SDR hardware specifications and connection infrastructure.
+
+\begin{table}[htbp]
+\centering
+\caption{SDR hardware configuration}
+\label{tab:sdr-hardware}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Primary SDR & HackRF One ($\times$2 units) \\
+Manufacturer & Great Scott Gadgets \\
+Frequency Range & 1 MHz to 6 GHz \\
+Sample Rate & Up to 20 Msps \\
+ADC/DAC Resolution & 8-bit quadrature \\
+Interface & USB 2.0 (Hi-Speed) \\
+Transceiver Type & Half-duplex \\
+USB Connector & USB Micro-B \\
+Antenna Connector & SMA female \\
+Firmware Version & 2018.01.1 (stock) \\
+\midrule
+USB Hub & Anker 565 USB-C Hub ($\times$2 units) \\
+Hub Model & A83650A2 \\
+Hub Standard & USB 3.0/USB 2.0 backward compatible \\
+Function & USB-C to USB-A conversion with OTG support \\
+\midrule
+Reference Hardware & Heltec WiFi LoRa 32 V3 ($\times$1 unit) \\
+Wireless Transceiver & SX1262 \\
+Microcontroller & ESP32-S3FN8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The HackRF One devices provided the primary RF frontend for physical-layer transmission and reception through the FutureSDR-based native runtime described in Chapter~\ref{ch:native-runtime-integration}. Two HackRF units enabled simultaneous transmit and receive operations on separate devices, circumventing the half-duplex limitation while maintaining architectural consistency with the single-device integration model.
+
+Each Android device connected to its HackRF One through an Anker 565 USB-C hub. The hub served as the necessary intermediate connection layer between the phone's USB-C port and the HackRF's USB Micro-B interface, providing USB \gls{OTG} functionality that allows the Android device to act as USB host. The hub's USB 2.0 backward compatibility ensured full-speed operation for HackRF communication (up to 480 Mbps), which suffices for the 20 Msps sample rate requirement.
+
+The Heltec module, integrating an ESP32-S3 microcontroller and an SX1262 transceiver, served two roles in the evaluation. First, it was used to validate protocol compatibility by confirming that messages transmitted by the HackRF-based system could be correctly decoded by dedicated LoRa transceiver hardware. Second, in multi-hop communication experiments, the Heltec device acted as a source node, with message relaying performed by HackRF nodes, thereby demonstrating interoperability between the HackRF SDR-based implementation and commercial wireless hardware in relay scenarios.
+
+While the Heltec device was capable of transmitting and receiving messages compatible with the HackRF nodes, it did not run ATAK and therefore operated solely at the physical and transport layers, without access to the plugin's application-layer functionality.
+
+\subsubsection{Physical Layer Parameters}
+\label{subsubsec:physical-params}
+
+Physical-layer modulation parameters were fixed throughout testing to isolate architectural behavior from transmission characteristics, as detailed in Table~\ref{tab:physical-params}.
+
+\begin{table}[htbp]
+\centering
+\caption{Physical-layer modulation parameters}
+\label{tab:physical-params}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Rationale} \\
+\midrule
+Spreading Factor & SF7 & Minimum latency configuration \\
+Bandwidth & 125 kHz & Spectral efficiency balance \\
+Coding Rate & 4/5 & Balanced error correction \\
+Center Frequency & 868.1 MHz & European ISM band \\
+TX Power & 0 dBm & HackRF default output \\
+Preamble Length & 8 symbols & Standard detection threshold \\
+Sync Word & 0x12 (private) & Network isolation \\
+CRC & Enabled & Payload integrity check \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+While the plugin supports runtime parameter reconfiguration through the settings interface described in Section~\ref{sec:settings-interface}, the impact of spreading factor, bandwidth, and coding rate variation on latency and reliability was not systematically evaluated. The fixed configuration prioritizes low latency over maximum range, aligning with the thesis's emphasis on protocol-stack validation rather than physical-layer optimization.
+
+\subsection{Test Environment Limitations}
+\label{subsec:test-limitations}
+
+Five categories of constraints bound the evaluation's scope and interpretation.
+
+\textbf{Hardware availability:} Testing was conducted using two 
+Android devices, two HackRF units, and one Heltec module. The 
+Heltec device participated in multi-hop relay experiments as a 
+non-ATAK transmission node, validating protocol interoperability 
+with commercial transceiver hardware. While this configuration 
+demonstrated heterogeneous device compatibility, systematic 
+evaluation of dense network behavior with four or more ATAK-capable 
+devices was not feasible due to hardware constraints.
+
+\textbf{Physical environment:} All RF experiments were conducted in a controlled indoor environment. Test distances ranged from near-field conditions (devices placed in close proximity) up to approximately 10 meters within the same indoor space. Long-range propagation characteristics, outdoor multipath effects, and performance under mobility were not evaluated.
+
+\textbf{Parameter exploration:} Physical-layer parameters remained fixed at SF7/BW125/CR4/5 throughout testing. While higher spreading factors (SF8--SF12) extend range at the cost of increased latency and airtime, their impact on the system's architectural behavior was deemed orthogonal to the core integration validation objectives.
+
+\textbf{Duration and scale:} Testing sessions ranged from minutes (component integration checks) to approximately one hour (multi-hop relay observation). Prolonged operation beyond one hour, systematic resource profiling, and battery consumption characterization were not conducted. Multi-device scenarios involved at most three active participants due to hardware constraints.
+
+\textbf{Debugging capability asymmetry:} Device A's root access enabled post-hoc inspection of USB subsystem state and native library behavior through shell-level debugging tools, facilitating failure analysis when issues occurred. Device B's non-rooted configuration provided representative real-world deployment conditions but limited diagnostic visibility during troubleshooting. This asymmetry did not affect functional behavior, as both devices executed identical code paths for USB permission acquisition and HackRF access.
+
+These limitations reflect the thesis's focus on architectural feasibility demonstration rather than comprehensive performance characterization. The evaluation prioritizes validating core integration mechanisms and identifying failure modes over optimizing physical-layer parameters or conducting extensive field trials.

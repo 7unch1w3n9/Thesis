@@ -50,7 +50,8 @@ use futuresdr::prelude::Pmt;
 
 (*\texttt{\#[unsafe(no\_mangle)]}*)
 pub extern "system" fn 
-  Java_com_atakmap_android_LoRaBridge_JNI_FlowgraphNative_run_1flowgraph(
+  Java_com_atakmap_android_LoRaBridge_JNI
+  _FlowgraphNative_run_1flowgraph(
     mut _env: JNIEnv,
     _class: JClass,
 ) {
@@ -62,7 +63,8 @@ pub extern "system" fn
 
 (*\texttt{\#[unsafe(no\_mangle)]}*)
 pub extern "system" fn 
-  Java_com_atakmap_android_LoRaBridge_JNI_FlowgraphNative_shutdown(
+  Java_com_atakmap_android_LoRaBridge_JNI
+  _FlowgraphNative_shutdown(
     _env: JNIEnv,
     _class: JClass,
 ) {
@@ -71,7 +73,8 @@ pub extern "system" fn
 
 (*\texttt{\#[unsafe(no\_mangle)]}*)
 pub extern "system" fn 
-  Java_com_atakmap_android_LoRaBridge_JNI_FlowgraphNative_run_1flowgraph_1with_1fd(
+  Java_com_atakmap_android_LoRaBridge_JNI
+  _FlowgraphNative_run_1flowgraph_1with_1fd(
     env: JNIEnv,
     _cls: JClass,
     fd: jint,
