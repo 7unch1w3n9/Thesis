@@ -1,12 +1,12 @@
 \section{End-to-End Message Delivery}
-\label{sec:message-delivery}
+\label{sec:message-delivery-verification}
 
 This section validates end-to-end message delivery across the complete integration stack, from ATAK event generation through physical-layer transmission to reception and display on remote devices.
 
 \subsection{Single-Hop Chat Message Exchange}
 \label{subsec:single-hop-chat}
 
-Chat message exchange was validated through manual transmission between Device A (Galaxy S21 Ultra) and Device B (Galaxy A05s). Short chat messages (under 100 characters) were successfully transmitted and received, appearing in the recipient's GeoChat interface with correct sender identification, timestamps, and message content.
+Chat message exchange was validated through manual transmission between Device A (Galaxy S21 Ultra) and Device B (Galaxy A05s). Chat messages were successfully transmitted and received, appearing in the recipient's GeoChat interface with correct sender identification, timestamps, and message content.
 
 Listing~\ref{lst:chat-success} shows a successful chat message reception. The native runtime successfully demodulated the frame with an SNR of 5.06 dB, and the message was decoded and forwarded to ATAK's messaging system.
 
@@ -19,49 +19,55 @@ UdpManager: route: detected SDR_CHAT message
 MessageSyncService: Received Flowgraph payload (165 bytes)
 \end{lstlisting}
 
-However, testing also revealed sensitivity to transmission errors. In one observed instance, a chat message transmission encountered payload corruption during demodulation, triggering CRC failure. The native runtime correctly discarded the corrupted frame without forwarding it to the application layer, preventing invalid data from entering the message pipeline. A subsequent manual retransmission of the message succeeded with comparable SNR, demonstrating that CRC failures occur due to transient channel conditions rather than systematic signal degradation.
+Long chat messages exceeding the single-frame payload limit triggered automatic fragmentation. Listing~\ref{lst:chat-fragmentation} shows a 3-fragment chat message (msgId 6b112059) being reassembled. All three fragments were successfully received within approximately 1.4 seconds and assembled into the complete 482-byte message.
+
+\begin{lstlisting}[caption={Chat message fragmentation and reassembly},label={lst:chat-fragmentation},basicstyle=\footnotesize\ttfamily,breaklines=true]
+03:15:51.750  Fragment 6b112059 [1/3] received, progress: 1/3
+03:15:52.404  Fragment 6b112059 [2/3] received, progress: 2/3
+03:15:52.865  Fragment 6b112059 [3/3] received, progress: 3/3
+03:15:52.865  Message 6b112059 complete, assembled 482 chars
+03:15:52.873  Receive 6b112059-7de0-45ae-be71-cc1174cd4a88
+03:15:52.883  New PHY message saved: <482_byte_payload>
+\end{lstlisting}
+
+Testing also revealed sensitivity to transmission errors. In one observed instance, a chat message transmission encountered payload corruption during demodulation, triggering CRC failure. The native runtime correctly discarded the corrupted frame without forwarding it to the application layer. A subsequent manual retransmission succeeded with comparable SNR, demonstrating that CRC failures occur due to transient channel conditions rather than systematic signal degradation.
 
 \subsection{Generic CoT Event Transmission}
 \label{subsec:cot-transmission}
 
 CoT event transmission was validated by creating a map marker on Device A and transmitting it to Device B. The marker's CoT XML representation exceeded the single-frame payload limit, triggering automatic fragmentation into multiple physical-layer frames.
 
-Listing~\ref{lst:cot-fragmentation} shows the fragment reassembly process for a 4-fragment CoT message (msgId 19b29833). All four fragments were successfully received within approximately 2.3 seconds, assembled into the complete 781-byte XML document, and dispatched to ATAK's event bus.
+Listing~\ref{lst:cot-tx} shows the transmission side fragment creation for a 4-fragment CoT message. The 823-byte CoT XML was split into three 227-byte fragments and one 195-byte final fragment, with each fragment transmitted via UDP to the native runtime.
 
-\begin{lstlisting}[caption={CoT fragment reception and reassembly},label={lst:cot-fragmentation},basicstyle=\footnotesize\ttfamily,breaklines=true]
-00:33:42.846  Fragment 19b29833 [1/4] received, progress: 1/4
-00:33:43.501  Fragment 19b29833 [2/4] received, progress: 2/4
-00:33:44.157  Fragment 19b29833 [3/4] received, progress: 3/4
-00:33:44.808  Fragment 19b29833 [4/4] received, progress: 4/4
-00:33:44.808  Message 19b29833 complete, assembled 781 chars
-00:33:44.822  request for milsym: SNGP-----------
-00:33:44.832  Dispatched PHY CoT to ATAK: uid=eefdf719-..., type=a-n-G
+\begin{lstlisting}[caption={CoT fragmentation on transmission},label={lst:cot-tx},basicstyle=\footnotesize\ttfamily,breaklines=true]
+CotSyncService: Processing CoT: uid=09fb3947-..., type=a-h-G, xml=823 bytes
+SdrCotConverter: createFragments: [1/4] 227 bytes
+SdrCotConverter: createFragments: [2/4] 227 bytes
+SdrCotConverter: createFragments: [3/4] 227 bytes
+SdrCotConverter: createFragments: [4/4] 195 bytes
+SdrCotConverter: encode: created 4 fragments for 768 bytes XML
+CotSyncService: Sent CoT uid=09fb3947-... in 4 fragment(s)
 \end{lstlisting}
 
-The reassembled CoT event was correctly parsed and rendered on Device B's map interface with the appropriate military symbology (SNGP icon for a neutral ground unit). Coordinates, timestamps, and metadata were preserved throughout the transmission and reassembly process.
+Listing~\ref{lst:cot-rx} shows the reception side fragment reassembly process. All four fragments were successfully received within approximately 2.3 seconds, assembled into the complete 783-byte XML document, and dispatched to ATAK's event bus.
+
+\begin{lstlisting}[caption={CoT fragment reception and reassembly},label={lst:cot-rx},basicstyle=\footnotesize\ttfamily,breaklines=true]
+03:25:49.205  Fragment 19b2a20c [1/4] received, progress: 1/4
+03:25:49.859  Fragment 19b2a20c [2/4] received, progress: 2/4
+03:25:50.517  Fragment 19b2a20c [3/4] received, progress: 3/4
+03:25:51.108  Fragment 19b2a20c [4/4] received, progress: 4/4
+03:25:51.108  Message 19b2a20c complete, assembled 783 chars
+03:25:51.108  Received complete XML: 783 bytes
+03:25:51.121  Dispatched CoT to ATAK: uid=bbac8088-..., type=a-f-G
+\end{lstlisting}
+
+The reassembled CoT event was correctly parsed and rendered on Device B's map interface with the appropriate military symbology. Coordinates (latitude 23.34°N, longitude 11.31°E), timestamps, and metadata were preserved throughout the transmission and reassembly process.
 
 Fragment transmission employed 100-millisecond inter-fragment delays to prevent receiver buffer overflow, as evidenced by the consistent ~0.65-second spacing between consecutive fragment receptions. The FragmentAssembler's CRC validation rejected corrupted fragments, and the 30-second reassembly timeout prevented incomplete messages from lingering in memory indefinitely.
-
-\subsection{Message Format Validation}
-\label{subsec:format-validation}
-
-Message format conversion between ATAK's CoT representation and the internal transmission format was validated through bidirectional testing. Chat messages and CoT events transmitted by either device were correctly encoded into the protocol-specific format (Section~\ref{sec:message-format}), transmitted over the physical layer, and decoded back into ATAK-compatible representations on the receiving device.
-
-However, testing identified a payload size limitation for chat messages. Chat messages exceeding 255 bytes were truncated at the physical-layer frame boundary, resulting in incomplete message delivery. Listing~\ref{lst:chat-truncation} shows a decoding failure caused by payload truncation.
-
-\begin{lstlisting}[caption={Chat message truncation error},label={lst:chat-truncation},basicstyle=\footnotesize\ttfamily,breaklines=true]
-lora::header_decoder: Payload length: 255
-DECODER received frame: SDR_CHAT|a69f16e1-...|...|bgghghhghg...
-UdpManager: route: detected SDR_CHAT message
-LoRaMessageConverter: Decoding failed for payload: ...
-    java.lang.IllegalArgumentException: Invalid LoRa format. Parts=6
-\end{lstlisting}
-
-The chat message format expects exactly 7 pipe-delimited fields (Section~\ref{sec:chat-format}). When the 255-byte payload limit truncated the message body mid-field, the decoder received only 6 complete fields and rejected the message. This limitation affects chat messages exceeding approximately 200 characters after accounting for metadata overhead. Unlike CoT events, which automatically fragment when exceeding frame limits, chat messages currently lack fragmentation support, resulting in silent delivery failures for long messages.
 
 \subsection{End-to-End Delivery Summary}
 \label{subsec:delivery-summary}
 
-End-to-end validation confirmed that the system successfully delivers both chat messages and CoT events across the complete integration stack. Short chat messages (under 200 characters) transmitted reliably under normal conditions. CoT events exceeding single-frame capacity were automatically fragmented, transmitted, and correctly reassembled on receiving devices.
+End-to-end validation confirmed that the system successfully delivers both chat messages and CoT events across the complete integration stack. Messages exceeding single-frame capacity were automatically fragmented, transmitted, and correctly reassembled on receiving devices. Both chat messages and CoT events employ the same fragmentation and reassembly mechanism, ensuring consistent handling of arbitrary payload sizes.
 
-The validation identified two delivery constraints. First, transient CRC failures occur under indoor propagation conditions with SNR values in the 4-6 dB range. The native runtime correctly discards corrupted frames, preventing invalid data from reaching the application layer. Second, chat messages exceeding 255 bytes are truncated and rejected during decoding due to the lack of fragmentation support, unlike CoT events which handle arbitrary payload sizes through automatic fragmentation. Section~\ref{sec:limitations} discusses these constraints and potential mitigation strategies in detail.
+Testing revealed transient CRC failures occurring under indoor propagation conditions with SNR values in the 4-6 dB range. The native runtime correctly discards corrupted frames, preventing invalid data from reaching the application layer. Section~\ref{sec:limitations} discusses observed error rates and physical-layer reliability characteristics in detail.

@@ -1,0 +1,65 @@
+\section{Observed Limitations}
+\label{sec:limitations}
+
+This section documents limitations observed during evaluation, organized by their origin in evaluation methodology, physical-layer constraints, and architectural design decisions.
+
+\subsection{Test Environment and Evaluation Scope}
+\label{subsec:test-environment-limits}
+
+Testing was conducted with two ATAK-capable Android devices, two HackRF units, and one Heltec reference device within indoor environments, as detailed in Section~\ref{subsec:test-limitations}. Hardware availability limited evaluation of dense network scenarios with four or more concurrent ATAK participants. Physical-layer parameters remained fixed at SF7/BW125/CR4/5 throughout testing, precluding systematic exploration of spreading factor impact on range and latency tradeoffs. Testing sessions did not exceed one hour in duration, leaving questions about sustained operation, resource consumption, and battery life unanswered.
+
+All RF experiments were conducted indoors at distances ranging from near-field proximity to approximately 10 meters. Long-range propagation characteristics, outdoor multipath effects, and performance under mobility were not evaluated. The indoor environment introduced significant RF interference from co-located Wi-Fi networks and metal structures, contributing to SNR variability that may not be representative of outdoor emergency deployment scenarios. These constraints reflect resource and time limitations inherent to thesis-scale projects rather than fundamental system restrictions.
+
+Systematic throughput measurement was not conducted. While individual message latencies were observable through logcat timestamps (approximately 2 seconds for 4-fragment CoT transmission), aggregate metrics such as messages per minute, channel utilization, or sustained data rate were not quantified. Power consumption and battery life impact were similarly uncharacterized, despite their importance for mobile deployment. The fixed 100-millisecond inter-fragment transmission delay was selected empirically without rigorous optimization or analysis of its necessity under varying channel conditions.
+
+\subsection{Physical-Layer Constraints}
+\label{subsec:physical-layer-limits}
+
+Physical-layer limitations stem from HackRF hardware characteristics and indoor propagation conditions, manifesting in both operational range restrictions and transmission reliability variability.
+
+\subsubsection{HackRF Receiver Sensitivity and Range}
+\label{subsubsec:hackrf-sensitivity}
+
+Reliable message delivery between HackRF-equipped devices was achieved only at distances below approximately 2 meters. Beyond this threshold, reception failures occurred consistently despite attempts at various device orientations and antenna placements. This severe range limitation represents the most significant constraint on practical deployment.
+
+The Heltec WiFi LoRa 32 V3, equipped with a commercial SX1262 transceiver, successfully transmitted messages to HackRF receivers at ranges up to 10 meters with SNR exceeding 8 dB, as demonstrated in Section~\ref{sec:multi-hop-relay}. This asymmetry indicates that the range constraint originates from HackRF receiver sensitivity rather than protocol implementation or transmission characteristics. HackRF-to-HackRF communication remained limited to sub-2-meter ranges regardless of configuration.
+
+The HackRF One platform's hardware characteristics likely contribute to reduced receiver sensitivity compared to dedicated LoRa transceivers. The 8-bit ADC resolution and lack of integrated RF filtering reduce dynamic range and introduce quantization noise. These hardware limitations affect all applications using HackRF for LoRa reception and are not specific to this integration. The observed range limitation significantly impacts practical deployment scenarios, requiring emergency responders to maintain close visual proximity for connectivity. However, the constraint does not invalidate the architectural contributions. The USB integration mechanisms, file descriptor management, and relay implementation remain valid regardless of RF frontend performance. Migration to SDR hardware with superior receiver characteristics could address the limitation without requiring architectural modifications.
+
+\subsubsection{Transmission Reliability and SNR Variability}
+\label{subsubsec:snr-variability}
+
+Transient CRC failures occurred at SNR values between 4 and 6 dB despite fixed device positioning, as documented in Section~\ref{subsec:single-hop-chat}. Manual retransmission typically succeeded at comparable SNR levels, indicating that errors arose from transient channel conditions rather than systematic defects. The indoor environment's multipath propagation introduced interference patterns that varied with minor position changes, complicating link budget planning. Device pairs demonstrating reliable communication at 2 meters occasionally failed when repositioned by 20 centimeters.
+
+The multi-hop relay experiments revealed substantial performance differences between hardware platforms. Heltec-to-HackRF reception achieved 11.5 dB SNR, while HackRF-to-HackRF reception at comparable distances yielded -2.97 dB, a difference exceeding 14 dB. This disparity reflects transmitter output power and receiver sensitivity differences between commercial SX1262 hardware and HackRF SDR platforms, rather than spatial propagation variability. The HackRF's transmit path limitations further constrain bidirectional HackRF-to-HackRF links beyond the already-limited reception range.
+
+\subsection{Architectural Design Constraints}
+\label{subsec:architectural-limits}
+
+Architectural constraints originate from design decisions that prioritized implementation simplicity and protocol overhead minimization over advanced reliability mechanisms.
+
+\subsubsection{Absence of Automatic Retransmission}
+\label{subsubsec:no-arq}
+
+The system lacks automatic retransmission (ARQ) mechanisms for lost or corrupted frames. When a message fragment fails CRC validation or is not received due to collision or interference, no automatic recovery occurs. For multi-fragment messages spanning four or five frames, the loss of a single fragment prevents complete message delivery. The 30-second reassembly timeout eventually discards incomplete message state, but no mechanism exists to detect loss earlier or request retransmission of missing fragments.
+
+This limitation particularly impacts reliability in marginal signal conditions. During testing, instances occurred where 3 of 4 fragments were successfully received with valid CRC, but the missing fragment prevented message delivery. Manual retransmission of the entire message typically succeeded, demonstrating that the channel could support delivery with multiple attempts. However, requiring manual intervention undermines usability in time-critical emergency scenarios. Implementing selective repeat or acknowledgment-based recovery would improve reliability at the cost of increased protocol complexity and bidirectional signaling overhead.
+
+\subsubsection{Fragment Reassembly Timeout}
+\label{subsubsec:fragment-timeout}
+
+The 30-second fragment reassembly timeout represents a fixed compromise between memory efficiency and tolerance for delayed fragments. This value was selected empirically without systematic evaluation of fragment arrival timing under varying channel conditions. All successfully reassembled messages during testing completed within 2 to 3 seconds of first fragment arrival, suggesting the timeout may be unnecessarily long. However, reducing the timeout risks premature discard of incomplete messages when fragments arrive with high jitter, particularly in multi-hop scenarios where relay processing introduces additional latency.
+
+The implementation provides no mechanism to adaptively adjust this parameter based on observed network conditions. A dynamic timeout scaling with measured fragment inter-arrival times could optimize memory utilization while maintaining tolerance for jitter. The current fixed-value approach suffices for the low message rates observed during testing, where at most three or four messages were in various stages of reassembly simultaneously.
+
+\subsubsection{Relay Flooding Strategy}
+\label{subsubsec:relay-flooding}
+
+Multi-hop relay validation successfully demonstrated 2-hop message forwarding (source → relay → destination) but did not evaluate the implemented maximum hop count of three hops. The flooding-based relay strategy rebroadcasts all eligible messages without considering link quality or network topology. Messages received with marginal SNR (-3 dB) are retransmitted with the same priority as those received with strong signals (11 dB), regardless of whether poor reception quality suggests unfavorable channel conditions for subsequent transmission.
+
+In denser network scenarios with multiple devices within mutual reception range, the flooding approach would cause redundant simultaneous retransmissions, consuming channel capacity without improving coverage. The duplicate detection mechanism prevents individual devices from forwarding the same message multiple times but does not coordinate between devices to reduce collective redundancy. However, the severe range constraint observed during testing (Section~\ref{subsubsec:hackrf-sensitivity}) limits scenarios where multiple devices can simultaneously receive the same transmission, somewhat mitigating flooding inefficiency concerns.
+
+\subsection{Summary}
+\label{subsec:limitations-summary}
+
+The observed limitations originate from three sources: test environment constraints reflecting resource availability, physical-layer characteristics inherent to HackRF hardware, and architectural design decisions prioritizing simplicity over reliability mechanisms. The sub-2-meter operational range between HackRF devices represents the most significant deployment constraint, though its origin in receiver hardware rather than protocol design suggests that alternative RF frontends could address it without architectural modifications. The absence of automatic retransmission mechanisms reduces reliability under marginal conditions but maintains protocol simplicity. Test environment limitations constrained evaluation scope but do not reflect fundamental system restrictions. Future work addressing receiver sensitivity, implementing ARQ, and conducting outdoor validation would strengthen the system's operational readiness.

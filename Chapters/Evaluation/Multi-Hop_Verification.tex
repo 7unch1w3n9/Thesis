@@ -1,0 +1,49 @@
+\section{Multi-Hop Relay Verification}
+\label{sec:multi-hop-relay-verification}
+
+Multi-hop relay functionality was validated using a 3-node configuration: Heltec WiFi LoRa 32 V3 as source node, Device A (Galaxy S21 Ultra) as relay node, and Device B (Galaxy A05s) as destination node.
+
+\subsection{Relay Operation Validation}
+\label{subsec:relay-operation}
+
+The relay mechanism described in Section~\ref{sec:multi-hop-relay} was validated through message forwarding between heterogeneous devices. Listing~\ref{lst:relay-operation} shows Device A receiving a message from Heltec and forwarding it to Device B with incremented hop count.
+
+\begin{lstlisting}[caption={Message relay operation on intermediate node},label={lst:relay-operation},basicstyle=\footnotesize\ttfamily,breaklines=true]
+12:02:36.356  lora::frame_sync: SNR: 11.514577862545334dB
+12:02:36.356  lora::frame_sync: Net-ID: [8, 16]
+12:02:36.551  lora::decoder: crc check passed
+12:02:36.553  UdpManager: route: detected SDR_CHAT message
+12:02:36.561  MessageSyncService: Receive msg-3BDB85A6 from Flowgraph
+12:02:36.561  MessageSyncService: Relaying message: msg-3BDB85A6 
+              to ANDROID-5d9f204569c0bf43 (hopCount=1)
+12:02:36.562  ChatFragmentConverter: encode: single message 121 bytes
+12:02:36.563  Successfully sent message msg-3BDB85A6 in 1 fragment(s)
+\end{lstlisting}
+
+Listing~\ref{lst:relay-reception} shows Device B receiving the relayed message. The Net-ID [24, 32] confirms the message originated from Device A's HackRF rather than directly from Heltec (Net-ID [8, 16]). Sender identification was preserved as \texttt{HeltecV3} throughout the relay operation.
+
+\begin{lstlisting}[caption={Relayed message reception on destination node},label={lst:relay-reception},basicstyle=\footnotesize\ttfamily,breaklines=true]
+12:11:25.724  lora::frame_sync: SNR: -2.974687647105738dB
+12:11:25.724  lora::frame_sync: Net-ID: [24, 32]
+12:11:25.861  lora::decoder: crc check passed
+12:11:25.862  UdpManager: route: detected SDR_CHAT message
+12:11:25.864  MessageSyncService: Receive msg-60B5C3FE from Flowgraph
+12:11:25.411  New PHY message saved: Hello
+12:11:25.413  Sender: 'HeltecV3' ('HeltecV3')
+12:11:25.414  Receiver: 'BRICKYARD' ('ANDROID-5d9f204569c0bf43')
+12:11:25.567  Message dispatched to GeoChat
+\end{lstlisting}
+
+Device B also demonstrated correct duplicate detection, ignoring a second reception of the same message (msgId \texttt{msg-60B5C3FE}) that arrived via an alternative propagation path.
+
+\subsection{Cross-Platform Interoperability}
+\label{subsec:cross-platform-interop}
+
+The relay operation validated interoperability between commercial SX1262-based hardware (Heltec) and SDR-based ATAK devices (HackRF One). Both platforms operated with identical physical-layer parameters (Table~\ref{tab:physical-params}), and Device A successfully demodulated Heltec transmissions with SNR 11.51 dB, confirming protocol compatibility.
+
+The observed SNR degradation from source to relay (11.51 dB) versus relay to destination (-2.97 dB) reflects indoor propagation variability. Despite negative SNR at the destination, CRC validation passed, demonstrating physical-layer robustness under marginal signal conditions.
+
+\subsection{Multi-Hop Relay Summary}
+\label{subsec:relay-summary}
+
+Multi-hop relay validation confirmed successful message forwarding across a 3-node topology with heterogeneous hardware. The relay mechanism operated as designed, preserving sender identity and message content while incrementing hop count to prevent loops. Cross-platform interoperability between commercial LoRa transceivers and SDR-based implementations was verified through end-to-end message delivery. Section~\ref{sec:limitations} discusses relay topology constraints and maximum hop count considerations.

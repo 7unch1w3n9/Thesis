@@ -1,0 +1,28 @@
+\section{Requirements Validation}
+\label{sec:requirements-validation}
+
+Table~\ref{tab:requirements-validation} summarizes validation status for requirements defined in Chapter~\ref{ch:design}.
+
+\begin{table}[htbp]
+\centering
+\caption{Requirements validation summary}
+\label{tab:requirements-validation}
+\begin{tabular}{lp{8cm}l}
+\toprule
+\textbf{Category} & \textbf{Requirement} & \textbf{Status} \\
+\midrule
+\multicolumn{3}{l}{\textit{Functional Requirements}} \\
+& Chat message transmission & Validated \\
+& CoT event transmission & Validated \\
+& Message fragmentation and reassembly & Validated \\
+& Multi-hop message relay & Validated \\
+\midrule
+\multicolumn{3}{l}{\textit{Integration Requirements}} \\
+& USB device access without root privileges & Validated \\
+& ATAK plugin architecture & Validated \\
+& Cross-platform hardware interoperability & Validated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All requirements were validated within the constraints documented in Section~\ref{subsec:test-limitations}. Evaluation results presented in this chapter confirm that the system achieves its design objectives. Performance limitations (Section~\ref{sec:limitations}) constrain operational range but do not affect requirement satisfaction.
