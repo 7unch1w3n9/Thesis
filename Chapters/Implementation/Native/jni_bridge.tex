@@ -1,24 +1,7 @@
-\section{JNI Bridge: Java-Native Interface}
+\section{JNI Bridge and Native Runtime Control}
 \label{sec:jni-bridge}
 
-This section describes the JNI bridge that exposes native functionality to the Java layer, managing library loading, control methods, parameter transfer, threading, and lifecycle coordination.
-
-\subsection{Native Library Loading}
-\label{sec:native-library-loading}
-
-Native libraries are loaded in dependency order during plugin initialization:
-
-\begin{lstlisting}[language=Java, caption={Native library loading sequence}, label={lst:library-loading}]
-static {
-    System.loadLibrary("usb1.0");
-    System.loadLibrary("hackrf");
-    System.loadLibrary("SoapySDR");
-    System.loadLibrary("HackRFSupport");
-    System.loadLibrary("atak");
-}
-\end{lstlisting}
-
-This bottom-up order reflects the dependency chain from Table~\ref{tab:native-libs}. Android's dynamic linker resolves dependencies through ELF \texttt{DT\_NEEDED} entries, but all dependencies must be explicitly loaded before accessing the primary library. Violating this order causes \texttt{UnsatisfiedLinkError}.
+The JNI bridge manages the interface between Java and native code, coordinating lifecycle, threading, and parameter transfer. This section describes the control interface design, parameter passing mechanism, threading model, and resource management.
 
 \subsection{JNI Interface Design}
 \label{sec:jni-interface-design}
@@ -82,19 +65,25 @@ pub extern "system" fn
     let mut env = env;
     let params = jni_params::build_params_from_prefs(&mut env);
     let fd_i32 = fd as i32;
-    std::thread::spawn(move || {
-        let _ = flowgraph_dispatcher_lora_hd_hackrf_udp::run_flowgraph(
-            Some(fd_i32), 
-            params
-        );
-    });
-    0
+    match flowgraph_dispatcher_lora_hd_hackrf_udp::run_flowgraph(
+        Some(fd_i32), 
+        params
+    ) {
+        Ok(_) => {
+            debug!("run_flowgraph completed successfully");
+            0
+        }
+        Err(e) => {
+            error!("run_flowgraph failed: {}", e);
+            -1
+        }
+    }
 }
 \end{lstlisting}
 
-The \texttt{run\_flowgraph\_with\_fd()} implementation accepts the file descriptor, builds a parameters map from \texttt{SharedPreferences} via \texttt{jni\_params::build\_params\_from\_prefs()}, converts the descriptor to Rust \texttt{i32}, and spawns a new thread to execute the flowgraph. Thread spawning ensures the JNI call returns immediately, preventing Java layer blocking. The function returns zero to indicate successful initiation; errors within the spawned thread are handled through the logging mechanism (\autoref{sec:error-handling-jni}).
+The \texttt{run\_flowgraph\_with\_fd()} implementation accepts the file descriptor, builds a parameters map from \texttt{SharedPreferences} via \texttt{jni\_params::build\_params\_from\_prefs()}, converts the descriptor to Rust \texttt{i32}, and executes the flowgraph synchronously. This function blocks until the flowgraph terminates, either through a \texttt{shutdown()} call from another thread or through an internal error. The Java layer invokes this function from a background thread (FlowgraphThread) to prevent blocking the main UI thread. The function returns zero on successful completion or negative one on error.
 
-The \texttt{shutdown()} implementation invokes the flowgraph's internal shutdown function, setting a termination flag checked by the event loop for graceful exit after completing the current processing iteration.
+The \texttt{shutdown()} implementation invokes the flowgraph's internal shutdown function, setting a termination flag checked by the event loop for graceful exit after completing the current processing iteration. This function returns immediately; the actual cleanup occurs asynchronously in the flowgraph execution context.
 
 JNI function names follow the convention \texttt{Java\_\{package\}\_\{class\}\_\{method\}}, where package separators are replaced with underscores and underscores in method names are escaped as \texttt{\_1}.
 
@@ -111,7 +100,7 @@ The \texttt{build\_params\_from\_prefs()} function accesses the \texttt{ParamsSt
     \item Boolean flags (soft\_decoding) are parsed and wrapped in \texttt{Pmt::Bool}
 \end{itemize}
 
-The resulting \texttt{HashMap<String, Pmt>} is passed to \texttt{run\_flowgraph()}, which extracts parameters using the \texttt{get\_parameter!} macro with default fallbacks. This design allows users to configure only parameters they wish to override, while the flowgraph applies sensible defaults for unconfigured values.
+The resulting \texttt{HashMap<String, Pmt>} is passed to \texttt{run\_flowgraph()}, which extracts parameters using the \texttt{get\_parameter!} macro with default fallbacks. Users configure only parameters they wish to override; the flowgraph applies sensible defaults for unconfigured values.
 
 The parameter transfer occurs once per flowgraph initialization, immediately before starting the signal processing pipeline. Parameters cannot be modified while the flowgraph is running; changes require flowgraph termination and restart as described in \autoref{sec:settings-interface}.
 
@@ -130,7 +119,7 @@ The Java layer holds a \texttt{UsbDeviceConnection} reference in \texttt{heldCon
 \subsection{Graceful Shutdown and Timeout Handling}
 \label{sec:graceful-shutdown}
 
-The \texttt{stop()} method transitions to \texttt{STOPPING} and calls native \texttt{shutdown()}. It waits for thread termination using a \texttt{CountDownLatch} with a 2 second timeout. If timeout expires, the method forcefully cancels the executor task, ensuring Java layer responsiveness despite potential resource inconsistency.
+The \texttt{stop()} method transitions to \texttt{STOPPING} and calls native \texttt{shutdown()}. It waits for thread termination using a \texttt{CountDownLatch} with a 5 second timeout. If timeout expires, the method calls \texttt{cancel()} on the executor task to interrupt the thread, ensuring Java layer responsiveness.
 
 \subsection{Error Handling and Logging}
 \label{sec:error-handling-jni}

@@ -1,0 +1,24 @@
+\section{Architectural Contributions}
+\label{sec:architectural-contributions}
+
+This work demonstrates SDR integration with ATAK through standard Android mechanisms without requiring root privileges or ATAK core modifications. The implementation uses file descriptor-based USB access to bridge Android's permission model with SDR hardware libraries. This approach enables USB device access through standard Android APIs. The ATAK plugin architecture enables radio integration without modifying ATAK's core, with changes to physical-layer parameters requiring only plugin updates. The UDP-based communication interface decouples physical-layer implementation from message semantics, allowing waveform replacement by swapping the FutureSDR flowgraph.
+
+\section{Physical-Layer Range Constraints}
+\label{sec:physical-layer-discussion}
+
+The 2-meter range limitation between HackRF devices originates from receiver sensitivity. The HackRF One's 8-bit ADC and lack of integrated RF filtering reduce dynamic range and introduce quantization noise. These hardware limitations affect all LoRa reception applications using HackRF. The constraint limits deployment to close-proximity scenarios, requiring relay nodes at impractically short intervals. However, the USB integration mechanisms and relay implementation remain valid regardless of RF frontend. Migration to SDR hardware with superior receiver characteristics could address the limitation without architectural redesign.
+
+\section{Design Trade-offs}
+\label{sec:design-tradeoffs}
+
+The absence of automatic retransmission prioritizes protocol simplicity over reliability. Implementing ARQ requires acknowledgment messages, sequence tracking, retransmission timers, and buffer management across the entire stack. For architectural validation, manual retransmission suffices. Operational deployments could add ARQ incrementally. The flooding-based relay maximizes delivery probability in sparse networks without topology knowledge but scales poorly in dense deployments. The 30-second fragment timeout, selected empirically, could be reduced as successful reassemblies completed within 2-3 seconds, though multi-hop scenarios introduce variable latency.
+
+\section{Implementation Evaluation}
+\label{sec:implementation-evaluation}
+
+The layered architecture successfully separates USB permission management, JNI bridge control, and UDP communication. This enables independent component evolution—replacing the flowgraph or migrating SDR platforms requires updates only to specific layers. The plugin architecture avoids ATAK core modifications and simplifies deployment. The USB-only integration lacks fallback mechanisms for damaged ports or incompatible OTG configurations. Tight coupling between HackRF-specific library extensions complicates porting to alternative SDR platforms. The manual configuration interface requires understanding physical-layer parameters, which may be inappropriate for non-technical users.
+
+\section{Lessons Learned}
+\label{sec:lessons-learned}
+
+The file descriptor-based USB access successfully navigated Android's security restrictions. The UDP interface provided implementation flexibility. Building on FutureSDR accelerated development. The assumption that HackRF could achieve commercial transceiver ranges proved incorrect. The 2-meter limitation became apparent only after full integration. Earlier receiver sensitivity characterization would have informed hardware selection. Lack of automated testing hampered development velocity. ARQ omission may have been premature given observed reliability issues. Future work would prioritize hardware validation before full integration, design for automated testing from the outset, and include ARQ as a core feature.

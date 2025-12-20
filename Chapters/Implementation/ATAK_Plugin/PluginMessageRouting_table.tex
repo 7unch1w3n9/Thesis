@@ -2,15 +2,15 @@
 \centering
 \caption{Message Routing Based on Origin Field}
 \label{tab:plugin-message-routing}
-\begin{tabular}{|l|l|p{6.5cm}|}
+\begin{tabular}{|c|c|>{\raggedright\arraybackslash}p{4cm}|}
 \hline
 \textbf{Origin} & \textbf{Source} & \textbf{Routing Behavior} \\
 \hline
-GeoChat & Local ATAK GeoChat & Store in database $\rightarrow$ Send to LoRa only \\
+GeoChat & Local ATAK GeoChat & Store in database $\rightarrow$ Send to Physical Layer only \\
 \hline
 GeoChat & Remote ATAK & Store in database $\rightarrow$ Display in UI only \\
 \hline
-Plugin & Plugin UI & Store in database $\rightarrow$ Inject to ATAK + Send to LoRa \\
+Plugin & Plugin UI & Store in database $\rightarrow$ Inject to ATAK + Send to Physical Layer \\
 \hline
 PHY & Plugin Reception & Store in database $\rightarrow$ Display in UI + Inject to ATAK \\
 \hline

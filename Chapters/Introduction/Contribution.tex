@@ -1,30 +1,7 @@
 \section{Contribution}
 
-The primary objective of this paper is to address the aforementioned challenges by integrating and validating a prototype communication pipeline within the Android Team Awareness Kit (ATAK). Rather than designing a new communication system, this work focuses on enabling ATAK to interoperate with an external, low-power, infrastructure-independent LoRa link. The contribution lies in the system architecture, data-model design, and integration mechanisms that allow ATAK to interface with a physically separate SDR-based runtime.
+This work integrates software-defined radio hardware with the \gls{ATAK} through a plugin architecture. Rather than designing a new communication system, the focus lies on enabling ATAK to interface with an SDR-based runtime for infrastructure-independent tactical communication.
 
+The implementation leverages ATAK's plugin architecture to separate application-layer message handling from the radio subsystem. This architectural separation allows replacing the physical-layer implementation by swapping the native runtime flowgraph while preserving application logic. The loosely coupled design supports alternative communication backends provided they implement the defined payload interface.
 
-Specifically, the implementation leverages the open-source nature and 
-plugin-based architecture of the ATAK platform to develop a modular 
-communication plugin. The plugin adopts a loosely coupled design that 
-separates application-layer message handling from the underlying 
-radio communication subsystem. This architectural separation makes it 
-possible to switch between different external communication backends 
-such as LoRa or acoustic modems, provided that they implement the 
-same payload interface defined by the plugin. While replacing the 
-backend requires reconfiguring or redeploying the native runtime 
-components, the application-layer logic inside ATAK remains unchanged. 
-This integration strategy improves extensibility and supports 
-device-to-device communication in dynamic and network-deprived environments.
-
-
-The plugin-based integration scheme enables the system to leverage 
-ATAK's existing map visualization and situational awareness capabilities 
-for infrastructure-independent communication scenarios. This makes the 
-solution particularly applicable to disaster relief operations where 
-conventional communication infrastructure is unavailable or severely 
-damaged. By integrating LoRa-based messaging with ATAK's map interface, 
-device locations and communication status can be displayed in a unified 
-manner, potentially improving coordination in rescue operations. The 
-modular design also allows the approach to be adapted to other scenarios 
-where off-grid communication is required, such as firefighting operations, 
-remote scientific expeditions, or emergency medical response in isolated areas.
+The plugin-based integration enables leveraging ATAK's map visualization and situational awareness capabilities in infrastructure-deprived scenarios, applicable to disaster relief, firefighting operations, or emergency response where conventional infrastructure is unavailable.

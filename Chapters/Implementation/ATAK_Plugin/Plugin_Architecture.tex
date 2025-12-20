@@ -1,5 +1,6 @@
 \section{Plugin Architecture}
 \label{sec:Plugin-architecture}
+
 The LoRaBridge plugin implements a five-layer architecture within ATAK's managed Java environment:
 \begin{itemize}
   \item \textbf{UI}: Presents interactive elements through ATAK's drop-down interface, rendering chat views, contact lists, and configuration panels
@@ -8,18 +9,26 @@ The LoRaBridge plugin implements a five-layer architecture within ATAK's managed
 
   \item \textbf{Data Persistence}: Provides structured storage via Room, maintaining chat message entities
   
-  \item \textbf{CoT Adapter}: Bridges the system with ATAK's event bus, transforming between internal messages and CoT events
+  \item \textbf{CoT Adapter}: Bridges the system with ATAK's event bus, transforming between internal messages and \gls{CoT} events
   
-  \item \textbf{Physical Interface}: Transmits and receives serialized payloads through UDP, connecting to the external native runtime
+  \item \textbf{Physical Interface}: Transmits and receives serialized payloads through \gls{UDP}, connecting to the external native runtime
 \end{itemize}
-Dependencies are organized as follows: the Physical Interface provides transport services to the CoT Adapter; both the CoT Adapter and ViewModel depend on Data Persistence for storage; the UI layer depends on ViewModel for reactive data. This structure decouples components and supports independent testing.
 
-Although this hierarchy defines the logical structure, the concrete implementation is realized through three framework-defined entry points: LoRaBridgeLifecycle, LoRaBridgeMapComponent and LoRaBridgeDropDownReceiver.
+Dependencies are organized as follows. The Physical Interface provides transport services to the CoT Adapter. Both the CoT Adapter and ViewModel depend on Data Persistence for storage. The UI layer depends on ViewModel for reactive data. This structure decouples components and supports independent testing.
 
-\texttt{LoRaBridgeLifecycle} serves as the initialization and coordination center. It binds the system to ATAK's lifecycle framework, initializes shared stores (e.g., ContactStore and ParamsStore), and launches key subsystems: the UDP manager, message synchronization services, HackRF USB manager, and native FlowgraphEngine. This class establishes the runtime environment required by all higher-level components.
+Following ATAK's plugin framework described in \autoref{subsec:relatedWork_pluginArchitecture}, the concrete implementation is realized through three entry points: LoRaBridgeLifecycle, LoRaBridgeMapComponent, and LoRaBridgeDropDownReceiver.
 
-\texttt{LoRaBridgeMapComponent} registers the plugin with ATAK's map interface and instantiates the drop-down receiver, serving as the structural bridge to ATAK's UI framework.
+\texttt{LoRaBridgeLifecycle} initializes shared stores (ContactStore and ParamsStore) and launches key subsystems: the UDP manager, message synchronization services, HackRF USB manager, and native FlowgraphEngine.
 
-\texttt{LoRaBridgeDropDownReceiver} implements the primary user interface by inflating layouts, binding user actions, and providing access to contact management, chat interaction, and parameter configuration.
+\texttt{LoRaBridgeMapComponent} registers the plugin with ATAK's map interface and instantiates the drop-down receiver.
 
-Together, the layered hierarchy and these three structural entry points establish the architectural foundation for subsequent components. The following sections examine the internal message model, CoT adapter implementation, persistence design, user interface logic, and complete end-to-end data flow.
+\texttt{LoRaBridgeDropDownReceiver} implements the primary user interface, providing access to contact management, chat interaction, and parameter configuration. \autoref{fig:plugin-ui-welcome} shows the initial user interface presented when the plugin is launched.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Chapters/Implementation/ATAK_Plugin/Screenshot_UI1.jpg}
+    \caption{LoRaBridge plugin welcome interface displayed through ATAK's drop-down panel.}
+    \label{fig:plugin-ui-welcome}
+\end{figure}
+
+The layered hierarchy and these three structural entry points establish the architectural foundation for subsequent components. The following sections examine the internal message model, CoT adapter implementation, persistence design, user interface logic, and complete end-to-end data flow.

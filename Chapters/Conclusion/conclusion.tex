@@ -1,0 +1,11 @@
+This thesis presented a software-defined radio integration for ATAK on Android devices, enabling infrastructure-independent tactical communication through LoRa modulation. The implementation operates as an ATAK plugin without requiring root privileges or core modifications.
+
+Evaluation validated end-to-end message delivery for chat messages and CoT events. Component verification confirmed USB permission acquisition, JNI initialization, and UDP communication. Multi-hop relay demonstrated 2-hop forwarding with sender preservation. Testing identified a 2-meter range constraint originating from HackRF receiver hardware characteristics rather than protocol implementation.
+
+The primary contribution demonstrates architectural feasibility of SDR-ATAK integration through standard Android mechanisms. The layered architecture separates USB access, native runtime control, and application logic, enabling independent component evolution. The plugin architecture simplifies deployment and allows RF frontend replacement without modifying ATAK core or application-layer logic.
+
+The observed range limitation represents the most significant constraint but suggests alternative SDR platforms could extend operational range without architectural redesign. The absence of automatic retransmission reduces reliability when fragments are lost. Indoor testing with limited hardware left outdoor performance and large-scale behavior uncharacterized.
+
+Future work should validate receiver sensitivity before committing to hardware platforms. Automatic retransmission mechanisms would improve reliability. Link quality-aware relay strategies would improve efficiency in dense deployments. Systematic outdoor testing and performance characterization remain necessary for operational deployment.
+
+This work demonstrates that SDR-ATAK integration is architecturally feasible using standard Android mechanisms. While significant range limitations exist, the architectural patterns provide a foundation for operational systems with alternative RF frontends or enhanced reliability mechanisms.

@@ -1,11 +1,205 @@
 % !TeX root = ../Thesis.tex
 
 %********************************************************************
-% Some Proof (Appendix)
+% Appendix
 %*******************************************************
-% -- TemplateKnob
-% If problems with the headers: get headings in appendix etc. right
-%\markboth{\spacedlowsmallcaps{Appendix}}{\spacedlowsmallcaps{Appendix}}
-\chapter{Some Proof}\label{ch:SomeProof}
+\chapter{Supplementary Materials}\label{ch:appendix}
 \glsresetall % Resets all acronyms to not used
+
+This appendix contains supplementary materials referenced throughout the thesis, including complete data tables, log output listings, and development timeline.
+
+\section{Internal Message Model Tables}
+\label{sec:appendix-internal-model}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Complete fields of \texttt{ChatMessageEntity}}
+  \label{tab:chatmessageentity-fields-full}
+
+  \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+  \begin{tabular}{|C{2.2cm}|C{1.2cm}|C{1.8cm}|p{5.5cm}|}
+    \hline
+    \textbf{Field} & \textbf{Type} & \textbf{Category} & \textbf{Description} \\
+    \hline
+
+    messageId & String & Identity & Unique message identifier, used as primary key and for deduplication. \\ \hline
+    senderUid & String & Identity & UID of the sender device (from CoT \texttt{link@uid} or \texttt{\_\_chat@sender}). \\ \hline
+    senderCallsign & String & Identity/UI & Human-readable callsign of sender for UI rendering. \\ \hline
+    receiverUid & String & Identity & UID of the receiver (from \texttt{\_\_chat@id} or \texttt{chatgrp@uid1}). \\ \hline
+    receiverCallsign & String & Identity/UI & Human-readable receiver identifier stored redundantly for faster UI rendering. \\ \hline
+
+    message & String & Content & Body text of the chat message (from the \texttt{remarks} element). \\ \hline
+    sentTime & String & Content & Timestamp stored in ISO~8601 UTC format for sortable persistence. \\ \hline
+    messageType & String & Semantics & Message type, currently fixed to \texttt{text} with future extensibility. \\ \hline
+
+    origin & String & Deduplication & Message source used for loop prevention and deduplication; values: \texttt{Plugin}, \texttt{GeoChat}, \texttt{PHY}. \\ \hline
+
+    cotRawXml & String & Debugging & Optional field storing the original CoT XML for debugging or reconstruction. \\ \hline
+
+  \end{tabular}
+\end{table}
+
+\section{libhackrf Extension Implementation}
+\label{app:libhackrf-extension}
+
+The libhackrf extension adds a file descriptor-based device opening function to bypass USB enumeration restrictions on Android.
+
+\subsection{Core Implementation}
+
+\begin{lstlisting}[language=C,caption={hackrf\_open\_from\_android\_fd() core logic},label={lst:hackrf-fd-core},basicstyle=\footnotesize\ttfamily,breaklines=true]
+int hackrf_open_from_android_fd(hackrf_device** device, int fd)
+{
+    // Validate parameters and initialize library
+    if (device == NULL) return HACKRF_ERROR_INVALID_PARAM;
+    hackrf_init();
+    
+    // Duplicate file descriptor to prevent premature closure
+    int dupFd = dup(fd);
+    
+    // Wrap file descriptor as libusb device handle
+    libusb_device_handle* handle;
+    libusb_wrap_sys_device(g_libusb_context, dupFd, &handle);
+    
+    // Complete standard HackRF initialization
+    hackrf_open_setup(handle, device);
+    
+    return HACKRF_SUCCESS;
+}
+\end{lstlisting}
+
+The function also requires disabling device discovery in \texttt{hackrf\_init()}:
+
+\begin{lstlisting}[language=C,caption={Disabled device enumeration},label={lst:hackrf-no-discovery},basicstyle=\footnotesize\ttfamily,breaklines=true]
+#if defined(LIBUSB_API_VERSION) && (LIBUSB_API_VERSION >= 0x01000106)
+    libusb_set_option(NULL, LIBUSB_OPTION_NO_DEVICE_DISCOVERY);
+#endif
+\end{lstlisting}
+
+\section{SoapyHackRF Driver Adaptation}
+\label{app:soapyhackrf-adaptation}
+
+The SoapyHackRF driver modifications enable file descriptor-based device opening and disable incompatible auto-reconnect logic.
+
+\subsection{Device Opening with File Descriptor}
+
+\begin{lstlisting}[language=C++,caption={File descriptor-based device opening logic},label={lst:soapy-fd-open},basicstyle=\footnotesize\ttfamily,breaklines=true]
+// Extract file descriptor from device arguments
+if (args.count("android_usb_fd")) {
+    _android_fd = std::stoi(args.at("android_usb_fd"));
+}
+
+// Open device using file descriptor if available
+if (_android_fd >= 0) {
+    hackrf_open_from_android_fd(&_dev, _android_fd);
+    _opened_via_fd = true;
+    _serial.clear();
+}
+// Otherwise use serial-based or default opening
+else if (args.count("serial")) {
+    hackrf_open_by_serial(_serial.c_str(), &_dev);
+}
+else {
+    hackrf_open(&_dev);
+}
+\end{lstlisting}
+
+\subsection{Disabled Auto-Reconnect for File Descriptor Mode}
+
+\begin{lstlisting}[language=C++,caption={Auto-reconnect logic disabled for file descriptor mode},label={lst:soapy-no-reconnect},basicstyle=\footnotesize\ttfamily,breaklines=true]
+if (streaming_error_occurred) {
+    if (_opened_via_fd || _serial.empty()) {
+        // Cannot auto-reconnect with file descriptor
+        return SOAPY_SDR_STREAM_ERROR;
+    }
+    // Standard reconnect logic for serial-based opening
+    hackrf_close(_dev);
+    hackrf_open_by_serial(_serial.c_str(), &_dev);
+    // ... restore device settings and restart streaming
+}
+\end{lstlisting}
+
+\section{Component-Level Integration Verification Listings}
+\label{sec:appendix-integration}
+
+\begin{lstlisting}[caption={USB permission grant and file descriptor acquisition},label={lst:usb-permission},basicstyle=\footnotesize\ttfamily,breaklines=true]
+UsbHackrfManager: permission result device=/dev/bus/usb/002/004 
+                  vid=0x1D50 pid=0x6089 granted=true
+UsbHackrfManager: openDevice OK, fd=188 
+                  conn=android.hardware.usb.UsbDeviceConnection@5569a88
+\end{lstlisting}
+
+\begin{lstlisting}[caption={JNI bridge shutdown sequence},label={lst:jni-shutdown},basicstyle=\footnotesize\ttfamily,breaklines=true]
+FlowgraphEngine: stop() called, state=RUNNING
+FlowgraphEngine: Calling FlowgraphNative.shutdown()
+FutureSDR: [FG] killing flowgraph...
+FutureSDR: [FG] Flowgraph cleanup completed
+FlowgraphEngine: run_flowgraph_with_fd exit rc=0
+FlowgraphEngine: Flowgraph thread terminated successfully
+FlowgraphEngine: stop() complete
+\end{lstlisting}
+
+\section{End-to-End Message Delivery Listings}
+\label{sec:appendix-e2e}
+
+\begin{lstlisting}[caption={Successful chat message reception},label={lst:chat-success},basicstyle=\footnotesize\ttfamily,breaklines=true]
+lora::frame_sync: SNR: 5.063334559582508dB
+lora::decoder: crc check passed
+DECODER received frame: SDR_CHAT|9c8b26f8-...|ANDROID-5d9f...|
+    BRICKYARD|ANDROID-85ce...|ONYX|hghggjgjngnggn|...
+UdpManager: route: detected SDR_CHAT message
+MessageSyncService: Received Flowgraph payload (165 bytes)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Chat message fragmentation and reassembly},label={lst:chat-fragmentation},basicstyle=\footnotesize\ttfamily,breaklines=true]
+03:15:51.750  Fragment 6b112059 [1/3] received, progress: 1/3
+03:15:52.404  Fragment 6b112059 [2/3] received, progress: 2/3
+03:15:52.865  Fragment 6b112059 [3/3] received, progress: 3/3
+03:15:52.865  Message 6b112059 complete, assembled 482 chars
+03:15:52.873  Receive 6b112059-7de0-45ae-be71-cc1174cd4a88
+03:15:52.883  New PHY message saved: <482_byte_payload>
+\end{lstlisting}
+
+\begin{lstlisting}[caption={CoT fragmentation on transmission},label={lst:cot-tx},basicstyle=\footnotesize\ttfamily,breaklines=true]
+CotSyncService: Processing CoT: uid=09fb3947-..., type=a-h-G, xml=823 bytes
+CotFragmentConverter: createFragments: [1/4] 227 bytes
+CotFragmentConverter: createFragments: [2/4] 227 bytes
+CotFragmentConverter: createFragments: [3/4] 227 bytes
+CotFragmentConverter: createFragments: [4/4] 195 bytes
+CotFragmentConverter: encode: created 4 fragments for 768 bytes XML
+CotSyncService: Sent CoT uid=09fb3947-... in 4 fragment(s)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={CoT fragment reception and reassembly},label={lst:cot-rx},basicstyle=\footnotesize\ttfamily,breaklines=true]
+03:25:49.205  Fragment 19b2a20c [1/4] received, progress: 1/4
+03:25:49.859  Fragment 19b2a20c [2/4] received, progress: 2/4
+03:25:50.517  Fragment 19b2a20c [3/4] received, progress: 3/4
+03:25:51.108  Fragment 19b2a20c [4/4] received, progress: 4/4
+03:25:51.108  Message 19b2a20c complete, assembled 783 chars
+03:25:51.108  Received complete XML: 783 bytes
+03:25:51.121  Dispatched CoT to ATAK: uid=bbac8088-..., type=a-f-G
+\end{lstlisting}
+
+\section{Multi-Hop Relay Verification Listings}
+\label{sec:appendix-relay}
+
+\begin{lstlisting}[caption={Message relay operation on intermediate node},label={lst:relay-operation},basicstyle=\footnotesize\ttfamily,breaklines=true]
+12:02:36.356  lora::frame_sync: SNR: 11.514577862545334dB
+12:02:36.551  lora::decoder: crc check passed
+12:02:36.561  MessageSyncService: Receive msg-3BDB85A6 from Flowgraph
+12:02:36.561  MessageSyncService: Relaying message: msg-3BDB85A6 to ANDROID-5d9f204569c0bf43[Device B] (hopCount=1)
+12:02:36.563  Successfully sent message msg-3BDB85A6 in 1 fragment(s)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Relayed message reception on destination node},label={lst:relay-reception},basicstyle=\footnotesize\ttfamily,breaklines=true]
+12:11:25.724  lora::frame_sync: SNR: -2.974687647105738dB
+12:11:25.861  lora::decoder: crc check passed
+12:11:25.864  MessageSyncService: Receive msg-60B5C3FE from Flowgraph
+12:11:25.411  New PHY message saved: Hello
+12:11:25.567  Message dispatched to GeoChat
+\end{lstlisting}
+
+\section{Development Timeline}
+\label{sec:appendix-timeline}
+
 \input{Chapters/Design/Gantt.tex}

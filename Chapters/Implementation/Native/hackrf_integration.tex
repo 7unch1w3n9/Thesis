@@ -1,18 +1,20 @@
 \section{HackRF Hardware Integration}
 \label{sec:hackrf-integration}
 
-This section describes HackRF hardware access integration, addressing the incompatibility between desktop SDR libraries expecting USB device enumeration through filesystem access and Android's security model providing only file descriptors tied to user permissions.
+This section describes HackRF hardware access integration. It addresses the incompatibility between desktop SDR libraries expecting USB device enumeration through filesystem access and Android's security model providing only file descriptors tied to user permissions.
 
 \subsection{Native Library Stack Overview}
 \label{sec:native-library-stack}
 
-The native runtime comprises a layered SDR software stack summarized in Table~\ref{tab:native-libs}.
+The native runtime comprises a layered SDR software stack summarized in \autoref{tab:native-libs}.
 
 \begin{table}[htbp]
     \centering
     \caption{Native library stack hierarchy}
     \label{tab:native-libs}
-    \begin{tabular}{l p{3.5cm} p{5.5cm}}
+    \begin{tabular}{|l|
+    >{\raggedright\arraybackslash}p{4.2cm}|
+    >{\raggedright\arraybackslash}p{3.8cm}|}
         \toprule
         \textbf{Layer} & \textbf{Library} & \textbf{Function} \\
         \midrule
@@ -25,9 +27,9 @@ The native runtime comprises a layered SDR software stack summarized in Table~\r
     \end{tabular}
 \end{table}
 
-\texttt{libusb1.0.so} provides USB primitives and usually performs device enumeration by scanning \texttt{/sys/bus/usb/devices/}, which is blocked by Android's SELinux policies. \texttt{libhackrf.so} implements hardware control and depends on libusb enumeration. \texttt{libHackRFSupport.so} provides the SoapySDR plugin interface. \texttt{libatak.so} contains the FutureSDR pipeline with LoRa modulation blocks.
+\texttt{libusb1.0.so} provides USB primitives and performs device enumeration by scanning \texttt{/sys/bus/usb/devices/} on desktop platforms; Android's SELinux policies block this access. \texttt{libhackrf.so} implements hardware control and depends on libusb enumeration. \texttt{libHackRFSupport.so} provides the SoapySDR plugin interface. \texttt{libatak.so} contains the FutureSDR pipeline with LoRa modulation blocks.
 
-This layered design isolates concerns but propagates the filesystem-based device enumeration assumption, necessitating the adaptations described below.
+This layered design isolates concerns but propagates the filesystem-based device enumeration assumption.
 
 \subsection{Cross-Compilation for Android}
 \label{sec:cross-compilation}
@@ -43,7 +45,7 @@ Android's USB Host API requires explicit user permission before accessing USB de
 
 The \texttt{UsbHackrfManager} class monitors USB attach/detach events through a \texttt{BroadcastReceiver} registered for \texttt{ACTION\_USB\_DEVICE\_ATTACHED} and \texttt{ACTION\_USB\_DEVICE\_DETACHED} intents. When a device with HackRF's vendor ID (0x1d50) and product ID (0x6089) is detected, the manager checks permission via \texttt{UsbManager.hasPermission()}.
 
-If permission is not granted, \texttt{UsbManager.requestPermission()} displays a system dialog. The user's response arrives asynchronously through a \texttt{PendingIntent}. If granted, the manager opens the device; if denied, the listener's \texttt{onPermissionDenied()} callback is invoked, which triggers UI notification and prevents further transmission attempts by disabling the send button until hardware access is properly established.
+If permission is not granted, \texttt{UsbManager.requestPermission()} displays a system dialog. The user's response arrives asynchronously through a \texttt{PendingIntent}. If granted, the manager opens the device; if denied, the listener's \texttt{onPermissionDenied()} callback is invoked and logs a warning.
 
 Once permission is obtained, \texttt{UsbManager.openDevice()} returns a \texttt{UsbDeviceConnection} object encapsulating the USB connection. Critically, \texttt{getFileDescriptor()} exposes a file descriptor referencing the kernel-level file handle for the USB device. This standard Linux file descriptor points to a device node managed by the Android kernel's USB subsystem, bypassing \texttt{/dev/bus/usb/} access restrictions.
 
@@ -56,7 +58,7 @@ The \texttt{UsbDeviceConnection} is held by the Java layer until the native runt
 
 Standard libhackrf API functions \texttt{hackrf\_open()} and \texttt{hackrf\_open\_by\_serial()} rely on libusb device enumeration. An alternative opening mechanism is required for Android.
 
-The extension adds \texttt{hackrf\_open\_from\_android\_fd()}, which accepts a file descriptor and constructs a \texttt{hackrf\_device} handle without enumeration. Although initially developed for Android, this function is platform-agnostic and works on any Unix system with a valid USB device file descriptor, making it a potential candidate for upstream contribution to libhackrf. The implementation is added to \texttt{hackrf.c} and declared in \texttt{hackrf.h}. Detailed code listings are in Appendix~\ref{app:libhackrf-extension}.
+The extension adds \texttt{hackrf\_open\_from\_android\_fd()}, which accepts a file descriptor and constructs a \texttt{hackrf\_device} handle without enumeration. Although initially developed for Android, this function is platform-agnostic and works on any Unix system with a valid USB device file descriptor, making it a potential candidate for upstream contribution to libhackrf. The implementation is added to \texttt{hackrf.c} and declared in \texttt{hackrf.h}. The core implementation logic is presented in \autoref{app:libhackrf-extension}.
 
 The function duplicates the file descriptor using \texttt{dup()} (necessary because the caller may close the original descriptor) then passes it to \texttt{libusb\_wrap\_sys\_device()}, introduced in libusb 1.0.26. No fork of libusb is necessary; cross-compiling a regular libusb release suffices.
 
@@ -75,16 +77,16 @@ When the SoapySDR framework constructs a HackRF device, it passes a key-value ma
 
 During device activation, the driver invokes \texttt{hackrf\_open\_from\_android\_fd()} instead of \texttt{hackrf\_open()}. The file descriptor is passed directly. This allows SoapySDR application code to remain unchanged; the file descriptor is simply provided as a device parameter when requesting the HackRF device from the SoapySDR factory.
 
-An additional adaptation concerns auto-reconnect logic. On desktop platforms, the driver automatically reopens the device if a streaming error occurs. However, this is incompatible with the file descriptor approach. If the device handle becomes invalid, the file descriptor cannot reopen the device because permissions are tied to the original connection event. Reopening would require the Java layer to detect disconnection, request permission again, and provide a new file descriptor.
+An additional adaptation concerns auto-reconnect logic. On desktop platforms, the driver automatically reopens the device if a streaming error occurs; however, this is incompatible with the file descriptor approach. If the device handle becomes invalid, the file descriptor cannot reopen the device because permissions are tied to the original connection event; reopening would require the Java layer to detect disconnection, request permission again, and provide a new file descriptor.
 
-Auto-reconnect logic is disabled when \texttt{\_opened\_via\_fd} is true. Streaming errors are treated as fatal. The Java layer monitors native runtime status and can restart the entire flowgraph with a fresh USB connection if necessary. This simplifies implementation and aligns with expected behavior in mobile environments, where users are within actionable range of the device and can address connection issues through manual intervention.
+Auto-reconnect logic is disabled when \texttt{\_opened\_via\_fd} is true. Streaming errors are treated as fatal. Upon USB disconnection detected through \texttt{ACTION\_USB\_DEVICE\_DETACHED}, the Java layer can restart the flowgraph with a fresh USB connection.
 
-Detailed code modifications are in Appendix~\ref{app:soapyhackrf-adaptation}.
+Key implementation aspects are shown in \autoref{app:soapyhackrf-adaptation}.
 
 \subsection{Complete File Descriptor Transfer Chain}
 \label{sec:fd-transfer-chain}
 
-Figure~\ref{fig:fd-transfer-chain} illustrates the complete data flow from Java USB permission to native libusb device handle.
+\autoref{fig:fd-transfer-chain} illustrates the complete data flow from Java USB permission to native libusb device handle.
 
 \begin{figure}[htbp]
     \centering
@@ -120,4 +122,4 @@ The duplicated file descriptor is passed to \texttt{run\_flowgraph\_with\_fd()},
 
 The native library stack now has a functional device handle supporting all USB operations. The handle configures HackRF hardware, starts streaming, and processes RF samples. From the native code's perspective, the device handle is indistinguishable from one obtained through traditional enumeration.
 
-This chain bridges Android's explicit permission system based on \texttt{UsbManager} and the SDR ecosystem's filesystem access assumption. By leveraging \texttt{libusb\_wrap\_sys\_device()} and extending libhackrf with a file descriptor-based opening function, the implementation enables the SDR stack to operate on Android without root privileges or filesystem access relaxations. This approach maintains a single codebase deployable across Android and other platforms with architecture-specific build configurations.
+This chain bridges Android's explicit permission system and the SDR ecosystem's filesystem access assumption. Leveraging \texttt{libusb\_wrap\_sys\_device()} and extending libhackrf with file descriptor-based opening enables the SDR stack to operate on Android without root privileges or filesystem access relaxations. The library modifications remain platform-agnostic while Android-specific build configurations select appropriate binaries.

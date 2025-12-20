@@ -1,55 +1,44 @@
 \section{Component-Level Integration Verification}
 \label{sec:component-verification}
 
-This section validates individual system components in isolation, following a bottom-up verification strategy from hardware access through native runtime to application-layer messaging.
+Component validation proceeded bottom-up: USB hardware access (\autoref{subsec:usb-verification}), native runtime initialization (\autoref{subsec:jni-verification}), and UDP communication (\autoref{subsec:udp-verification}).
 
 \subsection{USB Permission and Hardware Access}
 \label{subsec:usb-verification}
 
-USB device enumeration and permission acquisition followed the workflow described in Section~\ref{sec:usb-permission-java}. Upon connecting the HackRF One device, the system correctly identified it among multiple USB devices (vendor ID 0x1D50, product ID 0x6089). The permission dialog appeared immediately, and user authorization was granted within approximately 1.1 seconds.
-
-Listing~\ref{lst:usb-permission} shows the permission workflow completion. The system obtained file descriptor 188 through \texttt{UsbManager.openDevice()}, which was subsequently duplicated and passed to the native runtime as described in Section~\ref{sec:fd-transfer-chain}.
-
-\begin{lstlisting}[caption={USB permission grant and file descriptor acquisition},label={lst:usb-permission},basicstyle=\footnotesize\ttfamily,breaklines=true]
-UsbHackrfManager: permission result device=/dev/bus/usb/002/004 
-                  vid=0x1D50 pid=0x6089 granted=true
-UsbHackrfManager: openDevice OK, fd=188 
-                  conn=android.hardware.usb.UsbDeviceConnection@5569a88
-\end{lstlisting}
+Upon connecting the HackRF One device, the system correctly identified it among multiple USB devices (vendor ID 0x1D50, product ID 0x6089). \autoref{lst:usb-permission} (\autoref{sec:appendix-integration}) shows file descriptor 188 obtained through \texttt{UsbManager.openDevice()}, subsequently duplicated and passed to the native runtime.
 
 \subsection{JNI Bridge and Native Runtime Initialization}
 \label{subsec:jni-verification}
 
-Native library loading proceeded in the dependency order specified in Section~\ref{sec:native-library-loading}. All libraries loaded successfully without errors.
+Native library loading proceeded in dependency order. All libraries loaded successfully without errors.
 
-Following USB permission acquisition, \texttt{FlowgraphEngine} invoked \texttt{run\_flowgraph\_with\_fd()} with the duplicated file descriptor. Listing~\ref{lst:jni-init} shows the initialization sequence. The method executed on a background thread and returned with exit code 0, indicating successful initialization.
+Following USB permission acquisition, \texttt{FlowgraphEngine} invoked \texttt{run\_flowgraph\_with\_fd()} with the duplicated file descriptor. The method spawned on a background thread (FlowgraphThread) and returned with exit code 0, indicating successful initialization. The file descriptor value difference (188 versus 254) reflects duplication by \texttt{ParcelFileDescriptor.fromFd()}.
 
-\begin{lstlisting}[caption={JNI bridge initialization},label={lst:jni-init},basicstyle=\footnotesize\ttfamily,breaklines=true]
-FlowgraphEngine: start enter fd=188
-FlowgraphEngine: run_flowgraph_with_fd(254) begin
-FlowgraphEngine: run_flowgraph_with_fd exit rc=0
-FlowgraphEngine: closed UsbDeviceConnection immediately
-                 after dup FD
-\end{lstlisting}
+\autoref{lst:jni-shutdown} (\autoref{sec:appendix-integration}) shows shutdown sequence validation. The \texttt{stop()} method calls native \texttt{shutdown()}, which signals the Rust runtime to terminate the flowgraph. Native cleanup completed within 200 milliseconds, after which the background thread exited and released the synchronization latch.
 
-The file descriptor value difference (188 versus 254) reflects the duplication performed by \texttt{ParcelFileDescriptor.fromFd()}, as expected.
+\subsubsection{Flowgraph Interchangeability}
+\label{subsubsec:flowgraph-interchangeability}
 
-Shutdown functionality was validated by invoking \texttt{FlowgraphEngine.stop()}. Listing~\ref{lst:jni-shutdown} shows the termination sequence, which completed within approximately 200 milliseconds. The "termination timeout" warning represents the Java layer's conservative waiting period rather than a functional failure, as documented in Section~\ref{sec:graceful-shutdown}.
+Two distinct flowgraph implementations were developed:
 
-\begin{lstlisting}[caption={JNI bridge shutdown sequence},label={lst:jni-shutdown},basicstyle=\footnotesize\ttfamily,breaklines=true]
-FlowgraphEngine: stop() called, state=RUNNING
-FutureSDR: [FG] killing flowgraph...
-FutureSDR: [FG] Flowgraph cleanup completed
-FlowgraphEngine: Flowgraph termination timeout
-FlowgraphEngine: stop() complete
-\end{lstlisting}
+\textbf{Version A}: Optimized for communication range, lacking fragmentation support. Achieved reliable reception beyond 2 meters but could not handle messages requiring fragmentation.
+
+\textbf{Version B}: Full fragmentation and reassembly support with reduced operational range. Successfully processed multi-fragment messages but exhibited range limitations (\autoref{subsubsec:hackrf-sensitivity}).
+
+Transitioning between versions required only \texttt{libatak.so} recompilation. No Java component modifications were necessary: message synchronization services, fragment converters, user interface code, and JNI bridge implementation remained unchanged. The UDP protocol provided a stable interface boundary, allowing physical-layer replacement independently of application logic.
 
 \subsection{UDP Communication Interface}
 \label{subsec:udp-verification}
 
-UDP communication between the Java application layer and native runtime operated as described in Section~\ref{sec:udp-communication}. Manual testing confirmed bidirectional message delivery through the localhost loopback interface on ports 1382 (Java to native) and 1383 (native to Java). No communication failures were observed during normal operation.
+UDP communication between Java and native layers operated on localhost ports 1382 (Java to native) and 1383 (native to Java). Manual testing confirmed bidirectional message delivery. No communication failures were observed during normal operation.
+
+\subsection{Physical-Layer Performance Investigation}
+\label{subsec:phy-performance-investigation}
+
+% TODO: Document systematic troubleshooting attempts
 
 \subsection{Component Integration Summary}
 \label{subsec:component-summary}
 
-Component-level verification validated three integration points: USB permission acquisition and file descriptor transfer, JNI bridge initialization and lifecycle management, and UDP-based message exchange. All components functioned as designed under normal conditions, confirming that the integration mechanisms described in Chapters~\ref{sec:two-layer-overview} and~\ref{ch:native-runtime-integration} operate correctly in isolation.
+Component-level verification validated USB permission acquisition, file descriptor transfer, JNI bridge lifecycle management, UDP message exchange, and flowgraph interchangeability. All components functioned as designed. Physical-layer range constraints are documented in \autoref{subsubsec:hackrf-sensitivity}.

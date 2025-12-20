@@ -27,9 +27,6 @@
            given={Ulrich},
            giveni={U\bibinitperiod}}}%
       }
-      \list{location}{1}{%
-        {Hiroshima, Japan}%
-      }
       \list{publisher}{1}{%
         {Association for Computing Machinery}%
       }
@@ -41,15 +38,13 @@
       \strng{authornamehash}{94ba92b31016ab2252f62334e9df8a34}
       \strng{authorfullhash}{94ba92b31016ab2252f62334e9df8a34}
       \strng{authorfullhashraw}{94ba92b31016ab2252f62334e9df8a34}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the 17th Asian Internet Engineering Conference (AINTEC '22)}
-      \field{isbn}{9781450399814}
       \field{title}{The Hunga Tonga Hunga Ha'apai Eruption - A Postmortem: What Happened to Tonga's Internet in January 2022, and What Lessons Are There to Be Learned?}
       \field{year}{2022}
-      \keyw{subsea cables,satellites,disaster networking,Tonga}
     \endentry
     \entry{Post-DisasterEmergencyCommunicationSystems}{article}{}{}
       \name{author}{6}{}{%
@@ -92,8 +87,8 @@
       \strng{authornamehash}{2c49f08c7a0ca5bfb00a36a1f5d45f02}
       \strng{authorfullhash}{3a94ef67083a5b140e3dad8a2613f492}
       \strng{authorfullhashraw}{3a94ef67083a5b140e3dad8a2613f492}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Wireless Communications}
@@ -103,11 +98,6 @@
       \field{year}{2019}
       \field{pages}{132\bibrangedash 139}
       \range{pages}{8}
-    \endentry
-    \entry{TODO}{misc}{}{}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{note}{Placeholder citation}
     \endentry
     \entry{Bor2016LoRaFT}{inproceedings}{}{}
       \name{author}{3}{}{%
@@ -135,17 +125,14 @@
       \strng{authornamehash}{f1c32e746ca0f3a88bb750789a2fdd8f}
       \strng{authorfullhash}{f1c32e746ca0f3a88bb750789a2fdd8f}
       \strng{authorfullhashraw}{f1c32e746ca0f3a88bb750789a2fdd8f}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{LoRa for the Internet of Things}
       \field{year}{2016}
       \field{pages}{361\bibrangedash 366}
       \range{pages}{6}
-      \verb{doi}
-      \verb 10.1145/2994551.2994561
-      \endverb
     \endentry
     \entry{Croce2018ImpactOL}{article}{}{}
       \name{author}{5}{}{%
@@ -183,8 +170,8 @@
       \strng{authornamehash}{b513ac867f4e926c7b543ff3ce856c3d}
       \strng{authorfullhash}{b99abd476eaed71dfaeb201e2907eada}
       \strng{authorfullhashraw}{b99abd476eaed71dfaeb201e2907eada}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Communications Letters}
@@ -225,20 +212,20 @@
     \endentry
     \entry{DAniello2023FuzzyLF}{article}{}{}
       \name{author}{1}{}{%
-        {{hash=4eece69cae581b8dc2f0bdccdce264ed}{%
-           family={D’Aniello},
+        {{hash=f4fe442542e0aeaa9abe3e9552b9d897}{%
+           family={D'Aniello},
            familyi={D\bibinitperiod},
            given={Giuseppe},
            giveni={G\bibinitperiod}}}%
       }
-      \strng{namehash}{4eece69cae581b8dc2f0bdccdce264ed}
-      \strng{fullhash}{4eece69cae581b8dc2f0bdccdce264ed}
-      \strng{fullhashraw}{4eece69cae581b8dc2f0bdccdce264ed}
-      \strng{bibnamehash}{4eece69cae581b8dc2f0bdccdce264ed}
-      \strng{authorbibnamehash}{4eece69cae581b8dc2f0bdccdce264ed}
-      \strng{authornamehash}{4eece69cae581b8dc2f0bdccdce264ed}
-      \strng{authorfullhash}{4eece69cae581b8dc2f0bdccdce264ed}
-      \strng{authorfullhashraw}{4eece69cae581b8dc2f0bdccdce264ed}
+      \strng{namehash}{f4fe442542e0aeaa9abe3e9552b9d897}
+      \strng{fullhash}{f4fe442542e0aeaa9abe3e9552b9d897}
+      \strng{fullhashraw}{f4fe442542e0aeaa9abe3e9552b9d897}
+      \strng{bibnamehash}{f4fe442542e0aeaa9abe3e9552b9d897}
+      \strng{authorbibnamehash}{f4fe442542e0aeaa9abe3e9552b9d897}
+      \strng{authornamehash}{f4fe442542e0aeaa9abe3e9552b9d897}
+      \strng{authorfullhash}{f4fe442542e0aeaa9abe3e9552b9d897}
+      \strng{authorfullhashraw}{f4fe442542e0aeaa9abe3e9552b9d897}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -248,9 +235,6 @@
       \field{year}{2023}
       \field{pages}{1\bibrangedash 20}
       \range{pages}{20}
-      \verb{doi}
-      \verb 10.1007/s12652-023-04560-6
-      \endverb
     \endentry
     \entry{Kedia2022TechnologiesES}{article}{}{}
       \true{moreauthor}
@@ -266,20 +250,20 @@
            familyi={R\bibinitperiod},
            given={Jeremy},
            giveni={J\bibinitperiod}}}%
-        {{hash=6ec2f5831048a0d182365a5e4638814b}{%
-           family={O’Connor},
+        {{hash=1f70557b4958d805d0aa64760b6ae1a7}{%
+           family={O'Connor},
            familyi={O\bibinitperiod},
            given={Megan},
            giveni={M\bibinitperiod}}}%
       }
-      \strng{namehash}{7bc37f012ebd55393422f11ad025e6d5}
-      \strng{fullhash}{7bc37f012ebd55393422f11ad025e6d5}
-      \strng{fullhashraw}{7bc37f012ebd55393422f11ad025e6d5}
-      \strng{bibnamehash}{7bc37f012ebd55393422f11ad025e6d5}
-      \strng{authorbibnamehash}{7bc37f012ebd55393422f11ad025e6d5}
-      \strng{authornamehash}{7bc37f012ebd55393422f11ad025e6d5}
-      \strng{authorfullhash}{7bc37f012ebd55393422f11ad025e6d5}
-      \strng{authorfullhashraw}{7bc37f012ebd55393422f11ad025e6d5}
+      \strng{namehash}{c28996b0ba734d680a5a2931e7ae428b}
+      \strng{fullhash}{c28996b0ba734d680a5a2931e7ae428b}
+      \strng{fullhashraw}{c28996b0ba734d680a5a2931e7ae428b}
+      \strng{bibnamehash}{c28996b0ba734d680a5a2931e7ae428b}
+      \strng{authorbibnamehash}{c28996b0ba734d680a5a2931e7ae428b}
+      \strng{authornamehash}{c28996b0ba734d680a5a2931e7ae428b}
+      \strng{authorfullhash}{c28996b0ba734d680a5a2931e7ae428b}
+      \strng{authorfullhashraw}{c28996b0ba734d680a5a2931e7ae428b}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -322,7 +306,6 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{AI}
       \field{number}{1}
       \field{title}{Situational Awareness: Techniques, Challenges, and Prospects}
       \field{volume}{3}
@@ -343,9 +326,6 @@
            given={Nataliia},
            giveni={N\bibinitperiod}}}%
       }
-      \list{publisher}{1}{%
-        {NASK National Research Institute}%
-      }
       \strng{namehash}{8b297b9060990be1c29e43562bf51edb}
       \strng{fullhash}{8b297b9060990be1c29e43562bf51edb}
       \strng{fullhashraw}{8b297b9060990be1c29e43562bf51edb}
@@ -354,12 +334,11 @@
       \strng{authornamehash}{8b297b9060990be1c29e43562bf51edb}
       \strng{authorfullhash}{8b297b9060990be1c29e43562bf51edb}
       \strng{authorfullhashraw}{8b297b9060990be1c29e43562bf51edb}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Applied Cybersecurity \& Internet Governance}
-      \field{month}{7}
       \field{title}{Military situation awareness: Ukrainian experience}
       \field{year}{2024}
     \endentry
@@ -383,8 +362,6 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{month}{6}
-      \field{note}{[Online; accessed 2025-06-27]}
       \field{title}{Android Team Awareness Kit (ATAK) - A Tactical Situational Awareness Application}
       \field{year}{2020}
       \verb{urlraw}
@@ -416,10 +393,14 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.dhs.gov/archive/science-and-technology/news/2020/05/05/snapshot-growing-impact-tak}}
-      \field{note}{[Accessed 27-06-2025]}
       \field{title}{A Snapshot of the Growing Impact of TAK}
       \field{year}{2020}
+      \verb{urlraw}
+      \verb https://www.dhs.gov/archive/science-and-technology/news/2020/05/05/snapshot-growing-impact-tak
+      \endverb
+      \verb{url}
+      \verb https://www.dhs.gov/archive/science-and-technology/news/2020/05/05/snapshot-growing-impact-tak
+      \endverb
     \endentry
     \entry{Linde2022EmergencyAT}{article}{}{}
       \name{author}{4}{}{%
@@ -480,9 +461,6 @@
            given={Mike\bibnamedelima P.},
            giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
       }
-      \list{language}{1}{%
-        {en}%
-      }
       \list{publisher}{1}{%
         {arXiv}%
       }
@@ -498,13 +476,8 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{month}{8}
-      \field{number}{arXiv:2308.12328}
       \field{title}{Cost-Effective Situational Awareness Through IoT COTS Radios}
       \field{year}{2023}
-      \verb{doi}
-      \verb 10.48550/arXiv.2308.12328
-      \endverb
       \verb{urlraw}
       \verb http://arxiv.org/abs/2308.12328
       \endverb
@@ -532,10 +505,14 @@
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://share.google/tYtQ2z0kqNA8iwLvS}}
-      \field{note}{[Accessed 24-11-2025]}
       \field{title}{ATAK-Civ 5.3 Manual}
       \field{year}{2024}
+      \verb{urlraw}
+      \verb https://share.google/tYtQ2z0kqNA8iwLvS
+      \endverb
+      \verb{url}
+      \verb https://share.google/tYtQ2z0kqNA8iwLvS
+      \endverb
     \endentry
     \entry{Jacoby2014AfterAR}{inproceedings}{}{}
       \name{author}{7}{}{%
@@ -583,8 +560,8 @@
       \strng{authornamehash}{949253f3f6493ffd26478cbe5808ec83}
       \strng{authorfullhash}{1c4b1668db21b7e0a38883920a8eb531}
       \strng{authorfullhashraw}{1c4b1668db21b7e0a38883920a8eb531}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{After Action Report: Cursor On Target International User Group Meeting (2nd). Held on 1-2 April 2014}
@@ -613,12 +590,6 @@
            given={Patrick\bibnamedelima J.},
            giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
       }
-      \list{institution}{1}{%
-        {Defense Technical Information Center}%
-      }
-      \list{language}{1}{%
-        {en}%
-      }
       \list{location}{1}{%
         {Fort Belvoir, VA}%
       }
@@ -630,16 +601,12 @@
       \strng{authornamehash}{b50c88f47900e9be1168223d0a111a21}
       \strng{authorfullhash}{20881312ae8414bc4ebdcaa4cceead2e}
       \strng{authorfullhashraw}{20881312ae8414bc4ebdcaa4cceead2e}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{month}{11}
-      \field{title}{Cursor-on-Target Message Router User’s Guide:}
+      \field{title}{Cursor-on-Target Message Router User's Guide}
       \field{year}{2009}
-      \verb{doi}
-      \verb 10.21236/ADA640597
-      \endverb
       \verb{urlraw}
       \verb http://www.dtic.mil/docs/citations/ADA640597
       \endverb
@@ -651,10 +618,14 @@
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://github.com/dB-SPL/cot-types/blob/main/CoTtypes.xml}}
-      \field{note}{Accessed: 2025-02-25}
       \field{title}{CoT Type Registry}
       \field{year}{2023}
+      \verb{urlraw}
+      \verb https://github.com/dB-SPL/cot-types/blob/main/CoTtypes.xml
+      \endverb
+      \verb{url}
+      \verb https://github.com/dB-SPL/cot-types/blob/main/CoTtypes.xml
+      \endverb
     \endentry
     \entry{Larkin2021ATAKIT}{inproceedings}{}{}
       \name{author}{4}{}{%
@@ -696,9 +667,6 @@
       \field{year}{2021}
       \field{pages}{1116\bibrangedash 1122}
       \range{pages}{7}
-      \verb{doi}
-      \verb 10.1109/ICUAS51884.2021.9476676
-      \endverb
     \endentry
     \entry{AboutMeshtastic}{misc}{}{}
       \name{author}{1}{}{%
@@ -720,7 +688,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{\url{https://meshtastic.org/docs/about/}}
-      \field{note}{[Accessed 26-06-2025]}
       \field{title}{About Meshtastic}
     \endentry
     \entry{meshtasticATAKPlugin}{misc}{}{}
@@ -743,7 +710,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{\url{https://meshtastic.org/docs/software/integrations/integrations-atak-plugin/}}
-      \field{note}{[Accessed 26-06-2025]}
       \field{title}{ATAK Plugin}
     \endentry
     \entry{Volz_Koch_Bloessl_2023}{inproceedings}{}{}
@@ -764,12 +730,6 @@
            given={Bastian},
            giveni={B\bibinitperiod}}}%
       }
-      \list{language}{1}{%
-        {en}%
-      }
-      \list{location}{1}{%
-        {Madrid Spain}%
-      }
       \list{publisher}{1}{%
         {ACM}%
       }
@@ -786,20 +746,42 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the 29th Annual International Conference on Mobile Computing and Networking}
-      \field{isbn}{978-1-4503-9990-6}
-      \field{month}{10}
       \field{title}{Software-Defined Wireless Communication Systems for Heterogeneous Architectures}
       \field{year}{2023}
       \field{pages}{1\bibrangedash 3}
       \range{pages}{3}
-      \verb{doi}
-      \verb 10.1145/3570361.3614084
-      \endverb
       \verb{urlraw}
       \verb https://dl.acm.org/doi/10.1145/3570361.3614084
       \endverb
       \verb{url}
       \verb https://dl.acm.org/doi/10.1145/3570361.3614084
+      \endverb
+    \endentry
+    \entry{oracle_jni_design}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=d51288dc67d9f5e0330d927a009e208b}{%
+           family={{Oracle Corporation}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{d51288dc67d9f5e0330d927a009e208b}
+      \strng{fullhash}{d51288dc67d9f5e0330d927a009e208b}
+      \strng{fullhashraw}{d51288dc67d9f5e0330d927a009e208b}
+      \strng{bibnamehash}{d51288dc67d9f5e0330d927a009e208b}
+      \strng{authorbibnamehash}{d51288dc67d9f5e0330d927a009e208b}
+      \strng{authornamehash}{d51288dc67d9f5e0330d927a009e208b}
+      \strng{authorfullhash}{d51288dc67d9f5e0330d927a009e208b}
+      \strng{authorfullhashraw}{d51288dc67d9f5e0330d927a009e208b}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Java Native Interface Specification: Design Overview}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://docs.oracle.com/en/java/javase/11/docs/specs/jni/design.html
+      \endverb
+      \verb{url}
+      \verb https://docs.oracle.com/en/java/javase/11/docs/specs/jni/design.html
       \endverb
     \endentry
   \enddatalist

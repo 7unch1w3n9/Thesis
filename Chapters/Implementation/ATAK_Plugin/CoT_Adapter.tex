@@ -1,72 +1,61 @@
-\section{CoT Adapter Layer: Ingesting Events from ATAK}
+\section{CoT Adapter Layer}
 \label{sec:cot-adapter-main}
 
-The CoT adapter bridges ATAK's event bus and the plugin's internal message model. This section describes the inbound path: how CoT events generated within ATAK or received from remote devices are transformed into internal entities. The outbound path (injecting messages into ATAK) performs the reverse transformation and is described in \autoref{sec:data-flow-end-to-end}.
+The \gls{CoT} adapter bridges ATAK's event bus and the plugin's internal message model. This section describes the inbound path: how CoT events generated within ATAK or received from remote devices are transformed into internal entities. The outbound path is described in \autoref{sec:data-flow-end-to-end}.
 
-The adapter uses two input channels: \texttt{OutgoingCoTEventInterceptor} captures locally generated events before transmission; \texttt{IncomingGeoChatListener} receives events from remote devices. Both forward events to \texttt{MessageSyncService} for parsing, deduplication, and persistence.
+The adapter uses two input channels: \texttt{OutgoingCoTEventInterceptor} captures locally generated events before transmission. \texttt{IncomingGeoChatListener} receives events from remote devices. Both forward events to \texttt{MessageSyncService} for parsing, deduplication, and persistence.
 
-\subsection{Role and Architecture of the Adapter Layer}
-\label{subsec:cot-adapter-architecture}
+\subsection{Adapter Functions}
 
 The adapter provides four functions:
 \begin{enumerate}
-    \item \textbf{Event Observation:} Monitors ATAK's event bus through two independent listeners, capturing local and remote CoT events.
+    \item \textbf{Event Observation}: Monitors ATAK's event bus through two independent listeners, capturing local and remote CoT events.
     
-    \item \textbf{Format Transformation:} Converts \texttt{b-t-f} (GeoChat) events into \texttt{ChatMessageEntity}. Generic CoT events bypass entity conversion and are forwarded directly to \texttt{CotSyncService} for transmission.
+    \item \textbf{Format Transformation}: Converts \texttt{b-t-f} (GeoChat) events into \texttt{ChatMessageEntity}. Generic CoT events bypass entity conversion and are forwarded directly to \texttt{CotSyncService}.
 
-    \item \textbf{Deduplication:} Uses three mechanisms: \texttt{\_\_plugin} tag (protocol level), \texttt{MessageTracker} (runtime cache), and Room primary keys (persistence).
+    \item \textbf{Deduplication}: Uses three mechanisms: \texttt{\_\_plugin} tag (protocol level), \texttt{MessageTracker} (runtime cache), and Room primary keys (persistence).
 
-    \item \textbf{Persistence:} Writes chat messages to Room database; UI updates propagate automatically via \texttt{LiveData}. Generic CoT events bypass database storage.
+    \item \textbf{Persistence}: Writes chat messages to Room database. UI updates propagate automatically via \texttt{LiveData}. Generic CoT events bypass database storage.
 \end{enumerate}
 
-\subsection{Intercepting Local CoT Events}
-\label{subsec:outgoing-cot-interceptor}
+\subsection{Event Routing and Loop Prevention}
 
-\texttt{OutgoingCoTEventInterceptor} registers with ATAK's \texttt{CommsMapComponent} during initialization. ATAK invokes \texttt{processCotEvent(CotEvent event, String[] toUIDs)} for every outbound event.
-
-The interceptor routes events by type (\cref{lst:event-routing}). \texttt{b-t-f} events (GeoChat) are sent to \texttt{MessageSyncService}. Other types go to \texttt{CotSyncService}, except high-frequency or auxiliary types filtered by \texttt{shouldSkipType()} (\texttt{b-t-f-d}, \texttt{b-t-f-r}, \texttt{a-f-G-U-C})\footnote{\texttt{b-t-f-d}: deletion receipts; \texttt{b-t-f-r}: read receipts; \texttt{a-f-G-U-C}: self-position updates}. Skipping these events prevents the physical layer from being overloaded with non-essential traffic.
+\texttt{OutgoingCoTEventInterceptor} registers with ATAK's \texttt{CommsMapComponent}. ATAK invokes \texttt{processCotEvent()} for every outbound event. The interceptor routes events by type. \texttt{b-t-f} events (GeoChat) are sent to \texttt{MessageSyncService}. Other types go to \texttt{CotSyncService}, except auxiliary types filtered by \texttt{shouldSkipType()}.
 
 \begin{lstlisting}[style=java, caption={Event routing logic in processCotEvent}, label=lst:event-routing]
 @Override
 public void processCotEvent(CotEvent event, String[] toUIDs) {
     if ("b-t-f".equals(event.getType())) {
-        // Route to MessageSyncService
+        // Route to MessageSyncService for chat messages
         ...
-    } else if (shouldSkipType(event.type)) {
-        // Skip auxiliary/high-frequency events
+    } else if (shouldSkipType(event.getType())) {
+        // Skip auxiliary events: b-t-f-d, b-t-f-r, a-f-G-U-C
+        return;
     } else {
-        // Route to CotSyncService
+        // Route to CotSyncService for generic CoT events
         ...
     }
 }
 \end{lstlisting}
 
-To prevent processing loops, the interceptor checks for the \texttt{\_\_plugin} tag. Messages marked with \texttt{origin="Plugin"} are skipped, as these originated from the plugin and should not be reprocessed when ATAK internally broadcasts them to other listeners on the same device.
+To prevent processing loops, the interceptor checks for the \texttt{\_\_plugin} tag. Messages marked with \texttt{origin="Plugin"} are skipped, as these originated from the plugin and should not be reprocessed.
 
-
-\begin{lstlisting}[style=java, caption={Loop-prevention check}, label=lst:loop-prevention]
+\begin{lstlisting}[style=java, caption={Loop prevention check}, label=lst:loop-prevention]
 CotDetail pluginNode = event.getDetail().getFirstChildByName(0, "__plugin");
 if (pluginNode != null && "Plugin".equals(pluginNode.getAttribute("origin"))) {
     return;  // Skip plugin-originated messages
 }
 \end{lstlisting}
 
-\subsection{Listening to Remote CoT Events}
-\label{subsec:incoming-listener-remote}
+\texttt{IncomingGeoChatListener} subscribes to remote events via ATAK's \texttt{CotServiceRemote} interface. When ATAK receives remote events, \texttt{onCotEvent()} delegates to \texttt{MessageSyncService}, which marks received messages with \texttt{origin="GeoChat"}. The interceptor skips messages with this origin when subsequently broadcast by ATAK, preventing retransmission loops.
 
-\texttt{IncomingGeoChatListener} subscribes to remote events via ATAK's \texttt{CotServiceRemote} interface. During construction, it registers as callback target via \texttt{setCotEventListener()} and binds asynchronously. The listener's lifecycle follows the plugin: instantiation in \texttt{LoRaBridgeLifecycle.onStart()}, disconnection in \texttt{onStop()}. Explicit disconnection via \texttt{cotServiceRemote.disconnect()} prevents memory leaks from circular references.
-
-When ATAK receives remote events (e.g., from TAK Server), \texttt{onCotEvent()} is invoked. The callback delegates to \texttt{MessageSyncService}, which marks received messages with \texttt{origin="GeoChat"}. The interceptor skips messages with this origin when they are subsequently broadcast by ATAK to local listeners, preventing retransmission loops.
-
-\subsection{Message Synchronization and Deduplication}
-
-\texttt{MessageSyncService} processes all GeoChat events. Events undergo validation, loop detection (via \texttt{\_\_plugin} marker), and parsing into \texttt{ChatMessageEntity}. The parser extracts sender/receiver UIDs and callsigns from ATAK's Contacts subsystem.
+\subsection{Deduplication Strategy}
 
 Deduplication uses three layers:
 \begin{enumerate}
-    \item \textbf{Protocol:} \texttt{\_\_plugin} marker prevents reprocessing plugin-generated events that ATAK internally broadcasts to all listeners on the same device.
-    \item \textbf{Runtime:} \texttt{MessageTracker} caches recently processed message IDs, discarding duplicates before parsing.
-    \item \textbf{Persistence:} Room's primary key on \texttt{messageId} enforces uniqueness via conflict-ignore strategy.
+    \item \textbf{Protocol}: \texttt{\_\_plugin} marker prevents reprocessing plugin-generated events that ATAK broadcasts to all listeners.
+    \item \textbf{Runtime}: \texttt{MessageTracker} caches recently processed message IDs, discarding duplicates before parsing.
+    \item \textbf{Persistence}: Room's primary key on \texttt{messageId} enforces uniqueness via conflict-ignore strategy.
 \end{enumerate}
 
-For local messages, the service compares \texttt{senderUid} with the local device ID to distinguish events authored in ATAK's native interface from those received via LoRa. Only the former are stored and forwarded.
+For local messages, the service compares \texttt{senderUid} with the local device ID to distinguish events authored in ATAK's native interface from those received via \gls{LoRa}. Only the former are stored and forwarded.
