@@ -1,10 +1,19 @@
 \section{Multi-Hop Relay Implementation}
 \label{sec:multi-hop-relay}
 
-Direct radio communication is limited by path loss and transmission power constraints. In disaster response scenarios, responders may be distributed across areas where direct radio links between all device pairs are not feasible. The relay mechanism enables intermediate devices to forward messages toward their intended destinations through limited flooding.
+Direct radio communication is limited by path loss and transmission power constraints. In disaster scenarios where responders are distributed beyond direct radio range, messages must be forwarded through intermediate devices. This section describes a simple flood-limited relay mechanism implemented in the plugin to demonstrate feasibility of the proposed synchronization architecture in scenarios beyond direct one-hop connectivity.
 
-The relay mechanism is implemented within the plugin as part of the message synchronization components. Chat messages are processed by MessageSyncService, while generic CoT events are handled by CotSyncService. Both services implement identical relay logic: each message carries a hop counter incremented upon each forwarding operation. When a device receives a message from the physical layer, it checks whether the message is addressed to itself or to a broadcast channel. Messages intended for the local device are processed and displayed in the user interface. Messages destined for other devices are evaluated for relay eligibility: if the hop counter has not exceeded the configured maximum of three hops, the device increments the counter and rebroadcasts the message. Intermediate relay nodes do not store forwarded messages in their local database, ensuring transit traffic does not consume storage resources.
+The relay mechanism operates within MessageSyncService (chat messages) and CotSyncService (generic CoT events). Both implement identical logic: each message carries a hop counter incremented at each forwarding operation. Upon receiving a message from the physical layer, a device checks the destination address. Messages intended for the local device are processed and displayed. Messages for other devices are evaluated for relay eligibility: if the hop counter is below the configured maximum (three hops), the device increments the counter and rebroadcasts. Intermediate relay nodes do not store forwarded messages in their local database, preventing transit traffic from consuming storage resources.
 
-To prevent broadcast storms where multiple devices receive and attempt to forward the same message simultaneously, the relay mechanism maintains a cache of recently forwarded message identifiers. Messages already relayed by a device are not forwarded again, ensuring each device participates in at most one retransmission per unique message.
+To prevent broadcast storms where multiple devices simultaneously forward the same message, the relay mechanism maintains a cache of recently forwarded message identifiers. Messages already relayed are not forwarded again, ensuring each device participates in at most one retransmission per unique message.
 
-This flooding approach maximizes delivery probability in sparse or unpredictable network conditions typical of emergency deployments. Future work could incorporate features typically found in real-world LPWAN mesh systems with node mobility, such as signal-strength-based routing and randomized backoff mechanisms\footnote{See, for example, Meshtastic's implementation of flood-limited routing with hop decay.}.
+Figure~\ref{fig:multihop-flooding} illustrates the flooding process with duplicate rejection. Node A broadcasts a message that propagates through intermediate relays B, C, D, E, F, and H before reaching destination G. Rejected paths (shown as dashed red lines) indicate duplicate messages blocked by the forwarding cache.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/multihop_relay_simple.pdf}
+    \caption{Multi-hop relay with flood-limited forwarding and duplicate rejection.}
+    \label{fig:multihop-flooding}
+\end{figure}
+
+This simple flooding approach demonstrates the feasibility of multi-hop message propagation within the proposed architecture. Future work could incorporate signal-strength-based routing and randomized backoff mechanisms found in real-world LPWAN mesh systems with node mobility, such as Meshtastic~\cite{meshtasticATAKPlugin}.

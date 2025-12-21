@@ -6,7 +6,16 @@ Component validation proceeded bottom-up: USB hardware access (\autoref{subsec:u
 \subsection{USB Permission and Hardware Access}
 \label{subsec:usb-verification}
 
-Upon connecting the HackRF One device, the system correctly identified it among multiple USB devices (vendor ID 0x1D50, product ID 0x6089). \autoref{lst:usb-permission} (\autoref{sec:appendix-integration}) shows file descriptor 188 obtained through \texttt{UsbManager.openDevice()}, subsequently duplicated and passed to the native runtime.
+Upon connecting the HackRF One device, the system correctly identified it among multiple USB devices (vendor ID 0x1D50, product ID 0x6089). Figure~\ref{fig:usb-permission} shows the USB permission dialog that appears when the plugin requests access to the HackRF hardware.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/usb_permission.pdf}
+    \caption{USB permission dialog requesting access to HackRF One device through Android's UsbManager API.}
+    \label{fig:usb-permission}
+\end{figure}
+
+\autoref{lst:usb-permission} (\autoref{sec:appendix-integration}) shows file descriptor 188 obtained through \texttt{UsbManager.openDevice()}, subsequently duplicated and passed to the native runtime.
 
 \subsection{JNI Bridge and Native Runtime Initialization}
 \label{subsec:jni-verification}

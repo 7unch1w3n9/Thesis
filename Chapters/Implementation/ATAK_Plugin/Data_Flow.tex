@@ -43,6 +43,15 @@ Beyond chat messages, the plugin supports transmission of generic CoT events inc
 
 When \texttt{OutgoingCoTEventInterceptor} identifies a non-chat CoT event (any type other than \texttt{b-t-f}), it forwards the event to \texttt{CotSyncService} rather than \texttt{MessageSyncService}. The interceptor applies a filtering mechanism through \texttt{shouldSkipType()} to exclude high-frequency or auxiliary event types that are unsuitable for low-bandwidth transmission, such as self-position updates (\texttt{a-f-G-U-C}), chat deletion receipts (\texttt{b-t-f-d}), and read receipts (\texttt{b-t-f-r}).
 
+Figure~\ref{fig:marker-contact-selection} shows the contact selection interface when transmitting a CoT marker. Users can select specific recipients before transmission.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Marker_screenshot.pdf}
+    \caption{Contact selection interface for CoT marker transmission. The interface shows BRICKYARD as the selected recipient for sending a map marker}
+    \label{fig:marker-contact-selection}
+\end{figure}
+
 The \texttt{CotSyncService.processOutgoingCotEvent()} method extracts the complete CoT XML structure from the event. The \texttt{CotFragmentConverter} minifies the XML by removing unnecessary whitespace to reduce payload size. If the minified XML exceeds payload limits, the converter automatically fragments it according to the protocol specified in \autoref{sec:message-protocol}.
 
 The \texttt{UdpManager.sendCot()} method transmits pre-formatted payloads (complete or fragmented) to the native flowgraph process.

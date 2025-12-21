@@ -1,22 +1,37 @@
 \section{UDP Communication Interface}
 \label{sec:udp-communication}
 
-The UDP communication layer provides message exchange between the Java application layer and the native signal processing runtime. Despite executing within the same process, the two layers communicate through UDP on the localhost loopback to decouple application logic from signal processing implementation; this enables independent development and testing of each component. This section describes the message protocol and implementation.
+The UDP communication layer provides message exchange between the Java application layer and the native signal processing runtime. Despite executing within the same process, the two layers communicate through UDP on the localhost loopback to decouple application logic from signal processing implementation, enabling independent development and testing of each component.
 
-\subsection{Message Protocol}
+\subsection{Message Fragmentation}
 \label{sec:message-protocol}
 
-The protocol defines four message types, all transmitted as byte arrays over UDP using simple text-based prefixes. This proof-of-concept implementation uses human-readable ASCII prefixes for debugging convenience; a production system would employ compact fixed-size binary discriminators or proper protocol headers with version fields and checksums.
+Messages exceeding the maximum single-frame payload require fragmentation. After accounting for message type prefixes, effective limits are 236 bytes for chat messages (\texttt{SDR\_CHAT|} is 9 bytes) and 237 bytes for CoT messages (\texttt{SDR\_COT|} is 8 bytes).
 
-Chat messages use \texttt{SDR\_CHAT|} for complete messages that fit within payload limits, and \texttt{SDR\_CHATF|} for fragmented messages. Similarly, CoT messages use \texttt{SDR\_COT|} for complete messages and \texttt{SDR\_COTF|} for fragments. Both chat and CoT messages share the same fragmentation protocol: when a message exceeds the maximum single-message size (236 bytes for chat, 237 bytes for CoT), the \texttt{ChatFragmentConverter} or \texttt{CotFragmentConverter} automatically splits it into fragments of approximately 200 bytes each. Each fragment includes metadata in the format \texttt{msg\_id|seq|total|checksum|} followed by the payload chunk. The \texttt{msg\_id} field uniquely identifies the message, \texttt{seq} indicates the fragment sequence number, \texttt{total} specifies the total fragment count, and \texttt{checksum} contains a CRC16 checksum for integrity verification.
+\texttt{ChatFragmentConverter} and \texttt{SdrCotConverter} implement identical fragmentation logic. Messages within size limits are transmitted as complete frames. Oversized messages are split into fragments of up to 200 bytes each, transmitted with \texttt{SDR\_CHATF|} or \texttt{SDR\_COTF|} prefixes.
 
-\subsection{Implementation}
+Each fragment carries metadata in the format \texttt{msg\_id|seq|total|checksum|} followed by the payload chunk:
+\begin{itemize}
+    \item \texttt{msg\_id}: Unique identifier for the message across all fragments
+    \item \texttt{seq}: Fragment sequence number (zero-indexed)
+    \item \texttt{total}: Total fragment count
+    \item \texttt{checksum}: CRC16 integrity check computed over the payload chunk
+\end{itemize}
+
+\texttt{FragmentAssembler} buffers incoming fragments, validates checksums, and reconstructs complete messages when all fragments arrive. Figure~\ref{fig:fragmentation-pipeline} illustrates the pipeline.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fragmentation_pipeline.pdf}
+    \caption{Message fragmentation and reassembly pipeline across Java layer, native flowgraph, and HackRF hardware.}
+    \label{fig:fragmentation-pipeline}
+\end{figure}
+
+\subsection{UDP Socket Implementation}
 \label{sec:udp-implementation}
 
-The Java side implementation uses Android's \texttt{DatagramSocket} class. The \texttt{UdpManager} class encapsulates socket creation and message handling.
+The Java implementation uses Android's \texttt{DatagramSocket}, encapsulated in \texttt{UdpManager}. The plugin binds to port 1383 to receive messages from the native runtime and sends to port 1382 for outgoing transmissions.
 
-For outgoing messages, \texttt{sendChatRaw()} transmits pre-formatted chat payloads (either complete or fragmented) from \texttt{ChatFragmentConverter}, which handles automatic fragmentation and checksum computation. For CoT messages, \texttt{sendCot()} receives pre-formatted payloads from \texttt{CotFragmentConverter}, which handles XML minification, fragmentation, and checksum computation. All transmissions are submitted to an executor for asynchronous UDP delivery to port 1382 on localhost.
+For outgoing messages, \texttt{sendChatRaw()} and \texttt{sendCot()} submit payloads to an asynchronous executor for UDP delivery. For incoming messages, a dedicated background thread performs blocking receive operations on \texttt{DatagramSocket.receive()}. When a packet arrives, the thread examines the message prefix and routes it to the appropriate handler. Complete messages are deserialized directly; fragments are passed to \texttt{FragmentAssembler}.
 
-For incoming messages, a dedicated background thread performs synchronous blocking receive operations on \texttt{DatagramSocket.receive()}. This blocking call suspends the thread until a packet arrives, avoiding busy-waiting or spinlock overhead. When a packet arrives, the thread examines the message prefix to determine the type. Messages with \texttt{SDR\_CHAT|} or \texttt{SDR\_CHATF|} prefixes are routed to the chat handler; messages with \texttt{SDR\_COT|} or \texttt{SDR\_COTF|} prefixes are routed to the CoT handler. The handlers use \texttt{ChatFragmentConverter} or \texttt{CotFragmentConverter} to process payloads. For complete messages, the converter strips the prefix and deserializes the payload directly. For fragments, the converter uses \texttt{FragmentAssembler} to buffer fragments and performs reassembly when all fragments arrive, validating checksums before reconstructing the complete message.
-
-On the native side, the FutureSDR flowgraph includes UDP source and sink blocks. The source block binds to port 1383 on localhost to receive messages from the Java layer, while the sink block connects to port 1382 to transmit messages to the Java layer. These blocks integrate into the dataflow graph alongside modulation and demodulation processing. Received RF samples are demodulated, decoded, and forwarded as UDP messages to the Java layer. Conversely, UDP messages from Java are encoded, modulated, and transmitted over the RF interface.
+On the native side, the FutureSDR flowgraph binds to port 1382 to receive messages from Java, then modulates and transmits them over HackRF hardware. Received RF signals are demodulated, decoded, and forwarded as UDP packets to localhost:1383.

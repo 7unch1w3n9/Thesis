@@ -8,6 +8,19 @@ This section validates end-to-end message delivery across the complete integrati
 
 Chat message exchange was validated through manual transmission between Device A (Galaxy S21 Ultra) and Device B (Galaxy A05s). Chat messages were successfully transmitted and received at short range (under 2 meters), appearing in the recipient's GeoChat interface with correct sender identification, timestamps, and message content. Longer-range communication reliability is discussed in \autoref{subsubsec:hackrf-sensitivity}.
 
+Figure~\ref{fig:chat-message-delivery} demonstrates successful bidirectional chat message delivery. Messages sent through the plugin appear in both the plugin's interface and ATAK's native GeoChat, confirming proper integration with ATAK's messaging system.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/messages_screenshot.pdf}
+    
+    \vspace{0.5cm}
+    
+    \includegraphics[width=0.8\textwidth]{figures/Geochat_screenshot.pdf}
+    \caption{Chat message delivery verification. Top: Plugin message list showing received messages from BRICKYARD. Bottom: ATAK's native GeoChat interface showing the synchronized conversation}
+    \label{fig:chat-message-delivery}
+\end{figure}
+
 \autoref{lst:chat-success} (\autoref{sec:appendix-e2e}) shows a successful chat message reception. The native runtime successfully demodulated the frame with an SNR of 5.06 dB, and the message was decoded and forwarded to ATAK's messaging system.
 
 Long chat messages exceeding the single-frame payload limit triggered automatic fragmentation. \autoref{lst:chat-fragmentation} (\autoref{sec:appendix-e2e}) shows a 3-fragment chat message (msgId 6b112059) being reassembled. All three fragments were successfully received within approximately 1.4 seconds and assembled into the complete 482-byte message.

@@ -1,10 +1,19 @@
 \section{Evaluation Methodology and Scope}
 \label{sec:eval-methodology}
 
-\autoref{tab:test-devices} through \autoref{tab:physical-params} summarize test environment configuration.\autoref{subsec:test-limitations} documents evaluation scope constraints.
+This section describes the test environment configuration and evaluation scope constraints.
 
 \subsection{Test Environment Configuration}
 \label{subsec:test-config}
+
+Figure~\ref{fig:test-environment} shows the complete test setup consisting of two Android devices, each connected to a HackRF One SDR via USB hub.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Test_Environment.pdf}
+    \caption{Test environment showing both Android devices connected to HackRF units via USB hubs. Wi-Fi connectivity visible in the interface was used exclusively for logcat debugging and did not participate in message transmission.}
+    \label{fig:test-environment}
+\end{figure}
 
 \subsubsection{Android Test Devices}
 \label{subsubsec:android-devices}

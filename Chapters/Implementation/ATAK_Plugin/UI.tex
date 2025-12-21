@@ -9,7 +9,25 @@ The plugin's user interface uses ATAK's \texttt{DropDownReceiver} framework, whi
 
 Contact data combines two sources: ATAK's internal Contacts database (presence-based, removes offline devices) and the plugin's persistent storage via \texttt{SharedPreferences}. ATAK's presence-based approach creates a limitation in long-range communication scenarios. It only retains devices with established bidirectional connectivity. In low-power wide-area communication environments, asymmetric links and unacknowledged transmissions are common. The plugin's persistent storage enables users to initiate conversations with devices that are transmitting but cannot be reached directly, or with devices that have been heard in the past but are currently out of range.
 
+Figure~\ref{fig:contact-list} shows the contact list interface with persistent contact storage. The list displays both ATAK-registered contacts (BRICKYARD) and manually added devices (HeltecV3).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Contact_Screenshot.jpg}
+    \caption{Contact list interface showing available contacts. The interface provides buttons for settings access, contact addition (UI present, backend logic not implemented), and contact list refresh.}
+    \label{fig:contact-list}
+\end{figure}
+
 Contact and message lists use \texttt{RecyclerView} with custom adapters. Message layout varies by direction: \texttt{senderUid} comparison determines right-aligned (sent) or left-aligned (received) rendering.
+
+Figure~\ref{fig:chat-window} demonstrates the chat interface with directional message layout. Messages sent by the local user (Me) appear right-aligned in blue, while received messages from BRICKYARD appear left-aligned, following conventional messaging interface design patterns.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Chat_Screenshot.jpg}
+    \caption{Chat window showing conversation with BRICKYARD. Sent messages appear right-aligned with timestamps, received messages appear left-aligned, demonstrating the direction-based rendering logic.}
+    \label{fig:chat-window}
+\end{figure}
 
 Data binding uses \texttt{ViewModel} and \texttt{LiveData} for reactive updates. \texttt{ChatViewModel} exposes observable streams via \texttt{getMessagesForContact()} and handles input through \texttt{sendMessage()}. User input propagates through ViewModel to Repository, triggering asynchronous database writes. Room's change detection refreshes UI via \texttt{LiveData} observers.
 
@@ -24,6 +42,17 @@ Configurable parameters include:
     \item \textbf{Radio modulation parameters}: \texttt{code\_rate}, \texttt{spreading\_factor}, \texttt{oversampling}, \texttt{sync\_word}, and \texttt{bandwidth}
     \item \textbf{Decoder configuration}: \texttt{soft\_decoding} flag
 \end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Setting_screenshot.pdf}
+    
+    \vspace{0.5cm}
+    
+    \includegraphics[width=0.8\textwidth]{figures/Setting_screenshot2.pdf}
+    \caption{Plugin settings interface showing LoRa modulation parameter configuration and custom parameter addition support.}
+    \label{fig:plugin-settings}
+\end{figure}
 
 The settings interface uses dropdown selectors for discrete-valued parameters with predefined valid options, preventing invalid configurations. \gls{UDP} endpoints use text input fields with regex validation for \texttt{host:port} format.
 
